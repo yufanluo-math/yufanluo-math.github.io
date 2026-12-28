@@ -64,12 +64,9 @@
 \newcommand{\proofstep}[2]{%
 	\par\smallskip\noindent\textit{Step~#1. #2.}\enspace\ignorespaces}
 \numberwithin{equation}{section}
-\hypersetup{pdftitle={Lifting mod p Galois representations over global fields},
-	pdfauthor={Yufan Luo},
-	pdfkeywords={Galois representations, global fields, lifting problems, Poitou--Tate duality},
-	pdfsubject={Galois representations and deformation theory}}
 
-\title[Lifting mod $p$ Galois representations]{Lifting mod $p$ Galois representations\\over global fields}
+
+\title[Lifting mod $p$ Galois representations]{Lifting mod $p$ Galois representations over global fields}
 \author{Yufan Luo}
 \address{Shanghai Institute for Mathematics and Interdisciplinary Sciences (SIMIS), Shanghai 200433, China}
 \address{Research Institute of Intelligent Complex Systems, Fudan University, Shanghai 200433, China}
@@ -106,7 +103,7 @@
 		lift to characteristic zero?
 	\end{introquestion}
 	
-	Our main theorem gives an affirmative answer to Question~\ref{ques:char-zero-lift}.
+	Our main theorem resolves Question~\ref{ques:char-zero-lift} in the affirmative.
 	
 	\begin{theorem}\label{thm:main}
 		Let $K$ be a global field and let $k$ be a finite field of
@@ -400,19 +397,16 @@
 	already in $S$ we try to retain this lift when enlarging $S$.
 	
 	\subsection{Formal verification in Lean}\label{sec:lean}
-	The numbered results of this paper have been formalized in Lean~4
-	\cite{MU21} (\href{https://github.com/leanprover/lean4/releases/tag/v4.33.1}{version~4.33.1})
-	using the mathlib4 library \cite{The20}
-	(\href{https://github.com/leanprover-community/mathlib4/commit/0df444a360eaa60ab8c11dca51a86af692955474}{commit~\texttt{0df444a}}).
-	The formalization is \texttt{sorry}-free and depends only on the standard
-	Lean axioms \texttt{Classical.choice}, \texttt{propext}, and \texttt{Quot.sound}.
-
-	In formalizing the argument of this paper, we take certain results from the
-	literature as explicit hypotheses. In equal characteristic, we use the lifting
-	theorem proved independently by B\"ockle \cite[Theorem~1.7]{Boeckle03} and by
-	Emerton and Kisin \cite[Theorem~0.2]{EK}. For number fields and for global
-	function fields of characteristic different from $p$, we have also verified
-	Theorem~\ref{thm:main} without these additional hypotheses.
+	In the equal-characteristic case $\operatorname{char}K=p$,
+	we invoke the lifting theorem proved independently by
+	B\"ockle \cite[Theorem~1.7]{Boeckle03} and by Emerton and
+	Kisin \cite[Theorem~0.2]{EK}.
+	For $\operatorname{char}K\ne p$, the proof of
+	Theorem~\ref{thm:main} has been fully formalized in Lean~4,
+	without any additional hypotheses. The formalization is
+	\texttt{sorry}-free and depends only on the three standard
+	Lean axioms \texttt{Classical.choice}, \texttt{propext}
+	and \texttt{Quot.sound}.
 
 	The code, a concordance with the paper and verification instructions are available at\\
 	\url{https://yufanluo-math.github.io/files/global-field-lifting/}.
@@ -3341,34 +3335,46 @@
 	
 	\begingroup
 	\renewcommand{\addcontentsline}[3]{}
-	\section*{Use of artificial intelligence}
+	\section*{Declaration of generative AI use}
 	\small
-	The author has been thinking about this lifting problem since~2021.
-	The initial idea for the proof grew out of the author's study of
-	several examples. Drawing on these examples and earlier research
-	notes, the author formulated the general conjecture, set the
-	research goals and chose which generalizations to pursue.
-	Throughout this work the author identified mathematical obstacles
-	and repeatedly requested independent checks of the arguments.
+The author began studying this lifting problem in~2021 and
+has led the research throughout. The initial idea for the
+proof grew out of several examples that the author has
+studied over the years. Drawing on these examples and earlier
+research notes, the author formulated the general conjecture,
+determined the scope and direction of the research and
+identified the principal mathematical obstacles to be overcome.
 
-	The large language models used through OpenAI's ChatGPT and Codex
-	contributed substantially to the proof strategy, the mathematical
-	constructions, the derivation of lemmas, the correction of errors
-	and the formalization and verification of the results throughout
-	the paper in Lean (Section~\ref{sec:lean}).
-	Several technical ideas first appeared in the models' responses.
-	The author chose which to pursue, including the direct construction
-	of a lift with large congruence image at finite level
-	(Sections~\ref{sec:move} and~\ref{sec:bootstrap}). The models also
-	helped derive the obstruction identity in Lemma~\ref{lem:window},
-	develop the diagonal inertia argument in Sections~\ref{sec:diagonal}
-	and~\ref{sec:mixed}, and prove the strict decrease in the length of
-	the dual Selmer group in Lemma~\ref{lem:stop-drop}.
+It was only in August~2026, several years after initiating
+this research, that the author began using ChatGPT as a research
+assistant. Under the author's direction, these models provided assistance in developing proof strategies, devising mathematical
+constructions, correcting errors and formalizing
+and verifying the results of the paper in Lean
+(Section~\ref{sec:lean}). The author guided the development
+of the arguments, evaluated the proposed approaches and
+repeatedly asked the models to scrutinize the proofs for
+gaps and errors.
 
-	The work involved several failed approaches, counterexamples to
-	intermediate claims, changes of proof strategy and a complete
-	rewrite of the manuscript. The author takes full responsibility
-	for the contents of the paper.
+Several technical ideas first emerged in the models' responses.
+The author assessed their mathematical relevance and decided
+which of them to pursue further, including the direct
+construction of a lift with large congruence image at finite
+level (Sections~\ref{sec:move} and~\ref{sec:bootstrap}).
+The models also assisted the author in deriving the obstruction
+identity in Lemma~\ref{lem:window}, developing the diagonal
+inertia argument in Sections~\ref{sec:diagonal}
+and~\ref{sec:mixed}, and proving the strict decrease in the
+length of the dual Selmer group in Lemma~\ref{lem:stop-drop}.
+
+Over this project, the author explored several
+approaches that ultimately proved unsuccessful, encountered
+counterexamples to intermediate claims, revised the proof
+strategy several times and eventually rewrote the entire
+manuscript. The author retained responsibility for the
+mathematical direction and all research decisions throughout
+the project and takes full responsibility for the contents
+of the paper.
+
 	\endgroup
 	
 	\begin{thebibliography}{99}
@@ -3485,13 +3491,6 @@
 		\href{https://arxiv.org/abs/2612.37126}{arXiv:2612.37126}
 		[math.NT] (2026).
 		
-		\bibitem{The20}
-		The mathlib Community,
-		\href{https://doi.org/10.1145/3372885.3373824}{%
-			\emph{The Lean mathematical library}}, in \emph{Proceedings of
-			the 9th ACM SIGPLAN International Conference on Certified
-			Programs and Proofs} (CPP '20), ACM, New York, 2020, 367--381.
-
 		\bibitem{Matsumura}
 		H.~Matsumura,
 		\href{https://www.cambridge.org/9780521367646}{\emph{Commutative Ring Theory}},
@@ -3503,13 +3502,6 @@
 			\emph{Arithmetic Duality Theorems}},
 		second ed., BookSurge, LLC, Charleston, SC, 2006.
 		
-		\bibitem{MU21}
-		L.~de Moura and S.~Ullrich,
-		\href{https://doi.org/10.1007/978-3-030-79876-5_37}{%
-			\emph{The Lean 4 theorem prover and programming language}},
-		in \emph{Automated Deduction---CADE 28}, Lecture Notes in
-		Computer Science, vol.~12699, Springer, Cham, 2021, 625--635.
-
 		\bibitem{Neukirch}
 		J.~Neukirch, \href{https://doi.org/10.1007/978-3-662-03983-0}{%
 			\emph{Algebraic Number Theory}},

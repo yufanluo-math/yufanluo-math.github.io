@@ -75,7 +75,7 @@ lake env python3 verify.py --jobs 1</pre></details>
 <section id="results"><h2>Index of formal statements</h2>
 <p>Each page reference opens the accompanying PDF. Expand any of the 76 declarations to read its type as printed by Lean and find its source file in <a href="Paper.tar.xz">the paper project</a>. Some lemmas have multiple versions or were checked separately from the main proof.</p>
 <div class="actions"><a href="results.tsv" download>Download the index · TSV</a><a href="#r1.1">§1</a><a href="#r2.1">§2</a><a href="#r3.1">§3</a><a href="#r4.1">§4</a><a href="#r5.1">§5</a><a href="#r6.1">§6</a><a href="#r7.1">§7</a><a href="#r8.1">§8</a><a href="#r9.1">§9</a><a href="#r10.1">§10</a></div><br>
-<article class="entry" id="r1.1"><div><h3>Theorem 1.1</h3><a href="GlobalFieldLifting.pdf#page=1">p. 1</a><small> · TeX 111</small></div><div><details id="GlobalProof.theorem_1_1_progression"><summary><code>GlobalProof.theorem_1_1_progression</code></summary><p class="path">src/GlobalProof/Progression.lean</p><pre>GlobalProof.theorem_1_1_progression (K k : Type) [Field K] [Field k] [Finite k] [TopologicalSpace k]
+<article class="entry" id="r1.1"><div><h3>Theorem 1.1</h3><a href="GlobalFieldLifting.pdf#page=1">p. 1</a><small> · TeX 108</small></div><div><details id="GlobalProof.theorem_1_1_progression"><summary><code>GlobalProof.theorem_1_1_progression</code></summary><p class="path">src/GlobalProof/Progression.lean</p><pre>GlobalProof.theorem_1_1_progression (K k : Type) [Field K] [Field k] [Finite k] [TopologicalSpace k]
   [DiscreteTopology k] (p : ℕ) [Fact (Nat.Prime p)] [CharP k p] (global : GlobalProof.IsGlobal K)
   (lit : GlobalProof.Literature K p) (n : ℕ) (hn : 1 ≤ n) (ρ : Field.absoluteGaloisGroup K →* GL (Fin n) k)
   (hc : Continuous ⇑ρ) : GlobalProof.FF.Conclusion p ρ</pre></details><details id="GlobalProof.FF.curve_1_1_progression"><summary><code>GlobalProof.FF.curve_1_1_progression</code></summary><p class="path">src/GlobalProof/ProgressionCurve.lean</p><pre>GlobalProof.FF.curve_1_1_progression {K k : Type} [Field K] [Field k] [Finite k] {p n : ℕ} [Fact (Nat.Prime p)]
@@ -107,7 +107,7 @@ lake env python3 verify.py --jobs 1</pre></details>
   [CharP k p] (C : Type) [Field C] [Algebra (RatFunc C) K] [FunctionField C K] [TopologicalSpace k] [DiscreteTopology k]
   (lit : GlobalProof.FF.Boeckle17 K p) {ρ : Gal(AlgebraicClosure K/K) →* GL (Fin n) k} (hn : 1 ≤ n)
   (hc : Continuous ⇑ρ) : GlobalProof.FF.Conclusion p ρ</pre></details></div></article>
-<article class="entry" id="r2.1"><div><h3>Lemma 2.1</h3><a href="GlobalFieldLifting.pdf#page=7">p. 7</a><small> · TeX 515</small></div><div><details id="GlobalProof.lemma_2_1"><summary><code>GlobalProof.lemma_2_1</code></summary><p class="path">src/GlobalProof/OpenCyclo.lean</p><pre>GlobalProof.lemma_2_1 (p : ℕ) [Fact (Nat.Prime p)] (F K : Type) [Field F] [Finite F] [Field K] [Algebra (RatFunc F) K]
+<article class="entry" id="r2.1"><div><h3>Lemma 2.1</h3><a href="GlobalFieldLifting.pdf#page=7">p. 7</a><small> · TeX 509</small></div><div><details id="GlobalProof.lemma_2_1"><summary><code>GlobalProof.lemma_2_1</code></summary><p class="path">src/GlobalProof/OpenCyclo.lean</p><pre>GlobalProof.lemma_2_1 (p : ℕ) [Fact (Nat.Prime p)] (F K : Type) [Field F] [Finite F] [Field K] [Algebra (RatFunc F) K]
   [FunctionField F K] (hne : ringChar K ≠ p) (H : Subgroup Gal(AlgebraicClosure K/K)) (hH : IsOpen ↑H) :
   IsOpen ↑(Subgroup.map (NewProof.Cyclotomic.epsilon p K) H) ∧
     ∃ b, ∀ a ≥ b, ∃ g ∈ H, ↑((NewProof.Cyclotomic.epsilon p K) g) = 1 + ↑p ^ a</pre></details><details id="GlobalProof.deep_value_in_kernel"><summary><code>GlobalProof.deep_value_in_kernel</code></summary><p class="path">src/GlobalProof/OpenCyclo.lean</p><pre>GlobalProof.deep_value_in_kernel.{u_1} (p : ℕ) [Fact (Nat.Prime p)] (F K : Type) [Field F] [Finite F] [Field K]
@@ -117,7 +117,7 @@ lake env python3 verify.py --jobs 1</pre></details>
   (H : Subgroup Gal(AlgebraicClosure K/K)) (hH : IsOpen ↑H) :
   IsOpen ↑(Subgroup.map (NewProof.Cyclotomic.epsilon p K) H) ∧
     ∃ b, ∀ a ≥ b, ∃ g ∈ H, ↑((NewProof.Cyclotomic.epsilon p K) g) = 1 + ↑p ^ a</pre></details></div></article>
-<article class="entry" id="r2.2"><div><h3>Lemma 2.2</h3><a href="GlobalFieldLifting.pdf#page=8">p. 8</a><small> · TeX 631</small></div><div><details id="GlobalProof.FF.lemma_2_2"><summary><code>GlobalProof.FF.lemma_2_2</code></summary><p class="path">src/GlobalProof/Window.lean</p><pre>GlobalProof.FF.lemma_2_2 {K : Type} [Field K] {p l m : ℕ} [Fact (Nat.Prime p)] (c : GlobalProof.FF.Cross K p)
+<article class="entry" id="r2.2"><div><h3>Lemma 2.2</h3><a href="GlobalFieldLifting.pdf#page=8">p. 8</a><small> · TeX 625</small></div><div><details id="GlobalProof.FF.lemma_2_2"><summary><code>GlobalProof.FF.lemma_2_2</code></summary><p class="path">src/GlobalProof/Window.lean</p><pre>GlobalProof.FF.lemma_2_2 {K : Type} [Field K] {p l m : ℕ} [Fact (Nat.Prime p)] (c : GlobalProof.FF.Cross K p)
   {S : Finset (GlobalProof.FinPrime K)} (f : GlobalProof.FinPrime K → Gal(AlgebraicClosure K/K)) {R I : Type}
   [CommRing R] [IsDomain R] [IsDiscreteValuationRing R] [Finite (IsLocalRing.ResidueField R)]
   [CharP (IsLocalRing.ResidueField R) p] [TopologicalSpace R] [Fintype I] [DecidableEq I] {π : R} (hs : S.Nonempty)
@@ -187,7 +187,7 @@ lake env python3 verify.py --jobs 1</pre></details>
         NewProof.Selmer.Number.CompactArithmetic u b p R inv ∧
           NewProof.Window.Family.Orthogonal (NewProof.Selmer.Unified.quotientCyclo u b req) ⋯ hπ F
             (fun v =&gt; inv (↑v) (f ↑v)) Ω</pre></details></div></article>
-<article class="entry" id="r3.1"><div><h3>Theorem 3.1</h3><a href="GlobalFieldLifting.pdf#page=9">p. 9</a><small> · TeX 697</small></div><div><details id="NewProof.Framed.theorem_3_1"><summary><code>NewProof.Framed.theorem_3_1</code></summary><p class="path">src/NewProof/Theorem31.lean</p><pre>NewProof.Framed.theorem_3_1 (p : ℕ) [Fact (Nat.Prime p)] (F : Type) [Field F] [CharZero F] [Algebra ℚ_[p] F]
+<article class="entry" id="r3.1"><div><h3>Theorem 3.1</h3><a href="GlobalFieldLifting.pdf#page=9">p. 9</a><small> · TeX 691</small></div><div><details id="NewProof.Framed.theorem_3_1"><summary><code>NewProof.Framed.theorem_3_1</code></summary><p class="path">src/NewProof/Theorem31.lean</p><pre>NewProof.Framed.theorem_3_1 (p : ℕ) [Fact (Nat.Prime p)] (F : Type) [Field F] [CharZero F] [Algebra ℚ_[p] F]
   [Module.Finite ℚ_[p] F] (n : Type) [Fintype n] [DecidableEq n] [Nonempty n] (k : Type) [Field k] [Finite k]
   [CharP k p] [TopologicalSpace k] [DiscreteTopology k] (β : NewProof.Framed.LocalGalois F →* GL n k)
   (cβ : Continuous ⇑β) (bip : NewProof.Framed.BIP) :
@@ -221,7 +221,7 @@ lake env python3 verify.py --jobs 1</pre></details>
                                               (Units.map ↑inc).comp (NewProof.Framed.teichDet p β) ∧
                                             NewProof.Framed.SmoothFramed p β (Module.finrank ℚ_[p] F)
                                               ((1 + Module.finrank ℚ_[p] F) * (Fintype.card n ^ 2 - 1)) j e ρ</pre></details></div></article>
-<article class="entry" id="r4.1"><div><h3>Proposition 4.1</h3><a href="GlobalFieldLifting.pdf#page=10">p. 10</a><small> · TeX 807</small></div><div><details id="GlobalProof.FF.proposition_4_1_at_completions"><summary><code>GlobalProof.FF.proposition_4_1_at_completions</code></summary><p class="path">src/GlobalProof/LocalExact.lean</p><pre>GlobalProof.FF.proposition_4_1_at_completions {K : Type} [Field K] {p : ℕ} [Fact (Nat.Prime p)] {ι k : Type} [Fintype ι]
+<article class="entry" id="r4.1"><div><h3>Proposition 4.1</h3><a href="GlobalFieldLifting.pdf#page=10">p. 10</a><small> · TeX 801</small></div><div><details id="GlobalProof.FF.proposition_4_1_at_completions"><summary><code>GlobalProof.FF.proposition_4_1_at_completions</code></summary><p class="path">src/GlobalProof/LocalExact.lean</p><pre>GlobalProof.FF.proposition_4_1_at_completions {K : Type} [Field K] {p : ℕ} [Fact (Nat.Prime p)] {ι k : Type} [Fintype ι]
   [DecidableEq ι] [Nonempty ι] [Field k] [Finite k] [CharP k p] {S : Finset (GlobalProof.FinPrime K)}
   {ρ : Gal(AlgebraicClosure K/K) →* GL ι k} (F : Type) [Field F] [Finite F] [Algebra (RatFunc F) K] [FunctionField F K]
   (hne : ringChar K ≠ p) [TopologicalSpace k] [DiscreteTopology k] (hc : Continuous ⇑ρ)
@@ -298,7 +298,7 @@ lake env python3 verify.py --jobs 1</pre></details>
                               r = t + 1 ∧
                                 IsPrimitiveRoot z (p ^ r) ∧
                                   NewProof.Framed.FieldLevel p (↥L) r E V.ζ ∧ NewProof.Number.AllLocal p ρ j l S χ V</pre></details></div></article>
-<article class="entry" id="r5.1"><div><h3>Lemma 5.1</h3><a href="GlobalFieldLifting.pdf#page=14">p. 14</a><small> · TeX 1103</small></div><div><details id="GlobalProof.FF.Five.lemma_5_1"><summary><code>GlobalProof.FF.Five.lemma_5_1</code></summary><p class="path">src/GlobalProof/FiveInertia.lean</p><pre>GlobalProof.FF.Five.lemma_5_1 {K : Type} [Field K] {p : ℕ} [Fact (Nat.Prime p)] {M : GlobalProof.FF.Frame K}
+<article class="entry" id="r5.1"><div><h3>Lemma 5.1</h3><a href="GlobalFieldLifting.pdf#page=14">p. 14</a><small> · TeX 1097</small></div><div><details id="GlobalProof.FF.Five.lemma_5_1"><summary><code>GlobalProof.FF.Five.lemma_5_1</code></summary><p class="path">src/GlobalProof/FiveInertia.lean</p><pre>GlobalProof.FF.Five.lemma_5_1 {K : Type} [Field K] {p : ℕ} [Fact (Nat.Prime p)] {M : GlobalProof.FF.Frame K}
   {Γ E J V I L : Type} [Group Γ] [Finite Γ] [Group E] [Finite E] [Group J] [Finite J] [TopologicalSpace J]
   [DiscreteTopology J] [Fintype I] [Fintype L] [AddCommGroup V] [Module (ZMod p) V] [Finite V]
   {D : Gal(AlgebraicClosure K/K) →* J} {π : E →* J} {τ : J →* Γ} {χ : Γ →* (ZMod p)ˣ} {ρ : Γ →* V ≃ₗ[ZMod p] V}
@@ -362,7 +362,7 @@ lake env python3 verify.py --jobs 1</pre></details>
                       (M.sites Ω).Split (τ.comp D).ker (q i) ∧
                         D ((M.sites Ω).φ (q i)) = NewProof.Inertia.both g i ∧
                           R ((M.sites Ω).τ (q i)) = ι.inc (NewProof.Inertia.signed v i)</pre></details></div></article>
-<article class="entry" id="r5.2"><div><h3>Lemma 5.2</h3><a href="GlobalFieldLifting.pdf#page=15">p. 15</a><small> · TeX 1202</small></div><div><details id="GlobalProof.FF.Five.lemma_5_2"><summary><code>GlobalProof.FF.Five.lemma_5_2</code></summary><p class="path">src/GlobalProof/FiveMove.lean</p><pre>GlobalProof.FF.Five.lemma_5_2 {K : Type} [Field K] {p : ℕ} [Fact (Nat.Prime p)] {M : GlobalProof.FF.Frame K}
+<article class="entry" id="r5.2"><div><h3>Lemma 5.2</h3><a href="GlobalFieldLifting.pdf#page=15">p. 15</a><small> · TeX 1196</small></div><div><details id="GlobalProof.FF.Five.lemma_5_2"><summary><code>GlobalProof.FF.Five.lemma_5_2</code></summary><p class="path">src/GlobalProof/FiveMove.lean</p><pre>GlobalProof.FF.Five.lemma_5_2 {K : Type} [Field K] {p : ℕ} [Fact (Nat.Prime p)] {M : GlobalProof.FF.Frame K}
   {S : Finset (GlobalProof.FinPrime K)} {Γ E J R : Type} [Group Γ] [Finite Γ] [Group E] [Group J] [Group R]
   {σ : Gal(AlgebraicClosure K/K) →* Γ} {F : Gal(AlgebraicClosure K/K) →* R} {P : Gal(AlgebraicClosure K/K) →* E}
   {π : E →* J} {q : GlobalProof.FF.Branch K} {V : Type} [AddCommGroup V] [Module (ZMod p) V] {ρ : Γ →* V ≃ₗ[ZMod p] V}
@@ -444,7 +444,7 @@ lake env python3 verify.py --jobs 1</pre></details>
                                       z ((M.sites Ω).φ (f i)) = 0 ∧
                                         P&#x27; ((M.sites Ω).τ (f i)) = ι.inc v ∧
                                           P&#x27; ((M.sites Ω).φ (f i)) = P ((M.sites Ω).φ q * Δ)</pre></details></div></article>
-<article class="entry" id="r5.3"><div><h3>Lemma 5.3</h3><a href="GlobalFieldLifting.pdf#page=16">p. 16</a><small> · TeX 1233</small></div><div><details id="GlobalProof.FF.Five.lemma_5_3"><summary><code>GlobalProof.FF.Five.lemma_5_3</code></summary><p class="path">src/GlobalProof/FiveStart.lean</p><pre>GlobalProof.FF.Five.lemma_5_3 {K : Type} [Field K] {p : ℕ} [Fact (Nat.Prime p)] {M : GlobalProof.FF.Frame K}
+<article class="entry" id="r5.3"><div><h3>Lemma 5.3</h3><a href="GlobalFieldLifting.pdf#page=16">p. 16</a><small> · TeX 1227</small></div><div><details id="GlobalProof.FF.Five.lemma_5_3"><summary><code>GlobalProof.FF.Five.lemma_5_3</code></summary><p class="path">src/GlobalProof/FiveStart.lean</p><pre>GlobalProof.FF.Five.lemma_5_3 {K : Type} [Field K] {p : ℕ} [Fact (Nat.Prime p)] {M : GlobalProof.FF.Frame K}
   {S : Finset (GlobalProof.FinPrime K)} {Γ E : Type} [Group Γ] [Finite Γ] [Group E] {σ : Gal(AlgebraicClosure K/K) →* Γ}
   {F : Gal(AlgebraicClosure K/K) →* E} {r : ℕ} {V : Type} [AddCommGroup V] [Module (ZMod (p ^ r)) V] (C : Type)
   [Field C] [Finite C] [Algebra (RatFunc C) K] [FunctionField C K] (c : GlobalProof.FF.Cross K p)
@@ -484,7 +484,7 @@ lake env python3 verify.py --jobs 1</pre></details>
                   ∀ (i : ZMod (p + 1)),
                     (M.sites Ω).Split σ.ker (f i) ∧
                       (M.sites Ω).Split F.ker (f i) ∧ z ((M.sites Ω).τ (f i)) = v ∧ z ((M.sites Ω).φ (f i)) = 0</pre></details></div></article>
-<article class="entry" id="r6.1"><div><h3>Lemma 6.1</h3><a href="GlobalFieldLifting.pdf#page=19">p. 19</a><small> · TeX 1473</small></div><div><details id="NewProof.Graded.lemma_6_1_complete"><summary><code>NewProof.Graded.lemma_6_1_complete</code></summary><p class="path">src/NewProof/GradedComplete.lean</p><pre>NewProof.Graded.lemma_6_1_complete.{u_1, u_2, u_3} {R : Type u_1} {ι : Type u_2} {α : Type u_3} [CommRing R]
+<article class="entry" id="r6.1"><div><h3>Lemma 6.1</h3><a href="GlobalFieldLifting.pdf#page=19">p. 19</a><small> · TeX 1467</small></div><div><details id="NewProof.Graded.lemma_6_1_complete"><summary><code>NewProof.Graded.lemma_6_1_complete</code></summary><p class="path">src/NewProof/GradedComplete.lean</p><pre>NewProof.Graded.lemma_6_1_complete.{u_1, u_2, u_3} {R : Type u_1} {ι : Type u_2} {α : Type u_3} [CommRing R]
   [IsLocalRing R] [Fintype ι] [DecidableEq ι] [IsAdicComplete (IsLocalRing.maximalIdeal R) R] (r : ℕ) (hr : 1 ≤ r)
   (B : Subgroup (GL ι R)) (hB : B ≤ NewProof.Graded.principal (IsLocalRing.maximalIdeal R) r)
   (hM : ∀ (M : Matrix ι ι (NewProof.Graded.Piece R r)), M.trace = 0 → M ∈ NewProof.Graded.terms r B)
@@ -505,7 +505,7 @@ lake env python3 verify.py --jobs 1</pre></details>
                             (NewProof.Graded.gamma (IsLocalRing.maximalIdeal R) 1))).comp
                       (Subgroup.inclusion hd)) →
                 D = NewProof.Graded.gamma (IsLocalRing.maximalIdeal R) 1)</pre></details></div></article>
-<article class="entry" id="r6.2"><div><h3>Proposition 6.2</h3><a href="GlobalFieldLifting.pdf#page=20">p. 20</a><small> · TeX 1565</small></div><div><details id="GlobalProof.FF.proposition_6_2"><summary><code>GlobalProof.FF.proposition_6_2</code></summary><p class="path">src/GlobalProof/Prop62.lean</p><pre>GlobalProof.FF.proposition_6_2 {K : Type} [Field K] {p r h : ℕ} [Fact (Nat.Prime p)] {ι k E : Type} [Fintype ι]
+<article class="entry" id="r6.2"><div><h3>Proposition 6.2</h3><a href="GlobalFieldLifting.pdf#page=20">p. 20</a><small> · TeX 1559</small></div><div><details id="GlobalProof.FF.proposition_6_2"><summary><code>GlobalProof.FF.proposition_6_2</code></summary><p class="path">src/GlobalProof/Prop62.lean</p><pre>GlobalProof.FF.proposition_6_2 {K : Type} [Field K] {p r h : ℕ} [Fact (Nat.Prime p)] {ι k E : Type} [Fintype ι]
   [DecidableEq ι] [Field k] [Finite k] [CharP k p] [CommGroup E] {ρ : Gal(AlgebraicClosure K/K) →* GL ι k}
   {δ : Gal(AlgebraicClosure K/K) →* E} {M : GlobalProof.FF.Frame K} (C : Type) [Field C] [Finite C]
   [Algebra (RatFunc C) K] [FunctionField C K] (c : GlobalProof.FF.Cross K p) (ch : GlobalProof.FF.Rosen913A K)
@@ -538,7 +538,7 @@ lake env python3 verify.py --jobs 1</pre></details>
                     ∀ (d : ℕ),
                       1 ≤ d →
                         ∀ (j : ℕ) (hj : 2 ≤ j) (le : j ≤ h), NewProof.Number.PrescribedVariables u l M W N (Fin d) hj le</pre></details></div></article>
-<article class="entry" id="r6.3"><div><h3>Lemma 6.3</h3><a href="GlobalFieldLifting.pdf#page=23">p. 23</a><small> · TeX 1809</small></div><div><details id="NewProof.Bootstrap.Parameters.lemma_6_3"><summary><code>NewProof.Bootstrap.Parameters.lemma_6_3</code></summary><p class="path">src/NewProof/BootstrapMarks.lean</p><pre>NewProof.Bootstrap.Parameters.lemma_6_3 {R ι : Type} [CommRing R] [IsLocalRing R] [Fintype ι] [DecidableEq ι] {π : R}
+<article class="entry" id="r6.3"><div><h3>Lemma 6.3</h3><a href="GlobalFieldLifting.pdf#page=23">p. 23</a><small> · TeX 1803</small></div><div><details id="NewProof.Bootstrap.Parameters.lemma_6_3"><summary><code>NewProof.Bootstrap.Parameters.lemma_6_3</code></summary><p class="path">src/NewProof/BootstrapMarks.lean</p><pre>NewProof.Bootstrap.Parameters.lemma_6_3 {R ι : Type} [CommRing R] [IsLocalRing R] [Fintype ι] [DecidableEq ι] {π : R}
   {h p r : ℕ} [Fact (Nat.Prime p)] [Finite (IsLocalRing.ResidueField R)] [CharP (IsLocalRing.ResidueField R) p]
   {G P Y Γ E L : Type} [Group G] [TopologicalSpace G] [Group Γ] [CommGroup E] [DecidableEq P] {X : NewProof.Sites G P Y}
   {σ : G →* Γ} {ε : G →* E} {ρ : G →* GL ι (IsLocalRing.ResidueField R)} {W : NewProof.Trunc.Base X σ ρ ε p r h}
@@ -572,7 +572,7 @@ lake env python3 verify.py --jobs 1</pre></details>
       NewProof.Graded.gamma (NewProof.Graded.layerIdeal (IsLocalRing.maximalIdeal R) m) 1 ∧
     NewProof.Mixed.DiagonalInertia (NewProof.Graded.layerIdeal (IsLocalRing.maximalIdeal R) m)
       ((NewProof.Graded.proj (IsLocalRing.maximalIdeal R) m) π) Pm χ</pre></details></div></article>
-<article class="entry" id="r7.1"><div><h3>Lemma 7.1</h3><a href="GlobalFieldLifting.pdf#page=24">p. 24</a><small> · TeX 1885</small></div><div><details id="NewProof.SectionSeven.lemma_7_1_equal"><summary><code>NewProof.SectionSeven.lemma_7_1_equal</code></summary><p class="path">src/NewProof/SectionSevenRigidity.lean</p><pre>NewProof.SectionSeven.lemma_7_1_equal.{u_1, u_4} {n : Type u_1} [DecidableEq n] [Fintype n] {k : Type u_4} [Field k]
+<article class="entry" id="r7.1"><div><h3>Lemma 7.1</h3><a href="GlobalFieldLifting.pdf#page=24">p. 24</a><small> · TeX 1879</small></div><div><details id="NewProof.SectionSeven.lemma_7_1_equal"><summary><code>NewProof.SectionSeven.lemma_7_1_equal</code></summary><p class="path">src/NewProof/SectionSevenRigidity.lean</p><pre>NewProof.SectionSeven.lemma_7_1_equal.{u_1, u_4} {n : Type u_1} [DecidableEq n] [Fintype n] {k : Type u_4} [Field k]
   [Finite k] [TopologicalSpace k] [DiscreteTopology k] (e : n)
   {η : NewProof.SectionSeven.H1 (NewProof.SectionSeven.laurent k e)}
   (hη : NewProof.SectionSeven.TestedClass PowerSeries.X η) : η = 0</pre></details><details id="NewProof.SectionSeven.lemma_7_1_mixed"><summary><code>NewProof.SectionSeven.lemma_7_1_mixed</code></summary><p class="path">src/NewProof/SectionSevenRigidity.lean</p><pre>NewProof.SectionSeven.lemma_7_1_mixed.{u_1, u_2, u_3} {n : Type u_1} {R : Type u_2} {F : Type u_3} [DecidableEq n]
@@ -593,7 +593,7 @@ lake env python3 verify.py --jobs 1</pre></details>
           v =
         v) :
   v = 0</pre></details></div></article>
-<article class="entry" id="r7.2"><div><h3>Lemma 7.2</h3><a href="GlobalFieldLifting.pdf#page=25">p. 25</a><small> · TeX 1998</small></div><div><details id="NewProof.SectionSeven.lemma_7_2_i"><summary><code>NewProof.SectionSeven.lemma_7_2_i</code></summary><p class="path">src/NewProof/SectionSevenBound.lean</p><pre>NewProof.SectionSeven.lemma_7_2_i.{u, u_1, u_2, u_3} {G : Type u_1} {ι : Type u_2} {I : Type u_3} [Group G] [Fintype ι]
+<article class="entry" id="r7.2"><div><h3>Lemma 7.2</h3><a href="GlobalFieldLifting.pdf#page=25">p. 25</a><small> · TeX 1992</small></div><div><details id="NewProof.SectionSeven.lemma_7_2_i"><summary><code>NewProof.SectionSeven.lemma_7_2_i</code></summary><p class="path">src/NewProof/SectionSevenBound.lean</p><pre>NewProof.SectionSeven.lemma_7_2_i.{u, u_1, u_2, u_3} {G : Type u_1} {ι : Type u_2} {I : Type u_3} [Group G] [Fintype ι]
   [DecidableEq ι] [TopologicalSpace G] [IsTopologicalGroup G] [T2Space G] [CompactSpace G] {R E : Type u} [CommRing R]
   [IsDomain R] [IsDiscreteValuationRing R] [TopologicalSpace R] [IsTopologicalRing R] [CompactSpace R] [Field E]
   [Algebra R E] [IsFractionRing R E] [TopologicalSpace E] [IsTopologicalRing E] [T2Space E] [Fintype I] [DecidableEq I]
@@ -630,10 +630,10 @@ lake env python3 verify.py --jobs 1</pre></details>
       ∀ j ≥ c,
         Module.length R ↥(NewProof.Diagonal.Fixed (fun g =&gt; ↑(ρ ↑g)) (LiftingAudit.PrincipalAdicQuotient π j)) =
           Module.length R ↥(NewProof.Diagonal.Fixed (fun g =&gt; ↑(ρ ↑g)) (LiftingAudit.PrincipalAdicQuotient π c))</pre></details></div></article>
-<article class="entry" id="r7.3"><div><h3>Lemma 7.3</h3><a href="GlobalFieldLifting.pdf#page=26">p. 26</a><small> · TeX 2046</small></div><div><details id="NewProof.SectionSeven.lemma_7_3"><summary><code>NewProof.SectionSeven.lemma_7_3</code></summary><p class="path">src/NewProof/SectionSevenIntegral.lean</p><pre>NewProof.SectionSeven.lemma_7_3.{u_1, u_2} {n : Type u_1} [DecidableEq n] [Fintype n] (k : Type u_2) [Field k]
+<article class="entry" id="r7.3"><div><h3>Lemma 7.3</h3><a href="GlobalFieldLifting.pdf#page=26">p. 26</a><small> · TeX 2040</small></div><div><details id="NewProof.SectionSeven.lemma_7_3"><summary><code>NewProof.SectionSeven.lemma_7_3</code></summary><p class="path">src/NewProof/SectionSevenIntegral.lean</p><pre>NewProof.SectionSeven.lemma_7_3.{u_1, u_2} {n : Type u_1} [DecidableEq n] [Fintype n] (k : Type u_2) [Field k]
   [Finite k] [TopologicalSpace k] [DiscreteTopology k] (e : n) :
   ∃ b c, ∀ (j : ℕ), 0 &lt; j → NewProof.SectionSeven.ClassBounds k e b c j</pre></details></div></article>
-<article class="entry" id="r7.4"><div><h3>Proposition 7.4</h3><a href="GlobalFieldLifting.pdf#page=27">p. 27</a><small> · TeX 2132</small></div><div><details id="NewProof.SectionSeven.proposition_7_4"><summary><code>NewProof.SectionSeven.proposition_7_4</code></summary><p class="path">src/NewProof/SectionSevenDetection.lean</p><pre>NewProof.SectionSeven.proposition_7_4.{u_1, u_2, u_3, u_4, u_5, u_6, u_7} {n : Type u_1} {G : Type u_2} {O : Type u_3}
+<article class="entry" id="r7.4"><div><h3>Proposition 7.4</h3><a href="GlobalFieldLifting.pdf#page=27">p. 27</a><small> · TeX 2126</small></div><div><details id="NewProof.SectionSeven.proposition_7_4"><summary><code>NewProof.SectionSeven.proposition_7_4</code></summary><p class="path">src/NewProof/SectionSevenDetection.lean</p><pre>NewProof.SectionSeven.proposition_7_4.{u_1, u_2, u_3, u_4, u_5, u_6, u_7} {n : Type u_1} {G : Type u_2} {O : Type u_3}
   {E : Type u_4} {k : Type u_5} [Fintype n] [DecidableEq n] [Group G] [CommGroup E] [CommRing O] [IsLocalRing O]
   [Field k] [Finite k] [TopologicalSpace k] [DiscreteTopology k] {p : ℕ} [Fact (Nat.Prime p)] [CharP k p]
   [Algebra (ZMod p) k] {I : Ideal O} [Module (ZMod p) (O ⧸ I)] {m w : ℕ} {P : G →* GL n (NewProof.Graded.trunc I m)}
@@ -666,7 +666,7 @@ lake env python3 verify.py --jobs 1</pre></details>
         (ζ, 1) ((NewProof.Diagonal.lower k w).comp (NewProof.Diagonal.reduction ⋯ s))
         (NewProof.Diagonal.cycloPart P δ ε ν) η i) :
   (NewProof.Diagonal.level k w) PowerSeries.X ^ (w - 1) • η = 0</pre></details></div></article>
-<article class="entry" id="r8.1"><div><h3>Lemma 8.1</h3><a href="GlobalFieldLifting.pdf#page=29">p. 29</a><small> · TeX 2244</small></div><div><details id="GlobalProof.FF.FrobFamily.lemma_8_1"><summary><code>GlobalProof.FF.FrobFamily.lemma_8_1</code></summary><p class="path">src/GlobalProof/FrobFamily.lean</p><pre>GlobalProof.FF.FrobFamily.lemma_8_1.{u_1} {p e s : ℕ} [Fact (Nat.Prime p)] {R : Type u_1} [CommRing R] [IsDomain R]
+<article class="entry" id="r8.1"><div><h3>Lemma 8.1</h3><a href="GlobalFieldLifting.pdf#page=29">p. 29</a><small> · TeX 2238</small></div><div><details id="GlobalProof.FF.FrobFamily.lemma_8_1"><summary><code>GlobalProof.FF.FrobFamily.lemma_8_1</code></summary><p class="path">src/GlobalProof/FrobFamily.lean</p><pre>GlobalProof.FF.FrobFamily.lemma_8_1.{u_1} {p e s : ℕ} [Fact (Nat.Prime p)] {R : Type u_1} [CommRing R] [IsDomain R]
   [IsDiscreteValuationRing R] {π : R} {n : ℕ} (hn : 2 ≤ n) (f : ℤ_[p] →+* R) (he : 0 &lt; e)
   (hp : (IsDiscreteValuationRing.addVal R) (f ↑p) = ↑e) (hπ : Irreducible π) (hs : 4 * e ≤ s) (hd : e ∣ s) (Q : ℤ_[p])
   (hQ : ↑s &lt; (IsDiscreteValuationRing.addVal R) (f Q - f (GlobalProof.FF.FrobFamily.baseNorm p s e))) :
@@ -699,7 +699,7 @@ lake env python3 verify.py --jobs 1</pre></details>
   (hp : (IsDiscreteValuationRing.addVal R) (f ↑p) = ↑e) (hπ : Irreducible π) (hs : 4 * e ≤ s) (hd : e ∣ s) (Q : ℤ_[p])
   (hQ : ↑s &lt; (IsDiscreteValuationRing.addVal R) (f Q - f (GlobalProof.FF.FrobFamily.baseNorm p s e))) :
   GlobalProof.FF.TameBounds.Separated s (GlobalProof.FF.FrobFamily.entry (GlobalProof.FF.FrobFamily.imageRoot f Q))</pre></details></div></article>
-<article class="entry" id="r8.2"><div><h3>Lemma 8.2</h3><a href="GlobalFieldLifting.pdf#page=29">p. 29</a><small> · TeX 2282</small></div><div><details id="GlobalProof.FF.TameBounds.lemma_8_2_geometric"><summary><code>GlobalProof.FF.TameBounds.lemma_8_2_geometric</code></summary><p class="path">src/GlobalProof/FrobFamilyLemma82.lean</p><pre>GlobalProof.FF.TameBounds.lemma_8_2_geometric {K : Type} [Field K] {p e s m w h r l b c : ℕ} [Fact (Nat.Prime p)]
+<article class="entry" id="r8.2"><div><h3>Lemma 8.2</h3><a href="GlobalFieldLifting.pdf#page=29">p. 29</a><small> · TeX 2276</small></div><div><details id="GlobalProof.FF.TameBounds.lemma_8_2_geometric"><summary><code>GlobalProof.FF.TameBounds.lemma_8_2_geometric</code></summary><p class="path">src/GlobalProof/FrobFamilyLemma82.lean</p><pre>GlobalProof.FF.TameBounds.lemma_8_2_geometric {K : Type} [Field K] {p e s m w h r l b c : ℕ} [Fact (Nat.Prime p)]
   {R Γ₀ D L : Type} [Group Γ₀] [CommGroup D] [Fintype L] [CommRing R] [IsDomain R] [IsDiscreteValuationRing R] {π : R}
   {M : GlobalProof.FF.Frame K} {S : Finset (GlobalProof.FinPrime K)} [Finite (IsLocalRing.ResidueField R)]
   [CharP (IsLocalRing.ResidueField R) p] [IsAdicComplete (IsLocalRing.maximalIdeal R) R] {n : ℕ} [CharZero R]
@@ -812,7 +812,7 @@ lake env python3 verify.py --jobs 1</pre></details>
                               ∃ T,
                                 NewProof.Mixed.NewAt (M.sites Ω) b_1 T A&#x27; δ (m - w + 1) m s ⋯ (f ↑Q)
                                   (GlobalProof.FF.FrobFamily.t n f)</pre></details></div></article>
-<article class="entry" id="r9.1"><div><h3>Lemma 9.1</h3><a href="GlobalFieldLifting.pdf#page=32">p. 32</a><small> · TeX 2490</small></div><div><details id="NewProof.Local.lemma_9_1"><summary><code>NewProof.Local.lemma_9_1</code></summary><p class="path">src/NewProof/LocalGivenBall.lean</p><pre>NewProof.Local.lemma_9_1 {R E ι β u : Type} [CommRing R] [TopologicalSpace R] [IsTopologicalRing R] [Fintype ι]
+<article class="entry" id="r9.1"><div><h3>Lemma 9.1</h3><a href="GlobalFieldLifting.pdf#page=32">p. 32</a><small> · TeX 2484</small></div><div><details id="NewProof.Local.lemma_9_1"><summary><code>NewProof.Local.lemma_9_1</code></summary><p class="path">src/NewProof/LocalGivenBall.lean</p><pre>NewProof.Local.lemma_9_1 {R E ι β u : Type} [CommRing R] [TopologicalSpace R] [IsTopologicalRing R] [Fintype ι]
   [DecidableEq ι] [NontriviallyNormedField E] {π : R} {j : R →+* E}
   [IsAdicComplete (LiftingAudit.principalAdicIdeal π) R] [IsDomain R] [IsDiscreteValuationRing R] [Fintype β]
   [Fintype u] [IsUltrametricDist E] [CompleteSpace E] [ProperSpace E] {G : Type} [Group G] [TopologicalSpace G]
@@ -846,7 +846,7 @@ lake env python3 verify.py --jobs 1</pre></details>
                   NewProof.Local.ParamAt j gen (σ 0) (F ∘ NewProof.Local.slice e p)
                     (NewProof.Local.along F e ∘ NewProof.Local.slice e p) x (σ x)) →
               ∃ s &gt; 0, s ≤ m ∧ ∃ U, U.members = σ &#x27;&#x27; Metric.closedBall 0 s</pre></details></div></article>
-<article class="entry" id="r9.2"><div><h3>Lemma 9.2</h3><a href="GlobalFieldLifting.pdf#page=32">p. 32</a><small> · TeX 2554</small></div><div><details id="GlobalProof.FF.lemma_9_2_curve"><summary><code>GlobalProof.FF.lemma_9_2_curve</code></summary><p class="path">src/GlobalProof/InertiaFamily.lean</p><pre>GlobalProof.FF.lemma_9_2_curve {K R ι : Type} [Field K] [CommRing R] [IsDomain R] [IsDiscreteValuationRing R]
+<article class="entry" id="r9.2"><div><h3>Lemma 9.2</h3><a href="GlobalFieldLifting.pdf#page=32">p. 32</a><small> · TeX 2548</small></div><div><details id="GlobalProof.FF.lemma_9_2_curve"><summary><code>GlobalProof.FF.lemma_9_2_curve</code></summary><p class="path">src/GlobalProof/InertiaFamily.lean</p><pre>GlobalProof.FF.lemma_9_2_curve {K R ι : Type} [Field K] [CommRing R] [IsDomain R] [IsDiscreteValuationRing R]
   [CharZero R] [TopologicalSpace R] [IsTopologicalRing R] [T2Space R] [Finite (IsLocalRing.ResidueField R)]
   [IsAdicComplete (IsLocalRing.maximalIdeal R) R] [Fintype ι] [DecidableEq ι] [Nonempty ι] {π : R} (F : Type) [Field F]
   [Finite F] [Algebra (RatFunc F) K] [FunctionField F K] (a : GlobalProof.FF.Point K) (hp : Irreducible π)
@@ -936,7 +936,7 @@ lake env python3 verify.py --jobs 1</pre></details>
   [IsDiscreteValuationRing R] [TopologicalSpace R] [Fintype ι] [DecidableEq ι] {π : R} (v : NumberField.InfinitePlace K)
   (hv : v.IsComplex) (hp : Irreducible π) (w : ℕ) (σ : NewProof.Local.InfGroup v →* GL ι R) (C : GL ι R) :
   Nonempty (NewProof.Local.Family π w w 0 ((MulEquiv.toMonoidHom (MulAut.conj C)).comp σ))</pre></details></div></article>
-<article class="entry" id="r9.3"><div><h3>Lemma 9.3</h3><a href="GlobalFieldLifting.pdf#page=34">p. 34</a><small> · TeX 2668</small></div><div><details id="GlobalProof.FF.TameBounds.lemma_9_3_given"><summary><code>GlobalProof.FF.TameBounds.lemma_9_3_given</code></summary><p class="path">src/GlobalProof/FrobFamilyApplication.lean</p><pre>GlobalProof.FF.TameBounds.lemma_9_3_given {I G R : Type} [Fintype I] [DecidableEq I] [Group G] [TopologicalSpace G]
+<article class="entry" id="r9.3"><div><h3>Lemma 9.3</h3><a href="GlobalFieldLifting.pdf#page=34">p. 34</a><small> · TeX 2662</small></div><div><details id="GlobalProof.FF.TameBounds.lemma_9_3_given"><summary><code>GlobalProof.FF.TameBounds.lemma_9_3_given</code></summary><p class="path">src/GlobalProof/FrobFamilyApplication.lean</p><pre>GlobalProof.FF.TameBounds.lemma_9_3_given {I G R : Type} [Fintype I] [DecidableEq I] [Group G] [TopologicalSpace G]
   [CommRing R] [TopologicalSpace R] {π y : R} {p q w s : ℕ} {i j : I} {x : I → Rˣ} {φ τ : G} {P : Subgroup G}
   [IsDomain R] [IsDiscreteValuationRing R] [IsTopologicalGroup G] [IsTopologicalRing R]
   [Finite (IsLocalRing.ResidueField R)] [IsAdicComplete (LiftingAudit.principalAdicIdeal π) R] [P.Normal]
@@ -973,7 +973,7 @@ lake env python3 verify.py --jobs 1</pre></details>
                       NewProof.Local.TameOutput (NewProof.Selmer.Primary.kernel (D v hv (NewProof.Local.origin v a)) p)
                         (M.frob v a z) (M.tame v a) π w (s + GlobalProof.FF.TameBounds.maxGap R (Fintype.card I)) h x y
                         σ₀</pre></details></div></article>
-<article class="entry" id="r9.4"><div><h3>Proposition 9.4</h3><a href="GlobalFieldLifting.pdf#page=35">p. 35</a><small> · TeX 2723</small></div><div><details id="GlobalProof.FF.proposition_9_4_at_completions"><summary><code>GlobalProof.FF.proposition_9_4_at_completions</code></summary><p class="path">src/GlobalProof/ProgressionCurve.lean</p><pre>GlobalProof.FF.proposition_9_4_at_completions {K k : Type} [Field K] [Field k] [Finite k] {p n : ℕ} [Fact (Nat.Prime p)]
+<article class="entry" id="r9.4"><div><h3>Proposition 9.4</h3><a href="GlobalFieldLifting.pdf#page=35">p. 35</a><small> · TeX 2717</small></div><div><details id="GlobalProof.FF.proposition_9_4_at_completions"><summary><code>GlobalProof.FF.proposition_9_4_at_completions</code></summary><p class="path">src/GlobalProof/ProgressionCurve.lean</p><pre>GlobalProof.FF.proposition_9_4_at_completions {K k : Type} [Field K] [Field k] [Finite k] {p n : ℕ} [Fact (Nat.Prime p)]
   [CharP k p] {ρ : Gal(AlgebraicClosure K/K) →* GL (Fin n) k} [TopologicalSpace k] [DiscreteTopology k] (F : Type)
   [Field F] [Finite F] [Algebra (RatFunc F) K] [FunctionField F K] (hne : ringChar K ≠ p)
   (cheb : GlobalProof.FF.Rosen913A K) (du : GlobalProof.FF.DualityAtCompletions F hne) (hn : 2 ≤ n)
@@ -1135,7 +1135,7 @@ lake env python3 verify.py --jobs 1</pre></details>
                                       NewProof.Local.InfEmbedding (AlgebraicClosure K) w)
                                   (M : NewProof.Local.Orientation K),
                                   NewProof.Number.FiniteApproximations j t p M V.π (V.residual (algebraMap k ↥L) ρ) δ</pre></details></div></article>
-<article class="entry" id="r10.1"><div><h3>Proposition 10.1</h3><a href="GlobalFieldLifting.pdf#page=35">p. 35</a><small> · TeX 2779</small></div><div><details id="GlobalProof.FF.proposition_10_1_at_completions"><summary><code>GlobalProof.FF.proposition_10_1_at_completions</code></summary><p class="path">src/GlobalProof/ProgressionCurve.lean</p><pre>GlobalProof.FF.proposition_10_1_at_completions {K : Type} [Field K] {p n : ℕ} [Fact (Nat.Prime p)] (F : Type) [Field F]
+<article class="entry" id="r10.1"><div><h3>Proposition 10.1</h3><a href="GlobalFieldLifting.pdf#page=35">p. 35</a><small> · TeX 2773</small></div><div><details id="GlobalProof.FF.proposition_10_1_at_completions"><summary><code>GlobalProof.FF.proposition_10_1_at_completions</code></summary><p class="path">src/GlobalProof/ProgressionCurve.lean</p><pre>GlobalProof.FF.proposition_10_1_at_completions {K : Type} [Field K] {p n : ℕ} [Fact (Nat.Prime p)] (F : Type) [Field F]
   [Finite F] [Algebra (RatFunc F) K] [FunctionField F K] (hne : ringChar K ≠ p) (cheb : GlobalProof.FF.Rosen913A K)
   (du : GlobalProof.FF.DualityAtCompletions F hne) {L E : Type} [Field L] [Finite L] [CharP L p] [Field E] [CharZero E]
   [Algebra (LiftingAudit.wittBaseField p L) E] [Module.Finite (LiftingAudit.wittBaseField p L) E] {r : ℕ}
@@ -1263,7 +1263,7 @@ lake env python3 verify.py --jobs 1</pre></details>
       (↥(LiftingCharZero.PadicFixedDeterminant.ultrametricIntegralRing433
             (LiftingAudit.WittFiniteSpectralCarrier433 p L E)))ˣ} :
   NewProof.Number.FiniteApproximations u l p M V.π A δ → NewProof.Number.FixedLift u l p M A δ</pre></details></div></article>
-<article class="entry" id="r10.2"><div><h3>Lemma 10.2</h3><a href="GlobalFieldLifting.pdf#page=36">p. 36</a><small> · TeX 2849</small></div><div><details id="NewProof.Selmer.Triples.lemma_10_2"><summary><code>NewProof.Selmer.Triples.lemma_10_2</code></summary><p class="path">src/NewProof/SelmerUniform.lean</p><pre>NewProof.Selmer.Triples.lemma_10_2 {R E D n : Type} [CommRing R] [IsDomain R] [IsDiscreteValuationRing R] [Group D]
+<article class="entry" id="r10.2"><div><h3>Lemma 10.2</h3><a href="GlobalFieldLifting.pdf#page=36">p. 36</a><small> · TeX 2843</small></div><div><details id="NewProof.Selmer.Triples.lemma_10_2"><summary><code>NewProof.Selmer.Triples.lemma_10_2</code></summary><p class="path">src/NewProof/SelmerUniform.lean</p><pre>NewProof.Selmer.Triples.lemma_10_2 {R E D n : Type} [CommRing R] [IsDomain R] [IsDiscreteValuationRing R] [Group D]
   [Fintype n] [DecidableEq n] {p : ℕ} [Fact (Nat.Prime p)] {π : R} [Algebra ℤ_[p] R] (δ : D →* Rˣ)
   (J : Subgroup (GL n (IsLocalRing.ResidueField R) × D × ℤ_[p]ˣ)) (i : n) [TopologicalSpace R] [TopologicalSpace D]
   [IsTopologicalRing R] [Field E] [CharZero E] [Algebra R E] [IsFractionRing R E] [T2Space R] [CompactSpace R]
@@ -1276,7 +1276,7 @@ lake env python3 verify.py --jobs 1</pre></details>
   ∃ b,
     NewProof.Selmer.CompactBound (NewProof.Selmer.Triples.primal δ J i) π b ∧
       NewProof.Selmer.CompactBound (NewProof.Selmer.Triples.dual δ J i) π b</pre></details></div></article>
-<article class="entry" id="r10.3"><div><h3>Lemma 10.3</h3><a href="GlobalFieldLifting.pdf#page=37">p. 37</a><small> · TeX 2889</small></div><div><details id="NewProof.Selmer.lemma_10_3"><summary><code>NewProof.Selmer.lemma_10_3</code></summary><p class="path">src/NewProof/SelmerFrame.lean</p><pre>NewProof.Selmer.lemma_10_3 {R : Type} [CommRing R] {I : Type} [Fintype I] [DecidableEq I] [IsDomain R] [CharZero R]
+<article class="entry" id="r10.3"><div><h3>Lemma 10.3</h3><a href="GlobalFieldLifting.pdf#page=37">p. 37</a><small> · TeX 2883</small></div><div><details id="NewProof.Selmer.lemma_10_3"><summary><code>NewProof.Selmer.lemma_10_3</code></summary><p class="path">src/NewProof/SelmerFrame.lean</p><pre>NewProof.Selmer.lemma_10_3 {R : Type} [CommRing R] {I : Type} [Fintype I] [DecidableEq I] [IsDomain R] [CharZero R]
   [TopologicalSpace R] [IsTopologicalRing R] [T2Space R] [CompactSpace R] {π : R} {a c : I} (hac : a ≠ c) (hπ : π ≠ 0)
   (hAdic : IsAdic (Ideal.span {π})) :
   ∃ frames B,
@@ -1292,7 +1292,7 @@ lake env python3 verify.py --jobs 1</pre></details>
                       ↑x).trace ≤
                 ↑B ∧
               emultiplicity π (ℓ (LiftingAudit.ElementaryRootJointTests.conjugateRoot hac g)) ≤ ↑B</pre></details></div></article>
-<article class="entry" id="r10.4"><div><h3>Lemma 10.4</h3><a href="GlobalFieldLifting.pdf#page=37">p. 37</a><small> · TeX 2963</small></div><div><details id="NewProof.Selmer.System.LocalConditions.lemma_10_4"><summary><code>NewProof.Selmer.System.LocalConditions.lemma_10_4</code></summary><p class="path">src/NewProof/SelmerActual.lean</p><pre>NewProof.Selmer.System.LocalConditions.lemma_10_4 {R G V : Type} [CommRing R] [Group G] [TopologicalSpace G] {π : R}
+<article class="entry" id="r10.4"><div><h3>Lemma 10.4</h3><a href="GlobalFieldLifting.pdf#page=37">p. 37</a><small> · TeX 2957</small></div><div><details id="NewProof.Selmer.System.LocalConditions.lemma_10_4"><summary><code>NewProof.Selmer.System.LocalConditions.lemma_10_4</code></summary><p class="path">src/NewProof/SelmerActual.lean</p><pre>NewProof.Selmer.System.LocalConditions.lemma_10_4 {R G V : Type} [CommRing R] [Group G] [TopologicalSpace G] {π : R}
   {W : ℕ} {L : V → Type} [(v : V) → Group (L v)] [(v : V) → TopologicalSpace (L v)] {D : NewProof.Selmer.System G π W}
   {loc : (v : V) → L v →* G} {hloc : ∀ (v : V), Continuous ⇑(loc v)} (Z : D.LocalConditions loc hloc)
   (E : NewProof.Selmer.System G π W) {Q : Type} [AddCommGroup Q]
@@ -1310,7 +1310,7 @@ lake env python3 verify.py --jobs 1</pre></details>
       NewProof.Selmer.len R ↥(Z.primal W) - NewProof.Selmer.len R ↥(Z.primal (W - 1)) ∧
     E.lastDimension gen kill&#x27; (Z.dual E t W) =
       NewProof.Selmer.len R ↥(Z.dual E t W) - NewProof.Selmer.len R ↥(Z.dual E t (W - 1))</pre></details></div></article>
-<article class="entry" id="r10.5"><div><h3>Lemma 10.5</h3><a href="GlobalFieldLifting.pdf#page=39">p. 39</a><small> · TeX 3110</small></div><div><details id="NewProof.Selmer.Triples.Setup.Source.lemma_10_5"><summary><code>NewProof.Selmer.Triples.Setup.Source.lemma_10_5</code></summary><p class="path">src/NewProof/SelmerSelect.lean</p><pre>NewProof.Selmer.Triples.Setup.Source.lemma_10_5 {R n D : Type} [CommRing R] [Fintype n] [DecidableEq n] [IsDomain R]
+<article class="entry" id="r10.5"><div><h3>Lemma 10.5</h3><a href="GlobalFieldLifting.pdf#page=39">p. 39</a><small> · TeX 3104</small></div><div><details id="NewProof.Selmer.Triples.Setup.Source.lemma_10_5"><summary><code>NewProof.Selmer.Triples.Setup.Source.lemma_10_5</code></summary><p class="path">src/NewProof/SelmerSelect.lean</p><pre>NewProof.Selmer.Triples.Setup.Source.lemma_10_5 {R n D : Type} [CommRing R] [Fintype n] [DecidableEq n] [IsDomain R]
   [IsDiscreteValuationRing R] {p : ℕ} [Fact (Nat.Prime p)] [Algebra ℤ_[p] R] [Group D] [TopologicalSpace R]
   [IsTopologicalRing R] [TopologicalSpace D] [DiscreteTopology D] {δ : D →* Rˣ}
   {J : Subgroup (GL n (IsLocalRing.ResidueField R) × D × ℤ_[p]ˣ)} {π : R} {i c : n}
@@ -1335,7 +1335,7 @@ lake env python3 verify.py --jobs 1</pre></details>
     NewProof.Selmer.len R ↥(NewProof.Selmer.layer π (A.W - 1) X) =
       NewProof.Selmer.len R ↥(NewProof.Selmer.layer π (A.W - 1) Y) + κ)
   (live : NewProof.Selmer.layer π (A.W - 1) Y ≠ ⊥) : Nonempty (P.Selection S loc F X Y)</pre></details></div></article>
-<article class="entry" id="r10.6"><div><h3>Lemma 10.6</h3><a href="GlobalFieldLifting.pdf#page=41">p. 41</a><small> · TeX 3222</small></div><div><details id="NewProof.Selmer.Triples.Setup.Patch.Enlargement.lemma_10_6"><summary><code>NewProof.Selmer.Triples.Setup.Patch.Enlargement.lemma_10_6</code></summary><p class="path">src/NewProof/SelmerAdded.lean</p><pre>NewProof.Selmer.Triples.Setup.Patch.Enlargement.lemma_10_6 {R n D : Type} [CommRing R] [Fintype n] [DecidableEq n]
+<article class="entry" id="r10.6"><div><h3>Lemma 10.6</h3><a href="GlobalFieldLifting.pdf#page=41">p. 41</a><small> · TeX 3216</small></div><div><details id="NewProof.Selmer.Triples.Setup.Patch.Enlargement.lemma_10_6"><summary><code>NewProof.Selmer.Triples.Setup.Patch.Enlargement.lemma_10_6</code></summary><p class="path">src/NewProof/SelmerAdded.lean</p><pre>NewProof.Selmer.Triples.Setup.Patch.Enlargement.lemma_10_6 {R n D : Type} [CommRing R] [Fintype n] [DecidableEq n]
   [IsDomain R] [IsDiscreteValuationRing R] {p : ℕ} [Fact (Nat.Prime p)] [Algebra ℤ_[p] R] [Group D] [TopologicalSpace R]
   [IsTopologicalRing R] [TopologicalSpace D] [DiscreteTopology D] {δ : D →* Rˣ}
   {J : Subgroup (GL n (IsLocalRing.ResidueField R) × D × ℤ_[p]ˣ)} {π : R} {i c : n}
