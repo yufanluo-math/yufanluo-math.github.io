@@ -1,0 +1,37 @@
+NumberFieldLifting.theorem_1_1 (K k : Type) [Field K] [NumberField K] [Field k] [Finite k] [TopologicalSpace k]
+  [DiscreteTopology k] (n : ℕ) (bar : Field.absoluteGaloisGroup K →* GL (Fin n) k) (cont : Continuous ⇑bar) :
+  NumberFieldLifting.HasLift K k n bar
+'NumberFieldLifting.theorem_1_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+NumberFieldLifting.finiteRamification (K k : Type) [Field K] [NumberField K] [Field k] [Finite k] [TopologicalSpace k]
+  [DiscreteTopology k] (n : ℕ) (bar : Field.absoluteGaloisGroup K →* GL (Fin n) k) (cont : Continuous ⇑bar) :
+  NumberFieldLifting.FiniteRamificationLift K k n bar
+'NumberFieldLifting.finiteRamification' depends on axioms: [propext, Classical.choice, Quot.sound]
+IndependentStatement.numberFieldLifting (K k : Type) [Field K] [NumberField K] [Field k] [Finite k] (n : ℕ)
+  (bar : Field.absoluteGaloisGroup K →* GL (Fin n) k) (cont : Continuous ⇑bar) :
+  ∃ E x,
+    ∃ (_ : CharZero E),
+      ∃ x_2 x_3,
+        FiniteDimensional ℚ_[p₀] E ∧
+          IsScalarTower ℤ_[p₀] ℚ_[p₀] E ∧
+            let R := ↥(integralClosure ℤ_[p₀] E);
+            ∃ (x_4 : IsDiscreteValuationRing R),
+              CharZero R ∧
+                IsAdicComplete (maximalIdeal R) R ∧
+                  Module.Finite ℤ_[p₀] R ∧
+                    Finite (ResidueField R) ∧
+                      CharP (ResidueField R) p₀ ∧
+                        ∃ i ρ,
+                          Function.Injective ⇑i ∧
+                            Continuous ⇑ρ ∧
+                              (∀ (g : Field.absoluteGaloisGroup K) (a b : Fin n),
+                                  (residue R) (↑(ρ g) a b) = i (↑(bar g) a b)) ∧
+                                (∀ (v : HeightOneSpectrum (𝓞 K)),
+                                    ∃ w,
+                                      w.comap (algebraMap K (AlgebraicClosure K)) =
+                                        (HeightOneSpectrum.valuation K v).valuationSubring) ∧
+                                  {v |
+                                      ∃ w,
+                                        w.comap (algebraMap K (AlgebraicClosure K)) =
+                                            (HeightOneSpectrum.valuation K v).valuationSubring ∧
+                                          ∃ g ∈ ValuationSubring.inertiaSubgroup K w, ρ ↑g ≠ 1}.Finite
+'IndependentStatement.numberFieldLifting' depends on axioms: [propext, Classical.choice, Quot.sound]

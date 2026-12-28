@@ -1,0 +1,3554 @@
+\documentclass[11pt,letterpaper,leqno]{amsart}
+\usepackage[OT2,OT1]{fontenc}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{microtype,xurl}
+\raggedbottom
+\usepackage[textwidth=34pc,textheight=52pc,centering,heightrounded]{geometry}
+\usepackage{enumitem}
+\setlist{topsep=.5\baselineskip,itemsep=.3\baselineskip,parsep=0pt}
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+\allowdisplaybreaks[1]
+\widowpenalty=10000
+\clubpenalty=10000
+\setlength{\emergencystretch}{2em}
+\usepackage[hidelinks,bookmarksnumbered=true,unicode=true]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{introquestion}{Question}[section]
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\OO}{\mathcal O}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Fp}{\mathbb F_p}
+\newcommand{\Zp}{\mathbb Z_p}
+\newcommand{\Qp}{\mathbb Q_p}
+\newcommand{\rhobar}{\overline\rho}
+\DeclareSymbolFont{cyrletters}{OT2}{wncyr}{m}{n}
+\DeclareMathSymbol{\Sha}{\mathalpha}{cyrletters}{"58}
+\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\SL}{SL}
+\DeclareMathOperator{\Gal}{Gal}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\Ind}{Ind}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\inv}{inv}
+\DeclareMathOperator{\ad}{ad}
+\DeclareMathOperator{\Teich}{Teich}
+\DeclareMathOperator{\Spec}{Spec}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\rank}{rank}
+
+\DeclareMathOperator{\Ad}{Ad}
+\DeclareMathOperator{\length}{length}
+\DeclareMathOperator{\Cone}{Cone}
+\DeclareMathOperator{\res}{res}
+\DeclareMathOperator{\coker}{coker}
+\DeclareMathOperator{\Span}{span}
+\DeclareMathOperator{\Alt}{Alt}
+\DeclareMathOperator{\Der}{Der}
+\DeclareMathOperator{\Frac}{Frac}
+\DeclareMathOperator{\drk}{drk}
+\DeclareMathOperator{\ord}{ord}
+\DeclareMathOperator{\cor}{cor}
+\newcommand{\nr}{\mathrm{nr}}
+\newcommand{\proofstep}[2]{%
+	\par\smallskip\noindent\textit{Step~#1. #2.}\enspace\ignorespaces}
+\numberwithin{equation}{section}
+\hypersetup{pdftitle={Lifting mod p Galois representations over global fields},
+	pdfauthor={Yufan Luo},
+	pdfkeywords={Galois representations, global fields, lifting problems, Poitou--Tate duality},
+	pdfsubject={Galois representations and deformation theory}}
+
+\title[Lifting mod $p$ Galois representations]{Lifting mod $p$ Galois representations\\over global fields}
+\author{Yufan Luo}
+\address{Shanghai Institute for Mathematics and Interdisciplinary Sciences (SIMIS), Shanghai 200433, China}
+\address{Research Institute of Intelligent Complex Systems, Fudan University, Shanghai 200433, China}
+
+\subjclass[2020]{11F80, 11R34, 11R32}
+\keywords{Galois representations, global fields, lifting problems, Poitou--Tate duality}
+\begin{document}
+	
+	\begin{abstract}
+		Let $K$ be a global field with absolute Galois group $G_{K}$ and let $k$ be a finite field. We prove that every continuous representation $G_K\to\GL_n(k)$ admits a lift to characteristic zero which is unramified outside a finite set of primes of $K$.
+	\end{abstract}
+	
+	\maketitle
+	\tableofcontents
+	
+	\section{Introduction}\label{sec:introduction}
+	
+	Let $K$ be a global field with absolute Galois group $G_K$. Let $k$ be
+	a finite field of characteristic $p$ and let $W(k)$ be the ring of
+	infinite Witt vectors over $k$. We put $E_0=W(k)[1/p]$. Let
+	$\rhobar:G_K\to\GL_n(k)$ be a continuous representation. A \emph{lift
+		to characteristic zero} of $\rhobar$ means a finite extension $E/E_0$
+	and a continuous representation
+	\[
+	\rho:G_K\longrightarrow\GL_n(\mathcal O_E),\qquad
+	\rho\bmod\mathfrak m_E\simeq\rhobar\otimes_k k_E,
+	\]
+	where $\mathcal O_E$, $\mathfrak m_E$, and $k_E$ denote the ring of integers,
+	maximal ideal, and residue field of $E$. In this paper, we study the
+	following question.
+	
+	\begin{introquestion}\label{ques:char-zero-lift}
+		Does every continuous representation $\rhobar:G_K\to\GL_n(k)$ admit a
+		lift to characteristic zero?
+	\end{introquestion}
+	
+	Our main theorem gives an affirmative answer to Question~\ref{ques:char-zero-lift}.
+	
+	\begin{theorem}\label{thm:main}
+		Let $K$ be a global field and let $k$ be a finite field of
+		characteristic $p$. Then, for every $n\geq1$, every continuous
+		representation $\rhobar:G_K\to\GL_n(k)$ admits a lift to characteristic
+		zero that is unramified outside a finite set of primes of $K$.
+	\end{theorem}
+	
+	\begin{remark}\label{rem:scope}
+		\begin{enumerate}
+			\item Let $S$ be a finite set of primes of $K$ containing all
+			primes at which $\rhobar$ ramifies. Then $\rhobar$ need not
+			admit a lift to characteristic zero that is unramified outside
+			$S$ (see \cite[Theorem~1.7]{LuoPrescribed}). In
+			Theorem~\ref{thm:main} we allow $S$ to be enlarged by finitely
+			many auxiliary primes.
+			\item The coefficient extension in Theorem~\ref{thm:main}
+			is necessary in general. For every odd prime $p$, Scavia
+			\cite[Theorem~1.3]{Scavia} constructs a \emph{non-semisimple}
+			representation $G_{\Q}\to\GL_{2p(p-1)}(\Fp)$ which admits no
+			lift to $\Z/p^2\Z$.
+			\item We conjecture that if $\rhobar$ is semisimple, then it
+			always admits a lift to $\GL_n(W(k))$. The author will prove
+			this conjecture in forthcoming work.
+			\item Over a number field, one cannot in general
+			require the lift in Theorem~\ref{thm:main} to be \emph{geometric},
+			that is, unramified outside finitely many primes and de Rham at
+			every prime above $p$. Calegari constructs an even surjection
+			$\rhobar:G_{\Q}\twoheadrightarrow\SL_2(\F_{11})$ admitting no
+			geometric lift \cite[Theorem~1.4 and Corollary~5.5]{Calegari}.
+		\end{enumerate}
+	\end{remark}
+	
+	\subsection{Earlier work}
+	Let $F$ be a local field with absolute Galois group $G_F$.
+	The author proved in \cite[Theorem~1.1]{LuoLocal} that every
+	continuous representation $G_F\to\GL_n(k)$ admits a lift to
+	$\GL_n(W(k))$.
+	
+	For odd $p$, the proof of Serre's modularity conjecture by Khare
+	and Wintenberger \cite{KW1,KW2} (see also \cite{Kisin}) implies that
+	every continuous, odd, absolutely irreducible representation
+	$\rhobar:G_{\Q}\to\GL_2(k)$ admits a lift to characteristic zero.
+	
+	For $K=\Q$ and $p\ge5$, Ramakrishna \cite[Theorem~1]{Ram}
+	constructed finitely ramified lifts to $\GL_2(W(k))$ under
+	hypotheses on the image and cohomology of an absolutely irreducible
+	residual representation. He further developed the method of
+	auxiliary primes in his work on the conjectures of Serre and
+	Fontaine--Mazur \cite{Ram02}.
+	
+	Over an arbitrary number field $K$, Khare and Larsen
+	\cite[Proposition~3.7]{KL} proved that every reducible continuous
+	representation $G_K\to\GL_2(k)$ lifts to $\GL_2(W(k))$.
+	For $p\ge7$, Tomiyama \cite{Tomiyama} proved that a continuous
+	representation $\rhobar:G_K\to\GL_2(k)$ admits a finitely ramified
+	lift to $\GL_2(W(k))$ if
+	$H^2(G_{K_v},\mathfrak{sl}_2(k))=0$ for every $v\mid p$.
+	Here $G_{K_v}$ acts on trace-zero matrices by conjugation through
+	$\rhobar|_{G_{K_v}}$.
+	
+	In higher dimensions, Fakhruddin, Khare and Patrikis
+	\cite[Theorem~6.21]{FKP21} proved a lifting theorem with finite
+	ramification over arbitrary number fields, without an oddness
+	assumption. For $\GL_n$, the hypotheses include that $p$ is
+	sufficiently large in terms of $n$, that $[K(\mu_p):K]=p-1$,
+	and that $\rhobar|_{G_{K(\mu_p)}}$ is absolutely irreducible.
+	The theorem also requires local lifts with a prescribed determinant
+	and a smoothness condition at the primes above $p$. For lifting
+	results allowing ramification at infinitely many primes, see
+	Khare, Larsen and Ramakrishna \cite[Main Theorem]{KLR} and
+	Fakhruddin, Khare and Patrikis \cite[Theorem~B]{FKP21}.
+	
+	For a global function field $K$ with $\operatorname{char}K\ne p$,
+	B\"ockle and Khare \cite{BK05} constructed finitely ramified lifts
+	to $\GL_n(W(k))$ under hypotheses on the residual image and
+	ramification. For $p$ sufficiently large in terms of $n$,
+	Fakhruddin, Khare and Patrikis \cite[Theorem~E]{FKP22} proved
+	a lifting theorem which also applies to certain reducible
+	representations.
+	
+	When $\operatorname{char}K=p$, Theorem~\ref{thm:main} was proved
+	independently by B\"ockle \cite[Theorem~1.7]{Boeckle03} and by
+	Emerton and Kisin \cite[Theorem~0.2]{EK}.
+	In this case one can take the finitely ramified lift to have
+	values in $\GL_n(W(k))$.
+	
+	\subsection{Sketch of the proof}
+	From now on we assume that $\operatorname{char}K\ne p$.
+	We treat number fields and global function fields together.
+	
+	For $n=1$ the Teichm\"uller lift suffices. Suppose that $n\ge2$.
+	Let $\OO$ be the ring of integers of a finite extension of $E_0$
+	and let $\pi$ be a uniformizer. Suppose we have found a lift
+	\[
+	\rho_m:G_K\longrightarrow\GL_n(\OO/\pi^m)
+	\]
+	unramified outside a nonempty finite set $S$ of primes of $K$.
+	If $K$ is a number field, we include in $S$ all infinite primes
+	and all primes above $p$. A lift modulo $\pi^{m+1}$ may require
+	new primes of ramification. If we enlarge $S$ at every step, the
+	limit may be ramified at infinitely many primes.
+	
+	We first fix $\OO$ and construct lifts to arbitrarily high finite
+	precision, allowing $S$ to grow (Proposition~\ref{prop:seed}).
+	We then choose \emph{one} sufficiently precise lift. Keeping this
+	lift fixed, we enlarge $S$ a finite number of times. The resulting
+	set of primes suffices at every higher precision
+	(Proposition~\ref{prop:stop-lift}).
+	
+	Both arguments use the same observation. To gain one more
+	coefficient we allow ourselves to change the last few coefficients
+	of $\rho_m$. For example, suppose $m\ge5$.
+	To reach precision $m+1$ we may keep only $\rho_m\bmod\pi^{m-2}$.
+	We are then free to choose three coefficients. Compare this
+	problem with that of keeping $\rho_m$ fixed and lifting to
+	precision $m+3$. Both corrections are measured modulo $\pi^3$.
+	In these coordinates the first error is $\pi^2$ times the second.
+	
+	More precisely, fix a character $\delta:G_K\to\OO^\times$
+	lifting $\det\rho_m$ and unramified outside $S$. For each $v\in S$
+	fix a lift of $\rho_m|_{G_{K_v}}$ to $\GL_n(\OO)$ with determinant
+	$\delta|_{G_{K_v}}$. Let $\Omega(i,j)$ denote the obstruction
+	class defined in \eqref{eq:obstruction} for lifting
+	$\rho_m\bmod\pi^i$ to precision $j$ with these local lifts and
+	determinant. For $l\ge2$ and $m\ge2l-1$, Lemma~\ref{lem:window}
+	gives
+	\begin{equation}\label{eq:intro-obstruction}
+		\Omega(m-l+1,m+1)=\pi^{l-1}\Omega(m,m+l).
+	\end{equation}
+	A single choice of lifts of the matrices gives the same errors
+	on both sides. On the left we divide the errors by $\pi^{m-l+1}$ and on the right by $\pi^m$.
+	
+	Why is this useful? The changes we allow in the local lifts
+	determine subgroups of the local cohomology groups. The global
+	classes satisfying the orthogonal local conditions form the dual
+	Selmer group $B_l$ (Section~\ref{sec:obstruction}). By
+	Poitou--Tate duality, we can lift from $m-l+1$ to $m+1$
+	with the allowed changes if the obstruction pairs trivially with
+	$B_l$. For $\eta\in B_l$, we have
+	\[
+	\langle\Omega(m-l+1,m+1),\eta\rangle
+	=\langle\Omega(m,m+l),\pi^{l-1}\eta\rangle .
+	\]
+	Thus we need only arrange that $\pi^{l-1}B_l=0$. Since $B_l$ is
+	killed by $\pi^l$, the only cyclic summands we have to remove are
+	those isomorphic to $\OO/\pi^l$. For example, when $l=3$, summands
+	isomorphic to $\OO/\pi$ or $\OO/\pi^2$ contribute nothing to the
+	pairing.
+	
+	We now describe the five steps of the proof.
+	
+	\proofstep{1}{Choose compatible local lifts}
+	At a finite prime of residue characteristic different from $p$,
+	we first lift inertia and then Frobenius. This covers every prime
+	of a function field. For a number field we also need a smooth
+	point of the space of local lifts with prescribed determinant at
+	each prime above $p$. Using the theorem of
+	B\"ockle, Iyengar and Pa\v{s}k\={u}nas \cite{BIP}, we find a
+	solution of the deformation equations over a power series ring
+	in one variable in characteristic $p$ with a nonzero Jacobian
+	minor. We substitute $\pi=\zeta_{p^r}-1$ for this variable
+	modulo $p$. For sufficiently large $r$ the resulting approximation
+	lifts to an exact solution by Newton's method. In Sections~\ref{sec:framed} and~\ref{sec:local}
+	we choose all the local lifts over a common coefficient ring
+	and arrange that the local determinants are the restrictions of
+	a single global character.
+	
+	\proofstep{2}{Prescribe inertia and Frobenius}
+	Let $J$ be a finite quotient of $G_K$ through which both the
+	representation we want to lift and the prescribed characters
+	factor. A dual cocycle that does not factor through $J$ can detect
+	two Frobenius elements with the same image in $J$. By choosing
+	pairs of new primes with these Frobenius elements and prescribing
+	opposite inertia values, we can cancel the corresponding pairings.
+	Thus we need only deal with classes inflated from $J$
+	(Lemma~\ref{lem:inertia}). The resulting Frobenius matrices at
+	the new primes may prevent further lifting. When the error is a
+	product of commutators in a suitable subgroup, we can move the
+	ramification to other primes and prescribe Frobenius there as well
+	(Lemma~\ref{lem:move}).
+	
+	\proofstep{3}{Construct a lift with large congruence image}
+	Given $h\ge3$, choose $\OO$ so that $v_\pi(p)>h$. After extending
+	$k$ we have $\OO/\pi^h\simeq k[t]/(t^h)$ via $t\mapsto\pi$.
+	We prescribe two kinds of inertia matrices. The matrices $I+tN$
+	with $N^2=0$ supply all traceless directions in degree one.
+	The diagonal matrices $I+tE_{ii}$ allow us to obtain the higher
+	congruence subgroups by taking commutators, even when $p\mid n$
+	(Lemma~\ref{lem:graded}). For this we choose the determinant
+	character along with the representation.
+	
+	How can we make the obstruction vanish on the classes inflated
+	from $J$ while retaining these inertia matrices? We start with many
+	sets of variables, each giving all the required inertia matrices.
+	Keeping or discarding each set gives a system of polynomial
+	equations in variables taking the values zero and one. Both the
+	number of equations and their degrees are bounded independently
+	of the number of sets. The zero solution therefore cannot be
+	the only one when there are sufficiently many sets
+	(Proposition~\ref{prop:many-variables}).
+	
+	\proofstep{4}{Lift to arbitrary precision over a fixed ring}
+	The diagonal primes in Step~3 serve a second purpose. We can
+	vary Frobenius at these primes while keeping inertia fixed.
+	Proposition~\ref{prop:diagonal} gives a power $w$ of $p$, depending
+	only on $n,p,k$, such that $\pi^{w-1}$ kills every class inflated
+	from the finite image and orthogonal to these variations. We choose
+	$w$ first, then take $h=3w$ in Step~3. By
+	\eqref{eq:intro-obstruction} with $l=w$, we can vary Frobenius
+	so that the obstruction annihilates all the inflated classes.
+	Step~2 now applies at every higher precision
+	(Lemma~\ref{lem:mixed-step}).
+	
+	At this stage we could already take a limit if we allowed
+	infinitely many primes of ramification. For the last step we
+	need a bound on the depth at which local corrections are possible.
+	Section~\ref{sec:uniform} gives a bound independent of both the
+	precision and the new primes.
+	
+	\proofstep{5}{Fix the set of primes}
+	Choose a second length $W$, now allowed to depend on $\OO$,
+	and one sufficiently precise lift $P_N$ from Step~4.
+	If the dual Selmer group has a summand of length $W$, a comparison
+	at lengths $W$ and $W-1$ gives a summand of length $W$ in the
+	Selmer group as well. Over a function field the two groups have
+	the same number of summands of length $W$. We choose a prime
+	at which we can detect
+	both summands. Allowing one direction of ramification at this
+	prime removes dual classes. Imposing one equation on Frobenius
+	may introduce new dual classes, but the Selmer class bounds the
+	gain. The loss is strictly larger (Lemma~\ref{lem:stop-drop}).
+	
+	The length of the dual Selmer group can decrease only finitely
+	many times. We arrive at a fixed set $S$ with $\pi^{W-1}B_W=0$.
+	We now apply \eqref{eq:intro-obstruction} with $l=W$ at every
+	higher precision, keeping the same set $S$ and the same dual
+	Selmer group. The congruences
+	\[
+	P_{m+1}\equiv P_m\pmod{\pi^{m-W+1}}\qquad(m\ge N)
+	\]
+	show that every fixed reduction eventually stabilizes. The
+	compatible stable reductions give the desired lift.
+	
+	\subsection{Notation}
+	When we extend residue fields, $k_0$ denotes the original field and $k$ a finite
+	extension chosen during the construction. A lift of a $k_0$-basis of $k$
+	is a $W(k_0)$-basis of $W(k)$, by successive approximation and reduction
+	of a primitive relation modulo $p$. In particular, all the coefficient
+	extensions used below are finite over $W(k_0)[1/p]$.
+	
+	For a prime $v$ of $K$ write $K_v$ for the completion and
+	$G_v=G_{K_v}$. A choice of a prime above $v$ identifies $G_v$
+	with a decomposition subgroup of $G_K$. For a finite prime $v$
+	write $\ell_v$ for the residue characteristic and $\mathrm Nv$
+	for the cardinality of the residue field. For a nonempty finite
+	set $S$ of primes let $G_{K,S}$ denote the Galois group over $K$
+	of the maximal separable extension of $K$ unramified at all
+	finite primes outside $S$.
+	
+	If $K$ is a function field, let $\F_{q_0}$ be the full field of
+	constants of $K$. Every prime $v$ is a closed point of the smooth
+	projective curve $C$ over $\F_{q_0}$ with function field $K$.
+	In particular, $v$ is finite, $\ell_v=\operatorname{char}K\ne p$
+	and $\mathrm Nv=q_0^{\deg v}$, where the degree is taken over
+	$\F_{q_0}$. Since $S$ is nonempty, $C\setminus S$ is affine
+	and equals $\Spec\OO_{K,S}$.
+	
+	All finite Galois modules are discrete with continuous action.
+	All cohomology is continuous. For a finite $\Fp[G_K]$-module
+	$V$ put $V^D=\Hom_{\Fp}(V,\Fp)(1)$. The action of $G_K$ on
+	$\mathfrak{sl}_n(k)$ is given by
+	$g\cdot X=\rhobar(g)X\rhobar(g)^{-1}$. We write $\tr$ for the
+	matrix trace and $\Tr$ for the field trace.
+	
+	We use $\rhobar$ also for the scalar extension of the given representation.
+	Unless otherwise specified, $\OO$ is the ring of integers of a finite
+	extension of $W(k)[1/p]$, $\pi$ is a uniformizer, and $v_\pi(\pi)=1$.
+	We fix two compatible systems of primitive $p^r$th roots of
+	unity, $\zeta_{p^r}\in\overline{\Q}_p$ for the coefficient rings
+	and $\xi_{p^r}\in K^{\mathrm{sep}}$ for Galois cohomology.
+	A representation $P$ of \emph{height $m$} takes values in
+	$\GL_n(\OO/\pi^m)$. Keeping the first $i$ coefficients of $P$
+	means fixing $P\bmod\pi^i$. We write $\ell$ for length over $\OO$.
+	For homomorphisms $\rho_1,\ldots,\rho_a$ with common domain $G$,
+	we write $\ker(\rho_1,\ldots,\rho_a)$ for the intersection of
+	the kernels. The \emph{joint image} is the image of
+	$g\mapsto(\rho_1(g),\ldots,\rho_a(g))$.
+	A congruence of \emph{depth $a$} is a congruence modulo $\pi^a$.
+	We call a specified local lift a \emph{local target}. At a prime
+	already in $S$ we try to retain this lift when enlarging $S$.
+	
+	\subsection{Formal verification in Lean}\label{sec:lean}
+	The numbered results of this paper have been formalized in Lean~4
+	\cite{MU21} (\href{https://github.com/leanprover/lean4/releases/tag/v4.33.1}{version~4.33.1})
+	using the mathlib4 library \cite{The20}
+	(\href{https://github.com/leanprover-community/mathlib4/commit/0df444a360eaa60ab8c11dca51a86af692955474}{commit~\texttt{0df444a}}).
+	The formalization is \texttt{sorry}-free and depends only on the standard
+	Lean axioms \texttt{Classical.choice}, \texttt{propext}, and \texttt{Quot.sound}.
+
+	In formalizing the argument of this paper, we take certain results from the
+	literature as explicit hypotheses. In equal characteristic, we use the lifting
+	theorem proved independently by B\"ockle \cite[Theorem~1.7]{Boeckle03} and by
+	Emerton and Kisin \cite[Theorem~0.2]{EK}. For number fields and for global
+	function fields of characteristic different from $p$, we have also verified
+	Theorem~\ref{thm:main} without these additional hypotheses.
+
+	The code, a concordance with the paper and verification instructions are available at\\
+	\url{https://yufanluo-math.github.io/files/global-field-lifting/}.
+
+	\section{Duality and lifting with local conditions}\label{sec:preliminaries}
+	
+	Let $V$ be a finite $p$-primary $G_K$-module. Let $S$ be a
+	nonempty finite set of primes of $K$. We say that $S$ is
+	\emph{admissible} for $V$ in the following cases.
+	\begin{enumerate}
+		\item For a number field $K$, we require $S$ to contain all infinite
+		primes, all primes above $p$ and all primes where $V$ is ramified.
+		\item For a function field $K$, we require only that $S$ contain all primes
+		where $V$ is ramified.
+	\end{enumerate}
+	We use the same convention for a representation. For several
+	modules or representations we require $S$ to be admissible for
+	each one.
+	
+	Suppose $S$ is admissible for $V$. Then $G_K$ acts on $V$
+	through $G_{K,S}$ and $\#V$ is a unit in $\OO_{K,S}$. Indeed,
+	$\ell_v\ne p$ at every finite prime $v\notin S$.
+	We write $H^i_S(V)=H^i(G_{K,S},V)$.
+	In the number field case we use Tate cohomology at the infinite
+	primes in the duality sequences. In formulas for orders, $H^0$
+	always denotes ordinary invariants.
+	
+	\subsection{Pairings}
+	The pairing $(X,A)\mapsto\Tr_{k/\Fp}\tr(XA)$ on
+	$\mathfrak{gl}_n(k)$ is perfect. The annihilator of
+	$\mathfrak{sl}_n(k)$ is the line $kI$. Indeed, the off-diagonal
+	matrix units and the diagonal differences, together with all
+	their $k$-multiples, test the off-diagonal entries and the
+	differences of diagonal entries of $A$. Thus
+	\[
+	\mathfrak{sl}_n(k)^D\simeq
+	\bigl(\mathfrak{gl}_n(k)/kI\bigr)(1),
+	\]
+	even when $p\mid n$. We denote the $p$-adic cyclotomic character
+	by $\epsilon_p$ and the reduction modulo $p$ by $\bar\epsilon_p$.
+	
+	Let $V$ be a finite $G_K$-module killed by $p^a$, and put
+	$V^D=\Hom(V,\mu_{p^a})$. Suppose $S$ is admissible for $V$. Then $S$
+	is also admissible for the Cartier dual $V^D$. Indeed, every
+	$v\notin S$ is finite with $\ell_v\ne p$, so inertia at $v$
+	acts trivially on $\mu_{p^a}$. For local classes
+	$x_v\in H^1(K_v,V)$ and $y_v\in H^1(K_v,V^D)$ put
+	\[
+	(x,y)_S=\sum_{v\in S}\inv_v(x_v\cup y_v).
+	\]
+	At every $v\notin S$ the unramified subgroups are exact
+	annihilators under local Tate duality. By the Poitou--Tate
+	sequence the images of
+	\[
+	H^1_S(V)\longrightarrow\prod_{v\in S}H^1(K_v,V),
+	\qquad
+	H^1_S(V^D)\longrightarrow\prod_{v\in S}H^1(K_v,V^D)
+	\]
+	are exact annihilators under $(\ ,\ )_S$
+	\cite[I, Theorems~2.6 and~4.10]{Milne}.
+	
+	Use the primitive $p$th root of unity $\xi_p\in K^{\mathrm{sep}}$
+	to identify the underlying group of $\mu_p$ with $\Fp$.
+	Normalize the invariant on $p$-torsion by $1/p\mapsto1$.
+	At a finite prime $v$ with $\ell_v\ne p$ we choose
+	a prime above $v$, an arithmetic Frobenius lift $\phi$, and a generator
+	$\tau$ of the pro-$p$ part of tame inertia carrying $\varpi_v^{1/p}$
+	to $\xi_p\varpi_v^{1/p}$ for a uniformizer $\varpi_v$. When evaluating
+	a cochain we choose a lift of $\tau$ to inertia. Let $u_v$ be the
+	unramified $\Fp$-valued character with $u_v(\phi)=1$. For
+	$V$ killed by $p$, $C\in V^{G_{K_v}}$ and $\eta\in Z^1(K_v,V^D)$ we have
+	\begin{equation}\label{eq:fixed-frobenius-pairing}
+		\inv_v((u_v C)\cup\eta)=\langle C,\eta(\tau)\rangle.
+	\end{equation}
+	To see this, evaluate $\eta$ at $C$ to get a Kummer class.
+	We recall the sign convention for this calculation, which we
+	will also use with $m$ a higher power of $p$. Let $u$ be the
+	unramified character with $u(\phi)=1\in\Z/m\Z$, and let
+	$\kappa(a)$ be the Kummer class of $a\in K_v^\times$. Then
+	\[
+	\inv_v(u\cup\kappa(a))=v(a)/m\quad\text{in }\Q/\Z .
+	\]
+	Indeed, choose integer representatives $U$ for the values of $u$
+	on the cyclic quotient cut out by $u$ and put $b^m=a$. The coboundary of $g\mapsto b^{U(g)}$
+	is $(\kappa(a)\cup u)a^{dU/m}$. Graded commutativity therefore
+	represents $u\cup\kappa(a)$ by $a^{dU/m}$ in the Brauer group.
+	The invariant of this class is $v(a)/m$ by the definition using arithmetic
+	Frobenius \cite[Part~II, \S4, (4.1), (4.5)--(4.6)]{NeukirchCFT}.
+	Since $\tau$ acts on $a^{1/p}$ through $\xi_p^{v(a)}$,
+	this proves \eqref{eq:fixed-frobenius-pairing}, also for ramified $V$.
+	
+	\subsection{Local lifts and Frobenius}
+	An \emph{integral local lift} at $v$ is a continuous lift of
+	$\rhobar|_{G_{K_v}}$ to the chosen coefficient ring, with the
+	prescribed determinant. To compare a finite-level representation
+	with such a lift, we allow conjugation by a matrix congruent to
+	$I$ modulo the uniformizer. When the residual action is trivial,
+	first-order coboundaries vanish.
+	
+	\begin{lemma}\label{lem:cyclotomic-open}
+		Let $H$ be an open subgroup of $G_K$. Then
+		$\epsilon_p(H)$ is open in $\Zp^\times$. In particular,
+		$1+p^a\in\epsilon_p(H)$ for all sufficiently large integers $a$.
+	\end{lemma}
+	
+	\begin{proof}
+		Let $L$ be the fixed field of $H$. If $K$ is a number field,
+		put $F=\Q(\mu_{p^\infty})$. Then $\epsilon_p(H)$ identifies
+		with $\Gal(F/(L\cap F))$, which is open in $\Zp^\times$ since
+		$L\cap F$ is finite over $\Q$.
+		
+		Suppose that $K$ is a function field and that $\F_{q_0^f}$ is
+		the full field of constants of $L$. All roots of unity of
+		$p$-power order are constants. Hence
+		$\epsilon_p(H)=\overline{\langle q_0^f\rangle}$.
+		Choose a positive power $u$ of $q_0^f$ in $1+p\Zp$ for odd $p$
+		and in $1+4\Z_2$ for $p=2$. Since $u$ is an integer greater
+		than one, $\log u\ne0$. Thus $\Zp\log u$ is open in $\Zp$,
+		which proves the assertion.
+	\end{proof}
+	
+	We always prescribe Frobenius in the joint image, since the
+	fields cut out by the individual coordinates may intersect.
+	Let $M/K$ be the finite Galois extension cut out by this image
+	and let $g\in\Gal(M/K)$. We can choose a prime $q$ outside any
+	given finite set and a prime above $q$ with arithmetic Frobenius
+	$g$. For number fields this is the Chebotarev density theorem
+	\cite[Chap.~VII, Theorem~13.4]{Neukirch}.
+	
+	For function fields one must take account of the constants.
+	If the full field of constants of $M$ is $\F_{q_0^d}$ and $g$
+	acts on $\F_{q_0^d}$ by $x\mapsto x^{q_0^a}$, then we can take
+	$q$ of any sufficiently large degree congruent to $a$ modulo $d$
+	\cite[Theorem~1.4]{Fried}. In both cases a choice of the prime
+	above $q$ realizes the specified element of the conjugacy class.
+	When the joint image includes $\epsilon_p\bmod p^b$, the
+	cyclotomic coordinate of $g$ gives $\mathrm Nq\bmod p^b$.
+	
+	\subsection{The obstruction class}\label{sec:obstruction}
+	Let $S$ be admissible for the finite $p$-primary $G_K$-module $V$.
+	We may also write $V^D=\Hom(V,(\Qp/\Zp)(1))$. If $V$ is an
+	$\OO$-module, scalars act on $V^D$ by precomposition. We use the
+	complex of continuous cochains with compact support, namely the
+	mapping cone of restriction to the local cochains, shifted by $-1$.
+	For a number field we take complete Tate cochains at the infinite
+	primes. In particular, the complex at a complex prime may be taken
+	to be zero.
+	The pairing
+	\begin{equation}\label{eq:pair}
+		H^2_c(G_{K,S},V)\times H^1_S(V^D)\longrightarrow\Qp/\Zp
+	\end{equation}
+	is perfect. The map from the direct sum of the local $H^1$ groups to
+	$H^2_c$ is transpose to localization up to the choice of sign.
+	These assertions follow from
+	\cite[Definition~4.2.1 and Theorem~4.2.6]{LimPT}, applied with
+	coefficient ring $\Zp$ to a finite module in degree zero. We record
+	the signs in the cone in order to describe the local term explicitly.
+	
+	Consider an exact sequence of finite groups
+	$1\to V\to\widetilde J\to J\to1$ with abelian $p$-primary kernel.
+	Let $P:G_{K,S}\to J$ be a continuous homomorphism. For each
+	$v\in S$ fix a continuous lift $\sigma_v:G_v\to\widetilde J$
+	of $P|_{G_v}$. The action on $V$ is the conjugation action of
+	$J$ pulled back by $P$. In a matrix lifting problem with fixed
+	determinant we take the pullback that records this determinant.
+	Choose a normalized continuous section $s$ over
+	the given representation, as a map of sets. In additive notation for
+	the kernel, define
+	\[
+	c(g,h)=s(g)s(h)s(gh)^{-1},\qquad b_v(g)=\sigma_v(g)s(g)^{-1}.
+	\]
+	Associativity and the local homomorphism property give
+	$dc=0$ and $db_v=-\res_v c$. With the differential
+	\[
+	(f,(t_v)_v)\longmapsto (df,(-\res_v f-dt_v)_v)
+	\]
+	on the cone, the pair is a cocycle. We call
+	\begin{equation}\label{eq:obstruction}
+		\Omega(P,(\sigma_v)_{v\in S})=[c,(b_v)_{v\in S}]
+		\in H^2_c(G_{K,S},V)
+	\end{equation}
+	the \emph{obstruction class} for lifting $P$ with the prescribed
+	local lifts. We abbreviate the class to $\Omega$ when the data
+	are understood. The class $\Omega$ is independent of the choice
+	of $s$. Indeed, replacing $s$ by $g\mapsto f(g)s(g)$ replaces
+	$c$ by $c+df$ and $b_v$ by $b_v-\res_v f$. At a real prime with complex conjugation
+	$\iota$, one reads normalized cochains in degrees one and two at
+	$\iota$ and $(\iota,\iota)$, respectively. The two relevant
+	differentials are $\iota-1$ and $1+\iota$.
+	
+	Suppose the allowable changes of the local lifts give subgroups
+	$L_v\subset H^1(K_v,V)$. The corresponding dual Selmer group is
+	\[
+	B=\{\eta\in H^1_S(V^D):\res_v\eta\in L_v^\perp\text{ for every }v\in S\}.
+	\]
+	If $\Omega$ annihilates $B$, duality shows that $\Omega$ lies in the image of
+	$\bigoplus_v L_v$ under the local boundary. More explicitly, for
+	suitable local representatives $z_v$ of classes in $L_v$ one has
+	\begin{equation}\label{eq:correction}
+		c=df,\qquad b_v=z_v-\res_v f-dt_v.
+	\end{equation}
+	The section $g\mapsto(-f(g))s(g)$ is now a homomorphism.
+	The remaining local errors are $z_v-dt_v$. If the allowed changes
+	include coboundaries, we can change the local lifts by
+	$-z_v+dt_v$ to obtain exact agreement. For local lifts prescribed
+	up to conjugacy, conjugation by elements of $V$ absorbs the
+	coboundaries.
+	
+	\subsection{Allowing earlier coefficients to change}
+	The two problems in \eqref{eq:intro-obstruction} have the same
+	coefficient module. The difference lies in the precision that we
+	insist on preserving. Write $O_l$ for the obstruction when we
+	keep all $m$ coefficients and $\Omega_l$ for the obstruction when
+	we keep only the first $m-l+1$.
+	
+	\begin{lemma}\label{lem:window}
+		Let $S$ be a nonempty finite set of primes of $K$. If $K$ is
+		a number field, assume that $S$ contains all infinite primes
+		and all primes above $p$. Let $l\ge2$, $m\ge2l-1$, and put
+		$a=m-l+1$. Let
+		\[
+		P_m:G_{K,S}\to\GL_n(\OO/\pi^m),\qquad
+		\delta:G_{K,S}\to\OO^\times
+		\]
+		be continuous homomorphisms with $\det P_m=\delta\bmod\pi^m$. For every $v\in S$
+		fix a continuous lift $\sigma_v:G_v\to\GL_n(\OO)$ of $P_m|_{G_v}$
+		with determinant $\delta|_{G_v}$. Put $T_l=\mathfrak{sl}_n(\OO/\pi^l)$
+		with the conjugation action of $P_m\bmod\pi^l$ and $D_l=T_l^D$.
+		
+		With determinant $\delta$ and local lifts $(\sigma_v)_{v\in S}$
+		at the indicated precisions, let $O_l$ be the obstruction class
+		for lifting $P_m$ modulo $\pi^{m+l}$, and let $\Omega_l$ be the one
+		for lifting $P_m\bmod\pi^a$ modulo $\pi^{m+1}$. Then
+		\begin{equation}\label{eq:window}
+			\Omega_l=\pi^{l-1}O_l\qquad\text{in }H^2_c(G_{K,S},T_l).
+		\end{equation}
+		In particular $\Omega_l$ pairs trivially with every element of
+		$H^1_S(D_l)$ killed by $\pi^{l-1}$.
+	\end{lemma}
+	
+	\begin{proof}
+		Put $a=m-l+1$. For $i=m$ and $i=a$ the kernel of the
+		fixed-determinant lifting problem from height $i$ to height
+		$i+l$ identifies with $T_l$ by
+		\[
+		I+\pi^i X\longmapsto X\bmod\pi^l .
+		\]
+		Indeed $i\ge l$, so multiplication is additive in the kernel,
+		the determinant condition is $\tr X=0$, and conjugation factors
+		through $P_m\bmod\pi^l$.
+		
+		Choose one normalized section $s$ to height $m+l$ by lifting
+		the finitely many joint values of $P_m$ and $\delta\bmod\pi^{m+l}$
+		and rescaling one row to correct the determinant. The errors
+		$s(g)s(h)s(gh)^{-1}$ and $\sigma_v(g)s(g)^{-1}$ have the form
+		$I+\pi^m c(g,h)$ and $I+\pi^m b_v(g)$. Reduce the same section
+		to height $m+1=a+l$. For either error we have
+		\[
+		I+\pi^m X=I+\pi^a\bigl(\pi^{l-1}X\bigr).
+		\]
+		Thus the cocycle for $\Omega_l$ is $\pi^{l-1}$ times the cocycle
+		for $O_l$, including the local terms. This proves \eqref{eq:window}.
+		The last assertion follows by moving $\pi^{l-1}$ to the second
+		argument of \eqref{eq:pair}.
+	\end{proof}
+	
+	Using a single section gives more than divisibility of the error
+	matrices. We know that the quotient $(c,(b_v)_v)$ is a
+	cocycle. This is why the divisibility holds in cohomology.
+	
+	\section{Local lifts at primes above \texorpdfstring{$p$}{p}}\label{sec:framed}
+	
+	This section is needed only when $K$ is a number field.
+	We need local lifts over fields of a particular form. The reason is that
+	later we shall prescribe diagonal inertia using roots of unity. The next
+	theorem allows us to use the same cyclotomic field for both purposes.
+	
+	We keep a basis throughout, so that two
+	lifts with different matrices are distinct even if they are conjugate.
+	This is the meaning of \emph{framed}.
+	
+	\begin{theorem}\label{thm:transverse}
+		Let $n\ge1$, let $F/\Qp$ be finite and let
+		$\rhobar_F:G_F\to\GL_n(k)$ be a continuous representation.
+		Put $\psi=[\det\rhobar_F]$, the Teichm\"uller lift of
+		$\det\rhobar_F$, and $d=(1+[F:\Qp])(n^2-1)$.
+		Then there exist a finite extension $l/k$ and an integer
+		$r_0\ge1$ such that, for every $r\ge r_0$, there is a
+		continuous lift
+		\[
+		\rho_F:G_F\longrightarrow\GL_n(W(l)[\zeta_{p^r}]),\qquad
+		\det\rho_F=\psi .
+		\]
+		The corresponding point of the generic fibre of the framed deformation
+		ring with determinant $\psi$ is smooth of dimension $d$. In a
+		neighbourhood of this point one can take as analytic coordinates
+		$d$ matrix entries of the images of finitely many elements of $G_F$.
+	\end{theorem}
+	
+	\begin{proof}
+		We first solve the deformation equations over a power series
+		ring in one variable in characteristic $p$, keeping a Jacobian
+		minor nonzero. Substitution of a cyclotomic uniformizer for
+		the variable then gives an approximation to which Newton's
+		method applies.
+		
+		\proofstep{1}{Write the equations for framed lifts}
+		Put $G=G_F$, $W=W(k)$ and $H=\ker\rhobar_F$. Write
+		$H^{(p)}$ for the maximal pro-$p$ quotient of $H$.
+		All lifts to finite local coefficient rings factor through
+		$G'=G/\ker(H\to H^{(p)})$, since the kernel of reduction of matrices
+		is a $p$-group. This quotient is topologically finitely generated.
+		Indeed, $H^1(H,\Fp)$ is finite by Kummer theory after adjoining $\mu_p$
+		to the fixed field of $H$. Restriction is injective since the degree
+		is prime to $p$, and the multiplicative group of a local field
+		of characteristic different from $p$ modulo $p$th powers is
+		finite. At a finite prime $v$ with $\ell_v\ne p$, finiteness
+		follows from the fact that raising to the $p$th power is an
+		automorphism of the group of principal units.
+		
+		Choose generators of $G'$ and lift their residual matrices to $W$.
+		Add an independent variable to each entry. The group relations and
+		the determinant equations cut out the framed ring $R=W[[X_1,\ldots,X_m]]/J$.
+		Indeed, on each Artin quotient these equations say exactly that the
+		matrices define a continuous lift with determinant $\psi$.
+		
+		Choose a finite extension $L/W[1/p]$ containing the images of all
+		embeddings of $F$ and with residue field $k_L$ over which all
+		constituents of $\rhobar_F$ are absolutely irreducible. Since $\OO_L/W$
+		is finite free, $R\otimes_W\OO_L$ is the corresponding framed ring
+		over $\OO_L$ with determinant fixed on all of $G$. By
+		\cite[\S1.4, Corollary~5.4(1) and Theorem~5.6]{BIP} this ring
+		is a flat
+		complete intersection of relative dimension $d$ with integral special
+		fibre. Thus $A=R/pR$ is a domain of dimension $d$, since extending
+		scalars from $k$ to $k_L$ gives that special fibre. The presentation
+		over $\OO_L$ has kernel generated by $c=m-d$ elements by
+		\cite[Theorem~21.2(ii)]{Matsumura}. The minimal number of generators
+		of $J$ is unchanged by this extension, as one sees by reducing $J$
+		modulo the maximal ideal of the power series ring. Hence
+		\begin{equation}\label{eq:integral-presentation}
+			R=W[[X_1,\ldots,X_m]]/(F_1,\ldots,F_c).
+		\end{equation}
+		
+		\proofstep{2}{Choose a one-parameter solution modulo $p$}
+		We first find a solution of \eqref{eq:integral-presentation}
+		modulo $p$ at which a maximal Jacobian minor is nonzero as a
+		power series. The local ring at the generic point of $A$ is
+		a field. Nagata's
+		Jacobian criterion \cite[Theorem~30.10]{Matsumura} applied to the
+		height-$c$ prime $(\bar F_1,\ldots,\bar F_c)$ in $k[[X_1,\ldots,X_m]]$
+		gives a Jacobian minor $\Delta$ of size $c$ whose image $a$ in $A$
+		is nonzero. Only the variable derivatives occur since $k$ is perfect.
+		For $c=0$ take $\Delta=1$.
+		
+		We seek a local map $A\to l[[t]]$ that does not kill $a$.
+		For $a$ a unit the residue map suffices. Otherwise extend $a$
+		to a system of parameters $a,x_2,\ldots,x_d$ of the complete local
+		domain $A$. By \cite[proof of Theorem~29.4(iii)]{Matsumura}, $A$ is
+		finite over the power series subring $k[[a,x_2,\ldots,x_d]]$.
+		Quotient by a prime lying over $(x_2,\ldots,x_d)$. The resulting
+		domain embeds into the ring of integers of a finite extension of
+		$k((a))$. This ring is $l[[t]]$ for a finite extension $l/k$.
+		The map is local by integrality, and $a$ remains nonzero.
+		
+		\proofstep{3}{Lift the solution to characteristic zero}
+		Let $b$ be the order of the resulting series for $a$.
+		Put $\pi=\zeta_{p^r}-1$ and $\OO=W(l)[\zeta_{p^r}]$. The cyclotomic
+		Eisenstein polynomial identifies $\OO/p$ with $l[t]/(t^e)$ by
+		$t\mapsto\pi$, where $e=p^{r-1}(p-1)$. Choose $e>2b$.
+		Lift the images of the variables to $\pi\OO$. All equation errors
+		lie in $\pi^e\OO$ and the minor has valuation $b$.
+		
+		Keep the $d$ variables outside the minor fixed and apply Newton's
+		method to the others. If the errors lie in $\pi^u\OO$ with $u>2b$,
+		the inverse Jacobian gives a correction in $\pi^{u-b}\OO$.
+		This preserves the valuation of the minor and puts the errors in
+		$\pi^{2(u-b)}\OO$. Iteration converges to an exact solution.
+		The map consisting of the equations and the $d$ fixed variables
+		has invertible derivative there. The analytic inverse function theorem
+		\cite[Part~II, Chap.~III, \S9]{SerreLie} gives the asserted coordinates,
+		also after any finite extension of the coefficient field.
+	\end{proof}
+	
+	\section{Local lifts and the choice of determinant}\label{sec:local}
+	
+	From now on we assume $n\ge2$.
+	The local lifts must have determinants coming from a single global
+	character. We also need to increase the ramification index later
+	without changing the chosen lifts.
+	
+	\begin{proposition}\label{prop:local-coefficients}
+		Let $\rhobar:G_K\to\GL_n(k)$ be continuous and let $S$ be a finite
+		admissible set for $\rhobar$. Then there exist a finite extension
+		$k'/k$, a continuous character $\chi:G_K\to\{\pm1\}$ and an
+		integer $r_0\ge1$ with the following properties. Put
+		\[
+		S_0=S\cup\operatorname{Ram}(\chi),\qquad
+		\delta=[\det\rhobar]\chi,\qquad
+		\OO_r=W(k')[\zeta_{p^r}].
+		\]
+		For each $r\ge r_0$ and each $v\in S_0$ there is a continuous
+		representation $\sigma_v:G_v\to\GL_n(\OO_r)$ lifting
+		$\rhobar|_{G_v}\otimes_k k'$ and satisfying $\det\sigma_v=\delta|_{G_v}$.
+		
+		If $p$ is odd, then we may take $\chi=1$. The field $k'$ may
+		be chosen to contain any given finite extension of $k$.
+		
+		If $K$ is a number field, then at every $v\mid p$ the lift
+		$\sigma_v$ can be chosen to give a smooth point of dimension
+		$(1+[K_v:\Qp])(n^2-1)$ in the generic fibre of the framed
+		deformation ring with determinant $\delta|_{G_v}$. In this case,
+		when $p=2$, we may choose $\chi$ trivial at every $v\mid 2$.
+	\end{proposition}
+	
+	\begin{proof}
+		As we enlarge the residue field, we continue to denote the
+		enlarged field by $k$. We first construct local lifts of determinant
+		$[\det\rhobar]$ up to a possible quadratic factor when $p=2$.
+		We then choose a global character realizing all the local
+		determinants.
+		
+		\proofstep{1}{Choose the lifts above $p$ in the number field case}
+		For a function field we start with Step~2. For a number field,
+		at each $v\mid p$ use Theorem~\ref{thm:transverse} with
+		$F=K_v$ and the restriction of $[\det\rhobar]$. Take a common
+		extension of the finitely many residue fields. The nonzero
+		Jacobian minors remain nonzero under further extensions.
+		
+		\proofstep{2}{Lift the tame action}
+		Let $v\in S$ be a finite prime with $\ell_v\ne p$, and put
+		$F=K_v$ and $Q=\mathrm Nv$. First suppose that inertia acts
+		through the pro-$p$ quotient of tame inertia. A generator
+		acts on the residual space by a unipotent matrix.
+		Lift the Jordan matrix by taking multiplication by $1+t$ on
+		\[
+		\bigoplus_j (W(k)[t]/t^j)^{m_j},
+		\]
+		and denote the resulting matrix by $U$. Taking constant terms on the
+		equal-length blocks gives a split algebra map
+		\[
+		q:\End_{W(k)[t]}\Bigl(\bigoplus_j(W(k)[t]/t^j)^{m_j}\Bigr)
+		\longrightarrow\prod_j M_{m_j}(W(k)).
+		\]
+		Every endomorphism lifts modulo $p$, since a map from a block
+		of length $j$ to one of length $l$ is given by the image of $1$,
+		an arbitrary multiple of $t^{\max(0,l-j)}$. On each graded piece
+		of the $t$-adic filtration in degree $a$ the matrix of a centralizer unit $C$
+		is block triangular with diagonal blocks $q_j(C)$ for $j>a$.
+		Hence $\det C=\prod_j\det(q_j(C))^j$. Lift each diagonal block
+		with Teichm\"uller determinant by rescaling a row and lift the
+		remaining entries arbitrarily. This lifts $C$ with Teichm\"uller
+		determinant.
+		
+		We now construct Frobenius. On a block of length $j$ the
+		substitution $S_j f(t)=f((1+t)^Q-1)$ conjugates $U$ to $U^Q$.
+		To normalize $\det S_j$ choose $u\equiv1$ modulo the maximal
+		ideal with $u^2=Q/[\bar Q]$ and put
+		\[
+		A_{0,j}=u^{1-j}S_j,\qquad
+		\det A_{0,j}=[\bar Q]^{j(j-1)/2}.
+		\]
+		Indeed, the diagonal entries of $S_j$ are $1,Q,\ldots,Q^{j-1}$.
+		For odd $p$ use Hensel's lemma. For $p=2$ we have $[\bar Q]=1$
+		and may take $u\in W(k)[\sqrt{-1}]$ after a finite extension
+		of $k$, since $1,-1,5,-5$ represent the odd square classes
+		in $\Q_2$ and $\sqrt5$ lies in the unramified quadratic extension.
+		
+		The discrepancy between residual Frobenius and the reduction of this
+		operator centralizes $\bar U^Q$. The substitution has invertible
+		linear coefficient, so $U^Q$ and $U$ have the same centralizer,
+		also after reduction. Lift the discrepancy by the preceding calculation
+		and multiply on the left. This gives the required Frobenius.
+		Continuity follows from
+		$U^z=\sum_a\binom za(U-1)^a$ for $z\in\Z_p$ and from continuous
+		powers of Frobenius in the profinite matrix group.
+		
+		\proofstep{3}{Reduce general inertia to Step~2}
+		Let $P=\ker(I_F\to\Z_p(1))$. Wild inertia is a pro-$\ell_v$ group,
+		and the quotient of $P$ by wild inertia is
+		$\prod_{\ell'\ne p,\ell_v}\Z_{\ell'}(1)$. Since $\ell_v\ne p$,
+		every finite quotient of $P$ has order prime to $p$.
+		After enlarging $k$ we may assume
+		that every irreducible constituent $\tau$ of
+		$\rhobar|_P$ is absolutely irreducible. Write $G_\tau$ for the
+		stabilizer of the isomorphism class of $\tau$ in $G_F$.
+		The group $G_\tau/P$ is an open subgroup of the tame quotient
+		considered in Step~2. The inertia subgroup of $G_\tau/P$ is open
+		in $\Z_p(1)$, and a Frobenius generator acts by $Q^f$, where
+		$f=[G_F:G_\tau I_F]$.
+		
+		We claim that $\tau$ extends to a representation $\tau_0$ of
+		$G_\tau$ over $W(k)$ whose determinant has order prime to $p$.
+		Put $\Gamma=\tau(P)$ and $d_\tau=\dim\tau$. Averaging an
+		endomorphism of trace one over $\Gamma$ gives a scalar of trace
+		one, so $p\nmid d_\tau$. Averaging also gives
+		$H^i(\Gamma,\End_k(\tau))=0$ for $i=1,2$. Successive lifting
+		modulo powers of $p$ therefore gives a lift $T$ of $\tau$ over
+		$W(k)$ factoring through $\Gamma$, unique up to strict conjugacy.
+		The commutant of $T$ consists of scalars, by reduction modulo
+		$p$ and successive division by $p$.
+		
+		Consider the group of pairs $(g,C)$ with $g\in G_\tau$ and
+		$C\in\GL_{d_\tau}(W(k))$ satisfying
+		\[
+		CT(x)C^{-1}=T(gxg^{-1})\quad(x\in P),\qquad
+		\det C\in[k^\times].
+		\]
+		The projection onto $G_\tau$ is surjective. Indeed, $g$
+		preserves $\ker\tau$, and uniqueness of the lift gives an
+		intertwiner after lifting a residual intertwiner. Multiplication
+		by a scalar normalizes the determinant, since raising to
+		$d_\tau$ is an automorphism of the principal units.
+		The kernel consists of the Teichm\"uller scalars for the same
+		reason. The graph $\{(x,T(x)):x\in P\}$ is normal, and the
+		quotient by this graph is a central extension of $G_\tau/P$
+		by $[k^\times]$.
+		
+		This central extension splits. Indeed, the inertia subgroup
+		of $G_\tau/P$ is pro-$p$, whereas $|k^\times|$ is prime to $p$.
+		Inflation therefore gives
+		\[
+		H^2(G_\tau/P,[k^\times])\simeq
+		H^2(\widehat\Z,[k^\times])=0 .
+		\]
+		In the inverse image of a splitting there is exactly one pair
+		$(g,C)$ above each $g\in G_\tau$. Projection to the first
+		factor is a continuous bijection of profinite groups, hence
+		an isomorphism. This gives the required extension $\tau_0$.
+		The $\tau$-isotypic summand of the residual space is
+		$\bar\tau_0\otimes_k\Hom_P(\tau,k^n)$ as a $G_\tau$-module,
+		where $G_\tau$ acts on the source of each homomorphism by
+		$\bar\tau_0$ and on the target by $\rhobar$.
+		The multiplicity space has trivial $P$-action, so Step~2
+		applies. Tensor the resulting lift with $\tau_0$ and induce
+		to $G_F$. Summing over the orbits of $\tau$ recovers the residual
+		representation. Tensor products and transfer preserve prime-to-$p$
+		determinants. Induction introduces only the additional sign of a
+		permutation raised to the dimension of the inducing representation.
+		Thus for odd $p$ we have Teichm\"uller determinant, and for $p=2$
+		there can also be a quadratic factor.
+		
+		\proofstep{4}{Choose one global determinant}
+		For odd $p$ take $\chi=1$. When $K$ is a number field, lift the
+		two eigenspaces of complex conjugation over $W(k)$ at each
+		real prime. Complex primes impose no condition.
+		
+		Suppose that $p=2$. At each finite $v\in S$ of odd residue
+		characteristic prescribe the quadratic factor obtained in
+		Step~3. This accounts for every prime in $S$ when $K$ is a
+		function field.
+		
+		When $K$ is a number field, prescribe the trivial character
+		at the dyadic primes. At a real prime with $m$ residual Jordan
+		blocks of size two use
+		$\left(\begin{smallmatrix}1&1\\0&-1\end{smallmatrix}\right)$
+		on each such block and choose either sign on the remaining lines.
+		Thus the multiplicity $b$ of $-1$ may be any integer in $[m,n-m]$.
+		Prescribe the sign $(-1)^b$ at this prime.
+		
+		In both cases $\operatorname{char}K\ne2$, so the local quadratic
+		characters correspond to square classes. The square classes are
+		open by Hensel's lemma at finite primes and by the sign
+		description at real primes. By weak approximation choose
+		$a\in K^\times$ in the prescribed square classes.
+		For number fields see \cite[Chap.~II, Theorem~3.4]{Neukirch}.
+		For function fields, delete a prime outside $S$ from the
+		projective curve and apply the Chinese remainder theorem on
+		the resulting affine curve after clearing denominators.
+		The action on $\sqrt a$ gives the desired character $\chi$.
+		
+		\proofstep{5}{Treat the additional primes ramified in $\chi$}
+		Put $S_0=S\cup\operatorname{Ram}(\chi)$. If $v\in S_0\setminus S$,
+		then $p=2$ and $\rhobar|_{G_v}$ is unramified. We wish to twist
+		just one Frobenius eigenline by $\chi$ without changing the
+		residual representation. We therefore seek a lift $A$ of
+		Frobenius with Teichm\"uller determinant and a rank-one
+		projector $D$ over the fraction field commuting with $A$ such
+		that $2D$ has entries in the maximal ideal.
+		Indeed, writing $\nu:G_v\to\widehat\Z$ for the unramified
+		quotient sending Frobenius to $1$, we can then take
+		\[
+		g\longmapsto A^{\nu(g)}\bigl(I+(\chi(g)-1)D\bigr).
+		\]
+		This representation is integral, reduces to $\rhobar|_{G_v}$ and has
+		determinant $[\det\rhobar]\chi$.
+		
+		Put residual Frobenius in Jordan form after extending $k$.
+		We construct $D$ on one block and lift the other blocks with
+		Teichm\"uller diagonal entries. For a block of size one take
+		the ordinary projection. Otherwise write $j\ge2$ for the size
+		of the chosen block and $\lambda$ for the eigenvalue. Choose a
+		primitive $2^r$th root $\xi$ with $2^{r-1}>j$. On this block use
+		$[\lambda]U$, where $U$ has diagonal
+		$\xi,\xi^{-1},1,\ldots,1$, superdiagonal entries one and all
+		other entries zero. Modulo the maximal ideal, $[\lambda]U$ is
+		conjugate to the chosen block. The projector onto the
+		$\xi$-eigenspace of $U$ is
+		\[
+		D=\frac{(U-\xi^{-1}I)(U-I)^{j-2}}
+		{(\xi-\xi^{-1})(\xi-1)^{j-2}} .
+		\]
+		In the valuation with $v(\xi-1)=1$ the denominator has
+		valuation $j$, whereas $v(2)=2^{r-1}>j$. Extending $D$ by
+		zero on the other blocks gives the desired projector.
+		
+		The finitely many lifts just constructed are all defined over
+		one ring $W(k)[\zeta_{p^{r_0}}]$, after enlarging $k$ and $r_0$.
+		Extending scalars gives the assertion for every $r\ge r_0$.
+	\end{proof}
+	
+	Outside $S_0$ one may lift the unramified Frobenius and correct a
+	single row to give determinant $\delta(\phi)$. At finite primes
+	$v$ with $\ell_v\ne p$ we shall use families with fixed inertia up to conjugacy
+	and prescribed Frobenius determinant, as in Lemma~\ref{lem:local-systems}.
+	For the rest of the proof we denote this initial determinant by
+	$\delta_0=[\det\rhobar]\chi_0$. In Section~\ref{sec:bootstrap} we shall
+	multiply $\delta_0$ by a character trivial at the initial primes.
+	
+	\section{Prescribing inertia and moving ramification}\label{sec:move}
+	
+	We separate two local requirements at an auxiliary prime. First we
+	prescribe inertia and permit an arbitrary unramified correction. We
+	then transfer the ramification to primes where we can also prescribe
+	Frobenius. The essential calculation uses the regular
+	representation of a finite quotient of $G_K$. Mapping this
+	representation to the prescribed module imposes no condition
+	on the residual image.
+	
+	Let $S$ be a nonempty finite set of primes of $K$. If $K$ is a
+	number field, assume that $S$ contains all infinite primes and
+	all primes above $p$. Thus every $q\notin S$ is a finite prime
+	with $\ell_q\ne p$ in either case.
+	
+	Fix an exact sequence of finite groups and a continuous surjection
+	\[
+	1\longrightarrow V\longrightarrow\widetilde J
+	\longrightarrow J\longrightarrow1,\qquad
+	\varphi:G_{K,S}\twoheadrightarrow J,
+	\]
+	where $V$ is an $\Fp$-vector space. We give $V$ the
+	$G_{K,S}$-action obtained by pulling back the conjugation action
+	of $J$ along $\varphi$.
+	One can always replace the quotient of a given lifting problem by
+	the joint image of that quotient and finitely many other
+	homomorphisms, by pulling back the extension. We shall use this
+	observation to prescribe the determinant and the image of Frobenius
+	in a cyclotomic extension.
+	
+	By inflation we also regard $\varphi$ as a homomorphism on $G_K$.
+	Let $L/K$ be a finite Galois extension contained in the fixed
+	field of $\ker\varphi$ such that $G_L$ acts trivially on $V$
+	and $\mu_p$. Thus $L/K$ is unramified outside $S$ and $G_L$
+	acts trivially on $V^D$. For $p=2$ suppose in addition that
+	$\mu_4\subset L$. Put $\Gamma=\Gal(L/K)$. We fix a prime above
+	$q$ when specifying a Frobenius element at an auxiliary prime $q$.
+	
+	At a prime $q\notin S$ split in $L$ we use the arithmetic Frobenius
+	lift $\phi_q$ and tame inertia generator $\tau_q$ of
+	Section~\ref{sec:preliminaries}. As the local actions are trivial,
+	evaluation on $(\phi_q,\tau_q)$ determines each local class. The two values
+	may be prescribed arbitrarily since $\mathrm{N}q\equiv1\bmod p$.
+	For $x\in H^1(K_q,V)$ and $\eta\in H^1(K_q,V^D)$ we have
+	\begin{equation}\label{eq:loc}
+		\inv_q(x\cup\eta)=
+		\langle x(\phi),\eta(\tau)\rangle-
+		\langle x(\tau),\eta(\phi)\rangle .
+	\end{equation}
+	The mixed terms follow from \eqref{eq:fixed-frobenius-pairing}
+	and graded commutativity. The square of the unramified character
+	vanishes by cohomological dimension. The square of the ramified
+	coordinate vanishes by graded commutativity for odd $p$. For $p=2$
+	the square is the obstruction to lifting the ramified character to $\Z/4\Z$, as is
+	seen from the carry in addition modulo two. The tame relation permits
+	such a lift since $\mathrm{N}q\equiv1\bmod4$.
+	
+	\subsection{Introducing temporary primes}
+	
+	We call a new prime \emph{temporary} if we remove the prime
+	from the ramification set after solving the current lifting problem.
+	To see which obstructions we can remove in this way, consider
+	two primes whose Frobenius elements agree in $J$. Every cocycle
+	inflated from $J$ takes the same value on the two Frobenius
+	elements. By contrast, a class outside the image of inflation
+	restricts nontrivially to $\ker(G_{K,S}\to J)$. Varying Frobenius
+	in this kernel detects precisely the latter classes.
+	
+	\begin{lemma}\label{lem:inertia}
+		For each $v\in S$ fix a continuous lift $\sigma_v:G_v\to\widetilde J$ of
+		$\varphi|_{G_v}$. Suppose that the associated obstruction class
+		$\Omega\in H^2_c(G_{K,S},V)$ of Section~\ref{sec:obstruction}
+		annihilates the image of $H^1(J,V^D)$ under inflation.
+		Let $v_1,\ldots,v_t$ span $V$ over $\Fp$ and let
+		$g_1,\ldots,g_t\in\varphi(G_L)$.
+		
+		Then there exist $2t$ distinct primes $q_i^\pm\notin S$, split completely
+		in $L$, and a continuous lift
+		$P:G_{K,S\cup T}\to\widetilde J$ of $\varphi$, where
+		$T=\{q_i^\pm:1\le i\le t\}$, such that
+		\[
+		P|_{G_v}\ \text{is $V$-conjugate to }\sigma_v\quad(v\in S),\qquad
+		\varphi(\phi_{q_i^\pm})=g_i,\quad P(\tau_{q_i^\pm})=\pm v_i .
+		\]
+		The primes in $T$ may be chosen outside any given finite set.
+	\end{lemma}
+	
+	\begin{proof}
+		We first express the obstruction functional as a sum of
+		differences of evaluations. Each difference will be realized
+		by imposing opposite inertia values at a pair of primes.
+		
+		\proofstep{1}{Choose pairs of Frobenius elements}
+		Put $H=\ker\varphi$ and $X=H^1_S(V^D)$. The group $X$ is finite
+		by \cite[I, Corollary~4.15]{Milne}. Inflation--restriction gives
+		\[
+		0\longrightarrow H^1(J,V^D)\longrightarrow X
+		\longrightarrow\Hom_{\rm cont}(H,V^D).
+		\]
+		For $h_i\in H$ consider the functionals on $X$ given by
+		$\eta\mapsto\sum_i\langle v_i,\eta(h_i)\rangle$. They form a subspace
+		of $X^\vee$ since $\eta|_H$ is a homomorphism. Their common kernel
+		is precisely the image of inflation, since the $v_i$ span $V$.
+		By duality this subspace is the full annihilator of that image.
+		
+		Choose $\sigma_i^-\in G_L$ over $g_i$ and put
+		$\sigma_i^+=\sigma_i^-h_i$, lifting $h_i$ to $G_K$.
+		Since $G_L$ acts trivially on $V^D$, the functionals above are
+		exactly the functionals
+		\begin{equation}\label{eq:pair-shift}
+			\eta\longmapsto\sum_i\langle v_i,\eta(\sigma_i^+)-\eta(\sigma_i^-)\rangle.
+		\end{equation}
+		We may therefore choose the $h_i$ so that \eqref{eq:pair-shift}
+		cancels the functional given by $\Omega$, with the sign of the
+		local boundary map in \eqref{eq:pair}.
+		Apply Chebotarev to the quotient recording $J$ and representatives
+		of a basis of $X$ to realize these evaluations at distinct primes.
+		Such a quotient exists because a cocycle with values in a finite module,
+		together with the action, gives a homomorphism into a finite
+		semidirect product.
+		
+		\proofstep{2}{Compare the pairings before and after enlarging $S$}
+		Choose unramified reference lifts at these primes by lifting the
+		Frobenius element arbitrarily in the finite extension group. We
+		claim that the functional on old dual classes is unchanged.
+		Inflate the old section and pair the resulting obstruction
+		with an old dual class. The global component of the cup product
+		is a three-cocycle with values in $\mu_p$. If $K$ is a function
+		field, then $H^3_S(\mu_p)=0$. If $K$ is a number field, then
+		restriction identifies $H^3_S(\mu_p)$ with the direct sum of
+		$H^3(K_v,\mu_p)$ over the real primes
+		\cite[I, Theorem~4.10(c)]{Milne}. The original obstruction is
+		locally trivial at these primes. Thus in either case the
+		three-cocycle is a coboundary.
+		Choose a two-cochain on the old group with this differential and
+		subtract the associated compactly supported coboundary.
+		Only local terms remain in the trace defining \eqref{eq:pair}.
+		The terms at the old primes are unchanged. At a new prime,
+		both the two-cochain and the unramified reference lift factor
+		through the unramified quotient. Thus the local two-cocycle
+		has invariant zero.
+		
+		\proofstep{3}{Prescribe opposite inertia values}
+		Now modify the unramified reference lifts by the two prescribed
+		inertia values and zero Frobenius increment. This is possible by the
+		tame relation, because the action on $V$ is trivial and the norm is
+		one modulo $p$. Allow all unramified increments at the new primes.
+		The dual classes orthogonal to these increments are unramified there,
+		hence come from the old group. Indeed, the restricted cocycle
+		vanishes on each new inertia group, and thus on their closed
+		normal closure since these groups act trivially. The change in the pairing with an old class is
+		\eqref{eq:pair-shift} up to the common sign. The preceding choices
+		make the modified obstruction orthogonal to every such class.
+		Equation~\eqref{eq:correction} now gives the lift.
+	\end{proof}
+	
+	\subsection{Moving one prime}
+	
+	The preceding lemma prescribes Frobenius only in the quotient
+	$J$. Suppose we want to change the image of Frobenius under $P$ from
+	$P(\phi_q)$ to $P(\phi_q\Delta)$. If $\Delta$ is a product of
+	commutators in $G_L$, every cocycle with coefficients trivial
+	over $L$ takes the same value on $\phi_q$ and $\phi_q\Delta$,
+	since every such cocycle restricts to a homomorphism on $G_L$. Thus the duality
+	calculation allows us to replace $q$ by primes with this new
+	Frobenius. We must also control the ramification at these primes.
+	
+	\begin{lemma}\label{lem:move}
+		Let $q\notin S$ split completely in $L$, and let
+		$P:G_{K,S\cup\{q\}}\to\widetilde J$ be a continuous lift of
+		$\varphi$. Put $v=P(\tau_q)\in V$. Let $F/K$ be a finite Galois
+		extension containing $L$ through which $P$ factors. Fix a lift
+		$\phi_q$ of Frobenius and an element $\Delta\in[G_L,G_L]$.
+		Put $\sigma=\phi_q\Delta$.
+		
+		Then there exist a set $T$ of $p+1$ distinct primes outside $S\cup\{q\}$,
+		unramified in $F$ and split completely in $L$, and a continuous
+		cocycle $z\in Z^1(G_{K,S\cup\{q\}\cup T},V)$ with the following
+		properties.
+		\begin{enumerate}
+			\item The lift $P'(g)=z(g)P(g)$ is unramified at $q$ and
+			$P'|_{G_x}$ is $V$-conjugate to $P|_{G_x}$ for each $x\in S$.
+			\item At each $u\in T$ one can choose a prime above $u$ and a
+			Frobenius lift $\phi_u$ such that
+			\[
+			\phi_u|_F=\sigma|_F,\qquad z(\phi_u)=0,\qquad
+			P'(\tau_u)=v .
+			\]
+			In particular $P'(\phi_u)=P(\sigma)$.
+		\end{enumerate}
+		The primes in $T$ may be chosen outside any given finite set.
+	\end{lemma}
+	
+	The same argument also prescribes inertia in the absence of any
+	initial ramification at an auxiliary prime. In this case we use
+	coefficients of higher exponent to choose a
+	first-order deformation together with a lift of the determinant character.
+	
+	\begin{lemma}\label{lem:start}
+		Let $m=p^a$, $a\ge1$, and suppose $\mu_m\subset L$. Let $V$ be
+		any finite $(\Z/m\Z)[\Gamma]$-module, $v\in V$, and $F/K$ any
+		finite Galois extension containing $L$. Then there exist a set $T$
+		of $p+1$ distinct primes outside $S$ split completely in $F$ and
+		a continuous cocycle $z\in Z^1(G_{K,S\cup T},V)$ such that
+		\[
+		[z|_{G_x}]=0\quad(x\in S),\qquad
+		z(\tau_u)=v,\quad z(\phi_u)=0\quad(u\in T)
+		\]
+		for suitable choices of primes above $u$ and Frobenius lifts.
+		The primes in $T$ may be chosen outside any given finite set.
+	\end{lemma}
+	
+	\begin{proof}[Proof of Lemmas~\ref{lem:move} and~\ref{lem:start}]
+		We will construct cocycles $d_i$, each ramified at one new
+		prime $q'_i$. The difficulty is that we can prescribe
+		$d_i(\tau_{q'_i})$ but initially have no control over
+		$d_i(\phi_{q'_i})$. We will choose the values
+		$d_j(\phi_{q'_i})$ for $j\ne i$ so that the sum of the cocycles
+		has the required Frobenius values. Only two other cocycles
+		will be needed at each prime. This explains the cycle of $p+1$
+		primes in the last step.
+		
+		\proofstep{1}{Work in the regular representation}
+		In Lemma~\ref{lem:move} take $m=p$. In Lemma~\ref{lem:start}
+		omit $q$ and all terms involving $q$, and take $\sigma=1$.
+		Enlarge $S$ to contain the ramification of $F$ apart from $q$ when
+		present. At the end, local triviality at the primes added to $S$
+		gives descent to the originally required group.
+		
+		Write $A=\Z/m\Z$ and $\chi=\epsilon_p\bmod m$. Choose $\tau$
+		to multiply a fixed $m$th root of a uniformizer by $\xi_m$,
+		where $\xi_m^{m/p}=\xi_p$, and identify $1/m$
+		with $1\in A$ in the local invariant. At split primes the mixed
+		terms in \eqref{eq:loc} hold with these coefficients by the same
+		unramified cyclic algebra calculation. For $m>p$ we only need the mixed terms, since the case of
+		Lemma~\ref{lem:start} has no prime $q$ and at every other
+		auxiliary prime one of the two local classes in the calculation
+		will be unramified.
+		
+		We work with the regular representation $U=A[\Gamma]$ and the
+		dual $U^D=\Hom_A(U,\mu_m)$. The advantage of $U$ is that for any
+		$v'\in V$ there is an $A[\Gamma]$-linear map $U\to V$ sending the
+		identity basis vector $e_0$ to $v'$. Put
+		\[
+		\gamma^\dagger=\chi(\gamma)\gamma^{-1}
+		\qquad(\gamma\in\Gamma),
+		\]
+		extending linearly. The map $\dagger$ is an anti-involution of $U$. For the
+		natural pairing with $U^D$ we have
+		$\langle e_0,\gamma\psi\rangle=\langle\gamma^\dagger,\psi\rangle$.
+		
+		\proofstep{2}{Prescribe the values at the other primes}
+		Seek a $U$-valued cocycle $d$ with local class zero on $S$,
+		with $(d(\tau_q),d(\phi_q))=(-e_0,0)$, and with inertia $e_0$ at
+		one new prime $q'$ of Frobenius $\sigma$ in $F$. We require $d$ to be
+		unramified outside $S\cup\{q,q'\}$. Suppose we already have solutions
+		$d_j$ with distinct new primes $q'_j$. Given arbitrary
+		$A_j=\sum_\gamma a_{j\gamma}\gamma\in U$, we may find a further
+		solution satisfying
+		\begin{equation}\label{eq:cross}
+			d_j(\phi_{q'})=A_j,\qquad d(\phi_{q'_j})=A_j^\dagger .
+		\end{equation}
+		Set $S'=S\cup\{q\}\cup\{q'_j\}_j$. In the
+		finite quotient recording $F$, the $d_j$, and representatives of
+		all classes of the finite group $H^1_{S'}(U^D)$, prescribe the image of
+		\[
+		\sigma\prod_{j,\gamma}
+		\widetilde\gamma\,\tau_{q'_j}^{a_{j\gamma}}\widetilde\gamma^{-1},
+		\]
+		where $\widetilde\gamma$ lifts $\gamma$ to $G_K$ and the
+		exponents are represented by integers. Chebotarev gives $q'$
+		outside any prescribed finite set. The new factors
+		are trivial in $\Gal(F/K)$. The cocycles restrict to homomorphisms
+		on $G_L$, so they vanish on $\Delta$. For $g\in G_L$ we have
+		$d_j(\widetilde\gamma g\widetilde\gamma^{-1})=\gamma d_j(g)$.
+		Since $d_j(\phi_q)=0$ and $d_j(\tau_{q'_i})$ equals $e_0$ if
+		$i=j$ and zero otherwise, this gives the first equality of
+		\eqref{eq:cross}. For a dual class $\psi\in H^1_{S'}(U^D)$ the
+		same computation gives
+		\[
+		\langle e_0,\psi(\phi_{q'})\rangle
+		=\langle e_0,\psi(\phi_q)\rangle+
+		\sum_j\langle A_j^\dagger,\psi(\tau_{q'_j})\rangle .
+		\]
+		By \eqref{eq:loc} the displayed identity is the reciprocity
+		condition for the second equality of \eqref{eq:cross} with
+		zero inertia at the $q'_j$. To see that the condition suffices,
+		apply \cite[Theorem~6.2, (6.2.1)]{Ces} with zero local conditions
+		on $S'$ and the unramified condition at $q'$.
+		The actions on $U$ and $U^D$ factor through $\Gamma$ since
+		$\mu_m\subset L$. As $L/K$ is unramified outside $S$, both
+		modules extend to finite \'etale group schemes over
+		$\Spec\OO_{K,S'\cup\{q'\}}$, where $m$ is invertible. The local
+		cohomology groups in degree one are finite, so the chosen
+		conditions are open and compact. The dual conditions are
+		unrestricted on $S'$ and unramified at $q'$,
+		so their global classes descend to $G_{K,S'}$. Exactness and
+		the displayed equality give $d$, also when the initial list
+		is empty.
+		
+		\proofstep{3}{Make the values $d_i(\phi_{q'_i})$ equal}
+		After a finite list of choices, fix the values in \eqref{eq:cross}
+		against that list and exclude any finite set of primes. Let
+		$\mathcal B\subset U$ be the set of possible values
+		$d(\phi_{q'})$ at the next prime. Step~2 gives
+		$\mathcal B\ne\varnothing$. Choose the list, the prescribed
+		values and the excluded set so that $|\mathcal B|$ is minimal.
+		Fix $B\in\mathcal B$.
+		
+		Now retain all these requirements. Adding further primes to
+		the list and prescribing values against the additional cocycles
+		can only shrink $\mathcal B$. Minimality forces equality.
+		We can therefore construct as many new cocycles as we please
+		with $d_i(\phi_{q'_i})=B$, while retaining full freedom in
+		\eqref{eq:cross} between the new cocycles. Only these new
+		cocycles will enter the sum.
+		
+		\proofstep{4}{Determine the constraint on $B$}
+		In view of \eqref{eq:cross}, two neighbours in a cycle can
+		contribute $-C$ and $-C^\dagger$ at each prime. A multiple of
+		inertia can be removed by changing the Frobenius lift. Thus,
+		with $Z=Ae_0$, we need precisely the following inclusion.
+		\begin{equation}\label{eq:norm}
+			B\in(1+\dagger)U+Z .
+		\end{equation}
+		To prove \eqref{eq:norm}, let $\ell:U\to A(1)$ be any
+		$A$-linear functional vanishing on $(1+\dagger)U+Z$. Then
+		$\ell(x^\dagger)=-\ell(x)$, so $\beta(x,y)=\ell(x^\dagger y)$
+		is skew-symmetric. Since $\gamma^\dagger\gamma=\chi(\gamma)e_0$
+		for every $\gamma\in\Gamma$, we have
+		$\beta(\gamma,\gamma)=0$ on the chosen basis and
+		$\beta(\gamma x,\gamma y)=\chi(\gamma)\beta(x,y)$.
+		Thus $\beta$ is equivariant and alternating, including for $p=2$.
+		
+		We use $\beta$ as the commutator pairing of a central extension
+		of $U$ by $\mu_m$. Take a lift of order $m$ of each basis vector
+		and prescribe the commutators by $\beta$. These relations give
+		the required extension. Indeed, collection in any fixed order
+		gives at most $m|U|$ elements. Equality follows by realizing
+		the relations on $U\times\mu_m$, in additive notation, with product
+		\[
+		(x,z)(y,z')=(x+y,z+z'+b(x,y)),
+		\]
+		where $b$ is the strictly upper triangular part of $\beta$ in that
+		order. The presentation is preserved by the permutation of the
+		lifts by $\Gamma$ and the cyclotomic action on the kernel.
+		
+		Denote the extension by $\widetilde U$. Pull back
+		$\widetilde U\rtimes\Gamma\to U\rtimes\Gamma$ along
+		$g\mapsto(d(g),g|_L)$ for a solution with value $B$. The kernel of the extension is
+		$\mu_m$, so the obstruction belongs to $H^2(K,\mu_m)$. At every
+		prime of $S$ the local homomorphism is conjugate to one with zero
+		$U$-coordinate, and therefore lifts. At $q$ the inertia value has
+		a lift of order $m$ and we lift the Frobenius value by the identity.
+		These choices satisfy the tame relation. Away from $S,q,q'$ the
+		obstruction is unramified and hence locally zero. Global reciprocity
+		for the Brauer group gives vanishing at $q'$ as well.
+		
+		At $q'$ the action on $U$ and $\mu_m$ is trivial. Every lift of $e_0$ has order $m$,
+		since the kernel is central of exponent $m$. The local lift to
+		$\widetilde U$ kills wild inertia and the prime-to-$p$ factors of
+		tame inertia because $\widetilde U$ is a $p$-group. The tame
+		relation forces the two images to commute, as
+		$\mathrm{N}q'\equiv1\bmod m$. Thus
+		$\beta(B,e_0)=\ell(B^\dagger)=-\ell(B)=0$. This proves \eqref{eq:norm},
+		since every finite $A$-module is a direct sum of cyclic modules
+		and homomorphisms to $A(1)$ separate points on each summand.
+		
+		\proofstep{5}{Cancel the Frobenius values around a cycle}
+		Write $B=C+C^\dagger+b e_0$ by \eqref{eq:norm}. A cycle
+		needs at least three vertices. In Lemma~\ref{lem:move} the
+		number of vertices must also be $1\bmod p$ so that the sum
+		cancels the original inertia. We therefore choose $p+1$
+		solutions indexed by $\Z/(p+1)\Z$ with common value $B$.
+		In \eqref{eq:cross} prescribe
+		\[
+		d_i(\phi_{q'_{i+1}})=-C,\qquad
+		d_{i+1}(\phi_{q'_i})=-C^\dagger ,
+		\]
+		and zero between nonadjacent indices. Each prime occurs once
+		on either side of an edge. Thus $d=\sum_i d_i$ satisfies
+		\[
+		d(\tau_{q'_i})=e_0,\qquad
+		d(\phi_{q'_i})=B-C-C^\dagger=b e_0 .
+		\]
+		Replacing $\phi_{q'_i}$ by $\phi_{q'_i}\tau_{q'_i}^{-b}$ makes
+		the second value zero and preserves the image in $\Gal(F/K)$.
+		
+		In both lemmas take for $z$ the image of $d$ under the map
+		$U\to V$ sending $e_0$ to $v$. In Lemma~\ref{lem:move} we have
+		$z(\tau_q)=-(p+1)v=-v$, which cancels the original inertia.
+		At the primes in $S$ the local coboundaries give conjugacy by
+		elements of $V$.
+	\end{proof}
+	
+	When several temporary primes occur, apply Lemma~\ref{lem:move}
+	successively. At each step include the remaining temporary primes
+	and all their replacements in the set $S$. At such primes the
+	action on $V$ is trivial, so a cocycle with zero local class
+	vanishes on the decomposition group. The Frobenius values already
+	arranged at these primes are consequently preserved.
+	
+	\section{A finite approximation in positive characteristic}\label{sec:bootstrap}
+	
+	We return to the global field $K$ and the representation
+	$\rhobar$ of Theorem~\ref{thm:main}. We shall construct a lift $P_h$ modulo $\pi^h$ for any given
+	$h\ge3$ such that
+	\[
+	P_h\bigl(\ker(\rhobar,\delta,\epsilon_p)\bigr)
+	=\ker\bigl(\SL_n(\OO/\pi^h)\longrightarrow\SL_n(k)\bigr),
+	\qquad \delta\bmod\pi^h=\det P_h.
+	\]
+	Here we are free to choose $\OO$ and a finite-order lift $\delta$
+	of $\det\rhobar$. The group on the right is the first congruence
+	subgroup of $\SL_n(\OO/\pi^h)$. We obtain generators of this group from the
+	images of inertia at auxiliary primes. In particular, the argument
+	will work even if $\rhobar$ is trivial.
+	
+	\subsection{Congruence subgroups}
+	
+	The following calculation explains the role of the diagonal
+	inertia matrices. Brackets with a diagonal matrix recover every
+	off-diagonal direction without division by $2$ or $n$.
+	
+	Let $R$ be a complete Noetherian local ring with maximal ideal
+	$\mathfrak m$ and residue field $k$. For $i\ge1$, put
+	\[
+	I_i=\mathfrak m^i/\mathfrak m^{i+1},\qquad
+	\Gamma_i(R)=\ker(\SL_n(R)\longrightarrow\SL_n(R/\mathfrak m^i)).
+	\]
+	For $g\equiv I\bmod\mathfrak m^i$, the term of degree $i$ of $g$
+	is the class of $g-I$ in $I_i\otimes_k\mathfrak{gl}_n(k)$.
+	The terms of degree $i$ of $\Gamma_i(R)$ form
+	$I_i\otimes_k\mathfrak{sl}_n(k)$. Indeed, the determinant gives
+	the trace condition. Conversely, given a trace-zero term we may
+	correct the determinant of a lift by rescaling one row without
+	changing the term of degree $i$.
+	
+	\begin{lemma}\label{lem:graded}
+		Let $r\ge1$ and let $B$ be a subgroup of $\GL_n(R)$ congruent
+		to $I$ modulo $\mathfrak m^r$. Suppose the terms of degree $r$ of $B$
+		contain $I_r\otimes_k\mathfrak{sl}_n(k)$ and $x\otimes E_{ii}$ for $1\le i\le n$
+		and all $x$ in a $k$-basis of $I_r$. Then
+		\[
+		\overline{[B,\Gamma_s(R)]}=\Gamma_{r+s}(R)\qquad(s\ge1).
+		\]
+		Suppose in addition that $r=1$. Then
+		$\overline{[B,B]}=\Gamma_2(R)$, and every closed subgroup
+		of $\Gamma_1(R)$ normalized by $B$ and mapping onto
+		$\Gamma_1(R)/\Gamma_2(R)$ is equal to $\Gamma_1(R)$.
+	\end{lemma}
+	
+	\begin{proof}
+		Let $D$ be any subgroup congruent to $I$ modulo $\mathfrak m^s$
+		whose terms of degree $s$ contain $I_s\otimes_k\mathfrak{sl}_n(k)$. Taking a
+		commutator induces the Lie bracket on the associated graded ring.
+		Indeed, for $X,Y$ with entries in $\mathfrak m^r,\mathfrak m^s$,
+		respectively, one has
+		$[I+X,I+Y]\equiv I+XY-YX\bmod\mathfrak m^{r+s+1}$.
+		The multiplication map $I_r\otimes_k I_s\to I_{r+s}$ is onto.
+		Since, for $a\ne b$ and $u\in k$,
+		\begin{equation}\label{eq:brackets}
+			[E_{aa},uE_{ab}]=uE_{ab},\qquad
+			[uE_{ab},E_{ba}]=u(E_{aa}-E_{bb}),
+		\end{equation}
+		$[B,D]$ maps onto $\Gamma_{r+s}(R)/\Gamma_{r+s+1}(R)$.
+		This argument also applies when $p$ divides $n$.
+		
+		Taking $D=\Gamma_j(R)$ for all $j\ge s$ proves the first
+		assertion by successive approximation. For $r=1$ start with
+		$D=B$ and iterate $D\mapsto[B,D]$. The successive groups give
+		all graded pieces from degree two on. Starting instead with
+		the closed subgroup in the last assertion gives all pieces
+		from degree one on, and the normalizing hypothesis keeps every
+		successive group in that subgroup.
+	\end{proof}
+	
+	\subsection{The initial local data}\label{sec:initial}
+	
+	Choose an admissible set for $\rhobar$. If $K$ is a function
+	field and $\rhobar$ is everywhere unramified, we may start with
+	a single prime. Apply Proposition~\ref{prop:local-coefficients}
+	to obtain $S_0$, the common determinant
+	$\delta_0=[\det\rhobar]\chi_0$ and integral local lifts at the
+	primes of $S_0$. Fix the residue field $k$ and the lifts at some
+	level $r_0$. In particular, the desired height can be chosen
+	after we have fixed $k$.
+	
+	For any integer $h\ge3$ choose $r\ge\max(3,r_0)$ such that
+	\[
+	\OO=W(k)[\zeta_{p^r}],\qquad \pi=\zeta_{p^r}-1,\qquad
+	e=v_\pi(p)>h,\qquad p^{r-r_0}\ge h .
+	\]
+	All the initial local lifts have constant reduction modulo $\pi^h$,
+	since the old parameter $\zeta_{p^{r_0}}-1$ has valuation
+	$p^{r-r_0}$ in $\OO$. We identify
+	$\OO/\pi^h$ with $k[t]/(t^h)$ by $t\mapsto\pi$.
+	In particular, $\delta_0\bmod\pi^h$ is the constant lift of
+	$\det\rhobar$.
+	
+	\subsection{Independent variables and marked primes}
+	
+	In the end we need only one variable $t$, corresponding to $\pi$.
+	For the induction we use several variables. This allows us to
+	choose among many first-order deformations at the next step without
+	losing any of the inertia matrices we need.
+	
+	For $d\ge1$ and $2\le j\le h$, put
+	\[
+	A_{d,j}=k[X_1,\ldots,X_d]/(X_1,\ldots,X_d)^j.
+	\]
+	Choose a set $\mathcal N$ of rank-one square-zero matrices spanning
+	$\mathfrak{sl}_n(k)$ over $\Fp$. For instance, take all nonzero
+	$k$-multiples of $E_{ab}$ and
+	$(e_a-e_b)(e_a^*+e_b^*)$ for $a\ne b$. The second matrix is
+	$E_{aa}-E_{bb}+E_{ab}-E_{ba}$, so these matrices also give every
+	diagonal difference. For the diagonal matrices we use
+	\[
+	\mathcal P(X)=\{I+XE_{aa}:1\le a\le n\}.
+	\]
+	These matrices have determinant $1+X$. They give the first
+	bracket in \eqref{eq:brackets} for all $n$ and $p$.
+	
+	For each $i$ we choose a distinct auxiliary prime for every matrix
+	$I+X_iN$ and $I+X_iE_{aa}$ and prescribe this matrix as the image
+	of a tame inertia generator. We call these primes \emph{marked}.
+	A prime with prescribed inertia $I+X_iE_{aa}$ is called a
+	\emph{diagonal prime}. We keep at least one prime of each type
+	throughout the construction.
+	
+	\begin{proposition}\label{prop:many-variables}
+		Fix $h,r,S_0,\delta_0$ as in Section~\ref{sec:initial}.
+		Let $d\ge1$ and $2\le j\le h$. Then there exist a finite set
+		$S\supseteq S_0$, a continuous lift
+		$P_{d,j}:G_{K,S}\to\GL_n(A_{d,j})$ of $\rhobar$, characters
+		$\theta_i:G_{K,S}\to\Z/p^r\Z$ for $1\le i\le d$, and continuous
+		local lifts $\sigma_v:G_v\to\GL_n(A_{d,h})$ for $v\in S$
+		with the following properties.
+		\begin{enumerate}
+			\item The reduction of $\sigma_v$ to $A_{d,j}$ is conjugate to
+			$P_{d,j}|_{G_v}$ by a matrix reducing to $I$ over $k$. The
+			determinants of $P_{d,j}$ and $\sigma_v$ are given, at their
+			respective precisions, by
+			\[
+			\det\rhobar\prod_{i=1}^d(1+X_i)^{\theta_i},
+			\]
+			where $\det\rhobar$ is viewed as a constant character.
+			\item At $v\in S_0$, $\sigma_v$ is the constant lift of
+			$\rhobar|_{G_v}$ and all the $\theta_i$ are trivial on $G_v$.
+			\item Every $q\in S\setminus S_0$ splits completely in the
+			compositum of $K(\mu_{p^r})$ and the field cut out by
+			$(\rhobar,\delta_0)$. The lift $\sigma_q$ is tame. For a suitable
+			choice of $\phi_q,\tau_q$ one has $\sigma_q(\phi_q)=I$,
+			$\theta_i(\phi_q)=0$ for all $i$, and the local values on inertia are as follows.
+			\[
+			\begin{array}{ll}
+				\sigma_q(\tau_q)=I+cX^\alpha N, & \theta_i(\tau_q)=0\quad(\text{all }i),\\
+				\sigma_q(\tau_q)=I+X_lE_{aa}, & \theta_i(\tau_q)=\delta_{il}\quad(\text{all }i).
+			\end{array}
+			\]
+			Here $c\in\Fp$, $1\le|\alpha|<h$, $N\in\mathcal N$, $1\le l\le d$
+			and $1\le a\le n$. For each $i$ all the matrices $I+X_iN$
+			and $I+X_iE_{aa}$ occur at distinct marked primes.
+		\end{enumerate}
+	\end{proposition}
+	
+	\begin{proof}
+		The local formulas give homomorphisms at height $h$. In fact
+		$(1+X_i)^{p^r}=1$ since $p^r\ge h$, and the matrices
+		$I+cX^\alpha N$ have order dividing $p$. Since $q$ splits
+		completely in $K(\mu_{p^r})$, we have
+		$\mathrm Nq\equiv1\bmod p^r$. Thus the tame relation with
+		Frobenius $I$ holds at every auxiliary prime.
+		
+		We refer to reduction to $A_{d,j}$ as reduction to height $j$.
+		We induct on $j$, proving the assertion for all finite $d$ at
+		each height. Thus the number of variables at the previous height
+		can be chosen after we have fixed $d$.
+		
+		\proofstep{1}{Prescribe the terms of degree one}
+		Let $j=2$ and let $L$ be the compositum of the field cut out by
+		$\rhobar$ and $K(\mu_{p^r})$. Treat the specified inertia matrices
+		one at a time. Write $C$ for the coefficient of $X_i$ in the
+		current matrix. Use Lemma~\ref{lem:start} with $m=p^r$ and
+		\[
+		V=\{(X,b)\in\mathfrak{gl}_n(k)\oplus\Z/p^r\Z:
+		\tr X=b\bmod p\}.
+		\]
+		Here $\Fp$ is viewed as a subfield of $k$. The action on $X$ is
+		conjugation by $\rhobar$, and that on $b$ is trivial.
+		For $C\in\mathcal N$ choose $v=(C,0)$, and for $C=E_{aa}$
+		choose $v=(C,1)$. The two projections of the cocycle give a matrix
+		cocycle and a character. The trace condition says exactly that the character
+		prescribes the determinant to first order, since
+		$\det(I+X_i X)=1+X_i\tr X$ modulo $X_i^2$.
+		
+		At each application require the class to be locally zero at all
+		preceding primes. Require the new primes to split in the fields
+		recording $L,\delta_0$ and all preceding cocycles, including the
+		characters just constructed. At a preceding split prime a local
+		coboundary is zero. At a later prime the earlier cocycles vanish
+		by splitting. Retain every new prime and mark one for the current
+		matrix. For each $i$, add all the characters obtained for that variable
+		to form $\theta_i$. The local values of $\theta_i$ are as
+		prescribed, since every coboundary with values in the trivial
+		module $\Z/p^r\Z$ is zero.
+		
+		If $c_i$ denotes the sum of the matrix cocycles for $X_i$, then
+		\[
+		g\longmapsto \Bigl(I+\sum_i X_i c_i(g)\Bigr)\rhobar(g)
+		\]
+		is the desired representation. Indeed the ideal $(X_1,\ldots,X_d)$ has
+		square zero, so the determinant multiplier is
+		$1+\sum_i X_i\tr(c_i)$. At the initial primes the sum of the local
+		coboundaries is again a coboundary, giving agreement up to
+		conjugation with the constant local lifts.
+		
+		\proofstep{2}{Specialize several copies of the variables}
+		To pass from height $j$ to height $j+1$, we must first make
+		the obstruction vanish on the classes coming from the finite
+		image. Lemma~\ref{lem:inertia} will then handle all other classes.
+		We need a specialization that solves these equations and still
+		retains every prescribed inertia direction.
+		
+		Fix $j<h$ and $d$. Apply the induction hypothesis to $s$ copies of
+		the $d$ variables, with $s$ to be chosen. For each
+		$c\in\{0,1\}^s$ specialize by
+		\begin{equation}\label{eq:binary-blocks}
+			X_{il}\longmapsto c_lY_i \qquad (1\le i\le d,\ 1\le l\le s).
+		\end{equation}
+		Using the same $c_l$ for all $i$ is crucial. One index with
+		$c_l=1$ retains every required type of marked prime. If a
+		monomial contains a variable sent to zero, the corresponding
+		local inertia becomes trivial. Take
+		$\theta_i=\sum_l c_l\theta_{il}$, which preserves the prescribed
+		local values by disjointness of the supports and local triviality
+		at the other primes. Lift the conjugating matrices to height $h$
+		before specializing so that the local targets agree exactly at
+		height $j$. Keep the same set $S$ for all $c$.
+		
+		\proofstep{3}{Write a fixed number of equations}
+		Let $W_j$ be the space of homogeneous forms of degree $j$ in the
+		$Y_i$. The lifting kernel with prescribed determinant is
+		$V=\mathfrak{sl}_n(k)\otimes_k W_j$, acted on through $\rhobar$.
+		Write $J_c$
+		for the map recording the specialized representation of height
+		$j$, $\delta_0$, the cyclotomic character modulo $p^r$ and
+		the $d$ characters $\theta_i$. All the maps $J_c$ take values in
+		a fixed finite product $\mathcal J$ independent of $s$. The
+		coordinates of $J_c$ specify the determinant at height $j+1$.
+		
+		The subgroup $\im J_c$ may depend on $c$. To avoid choosing
+		a new list of cocycles for every $c$, we test against all
+		functions on $\mathcal J$. Fix one rule for lifting a matrix
+		and correcting the determinant in one row. Require the rule to
+		preserve constant matrices when the prescribed determinant is
+		constant. Let $\omega_c$ denote the resulting cocycle
+		\eqref{eq:obstruction}, including all local terms.
+		Extend the pairing \eqref{eq:pair} on cocycle representatives
+		to an $\Fp$-bilinear form $\mathcal B$ on the ambient cochains.
+		The same extension works for all $c$, since $S$ and the action
+		on $V$ are fixed. Consider the equations
+		\[
+		F_f(c)=\mathcal B(\omega_c,f\circ J_c)=0
+		\qquad(f:\mathcal J\to V^D,\ f(1)=0).
+		\]
+		Every cocycle on $\im J_c$ extends as a function to $\mathcal J$,
+		so these equations imply the required orthogonality. The number
+		of equations is independent of $s$. At $c=0$ all representations
+		and local lifts are constant, so $\omega_0=0$.
+		
+		\proofstep{4}{Find a nonzero solution}
+		We show that the multilinear degrees of the $F_f$ on
+		$\{0,1\}^s$ are bounded independently of $s$. The matrix entries
+		after specialization, including the entries of the local lifts,
+		have degree at most $h-1$. For the character values we use the
+		injection
+		\[
+		\Z/p^r\Z\longrightarrow
+		\bigl(\Fp[Z]/(Z^{p^r})\bigr)^\times,\qquad
+		a\longmapsto(1+Z)^a .
+		\]
+		Indeed, $1+Z$ has order $p^r$, since $(1+Z)^{p^{r-1}}=1+Z^{p^{r-1}}\ne1$
+		and $(1+Z)^{p^r}=1$. For a fixed $g$ write
+		$a_l=\theta_{il}(g)$. Then
+		\[
+		(1+Z)^{\theta_i(g)}
+		=\prod_{l=1}^s\bigl(1+c_l((1+Z)^{a_l}-1)\bigr).
+		\]
+		Each time we select a term containing $c_l$ in this product
+		we gain at least one power of $Z$. Hence the coefficient of $Z^b$ has degree at most $b$ in
+		the $c_l$, regardless of the number of factors.
+		
+		All further operations at a fixed tuple of group elements,
+		including recovery of the character from the displayed injection,
+		the choice of section and evaluation of $f$, are functions on
+		fixed finite sets. In $\Fp$-coordinates such functions are
+		polynomials of bounded degree. This gives a uniform degree
+		bound for $\omega_c$ and $f\circ J_c$ as cochains. Indeed, the
+		coefficients of the unique multilinear expansion are successive
+		differences at the origin, and taking differences commutes with
+		evaluation. Bilinearity now gives a uniform bound for $F_f$.
+		If the origin were the only common zero, we would have
+		\[
+		\prod_f(1-F_f(c)^{p-1})=\prod_{l=1}^s(1-c_l)
+		\qquad(c\in\{0,1\}^s).
+		\]
+		The left side has bounded multilinear degree, whereas the right
+		side has degree $s$. Taking $s$ sufficiently large proves the claim.
+		
+		\proofstep{5}{Correct Frobenius at the temporary primes}
+		For this $c$, apply Lemma~\ref{lem:inertia} with
+		$J=\im J_c$, using the generators $Y^\alpha N$ of $V$
+		with $|\alpha|=j$, and taking every prescribed element of $J$
+		to be the identity. At each temporary prime the
+		resulting representation has Frobenius $I+B$ for some $B\in V$.
+		We can cancel this error by a commutator product as required by
+		Lemma~\ref{lem:move}.
+		
+		Let $P$ denote the lift just obtained over $R=A_{d,j+1}$ and
+		let $L$ be the compositum of the field cut out by $\rhobar$ and
+		$K(\mu_{p^r})$. The marked inertia elements belong to $G_L$.
+		Their terms of degree one are unchanged by the local conjugations,
+		so $P(G_L)$ satisfies Lemma~\ref{lem:graded} with $r=1$.
+		As $j\ge2$ and $B$ is traceless of degree $j$, we have
+		\[
+		I-B\in\Gamma_j(R)\subseteq\Gamma_2(R)
+		=P([G_L,G_L]).
+		\]
+		These commutators are trivial in $J_c$ since $I-B$ reduces to
+		$I$ at height $j$ and all the other coordinates are characters.
+		
+		Apply Lemma~\ref{lem:move} at each temporary prime, using
+		the current representation to choose the commutators. Take $F$
+		to record this representation and all coordinates of $J_c$. The
+		chosen commutators change the matrix $I+B$ to $I$, leaving
+		all the coordinates of $J_c$ trivial. The degree-one terms of
+		the representation remain unchanged. Discard each temporary prime
+		once the representation becomes unramified there. At the replacement primes we may take Frobenius
+		$I$ and inertia $I+bY^\alpha N$, which give the required local
+		targets through height $h$. Here $b=\pm1$ is the coefficient
+		of the old inertia term. The characters $\theta_i$
+		vanish on the new decomposition groups, since each $\theta_i$
+		is unramified there and takes value zero on Frobenius. At old primes
+		lift the new conjugating matrices to height $h$. This completes
+		the induction.
+	\end{proof}
+	
+	\subsection{Specialization and the congruence image}
+	
+	Apply Proposition~\ref{prop:many-variables} with $j=h$, $d=1$
+	and send $X_1$ to $\pi$. The diagonal factor $1+X_1$ becomes
+	$\zeta_{p^r}$. Set $\delta=\delta_0\zeta_{p^r}^{\theta_1}$.
+	Denote the resulting global representation by $P_h$. The diagonal
+	local matrices lift by the same formulas, since $1+\pi$ has order
+	$p^r$ and the norms are $1\bmod p^r$. For an inertia matrix $I+yN$ with $N\in\mathcal N$,
+	choose a basis in which $N=E_{12}$ and lift the basis integrally.
+	Lift $y$ to $\OO$, keeping the same notation. In this basis take
+	inertia $I+yE_{12}$ and Frobenius
+	$\operatorname{diag}(b,b^{-1},1,\ldots,1)$, where
+	$b^2=\mathrm N q$ in $1+p\Zp$ for odd $p$, or $1+4\Z_2$
+	for $p=2$. Such a root exists by Hensel's lemma, as the norm is
+	$1\bmod p^r$ and $r\ge3$. Factoring $b^2-1$ gives
+	$v_\pi(b-1)\ge(r-1)e>h$, even at $p=2$.
+	These matrices satisfy the tame relation and give the prescribed
+	reduction. Where the auxiliary local target is trivial, take the trivial lift. The
+	initial primes use the local lifts fixed above. Lifting the local
+	conjugating matrices to $\OO$ makes all reductions agree exactly
+	with $P_h$.
+	
+	The following observation applies to $P_h$ and to all the lifts
+	constructed below. In particular, the congruence image depends
+	only on the first-order terms at the marked primes.
+	
+	\begin{lemma}\label{lem:marked}
+		Let $m\ge2$ and let $P_m:G_K\to\GL_n(\OO/\pi^m)$ be a continuous
+		lift of $\rhobar$ with determinant $\delta\bmod\pi^m$. Suppose
+		$P_m(\tau_q)\equiv P_h(\tau_q)\bmod\pi^2$ at every marked prime
+		of the above construction. Then
+		\[
+		P_m(\ker(\rhobar,\delta,\epsilon_p))
+		=\Gamma_1(\OO/\pi^m).
+		\]
+	\end{lemma}
+	
+	\begin{proof}
+		Put $B=P_m(\ker\rhobar)$ and $C=P_m(\ker(\rhobar,\delta,\epsilon_p))$.
+		The inertia generators giving $I+\pi N$ belong to
+		$\ker(\rhobar,\delta,\epsilon_p)$, since the full determinant
+		and the cyclotomic character are unramified at these primes.
+		Thus $C$ maps onto the first graded piece of $\Gamma_1(\OO/\pi^m)$.
+		The group $B$ normalizes $C$ and contains the diagonal inertia elements. Apply the last assertion of Lemma~\ref{lem:graded}.
+	\end{proof}
+	
+	\section{Detection by diagonal inertia}\label{sec:diagonal}
+	
+	At each successive height $m$, Lemma~\ref{lem:inertia} leaves
+	one question. How can we arrange that the obstruction annihilates
+	the classes inflated from the finite image? We keep inertia fixed
+	at each marked diagonal prime and vary Frobenius. By
+	\eqref{eq:fixed-frobenius-pairing} these changes test the values of
+	dual cocycles on inertia.
+	
+	We first show over $k((t))$ that a cocycle passing all these tests
+	is a coboundary. Clearing denominators gives a uniform bound over
+	$k[t]/(t^l)$. We can then choose $w$ \emph{before} the coefficient
+	field and apply Lemma~\ref{lem:window}. The last part of this
+	section explains why the same bound, up to a fixed power of $\pi$,
+	works for the finite images at every height $m\ge3w$.
+	
+	We first work over
+	$R=k[[t]]$, with fraction field $F=k((t))$. For $l\ge1$ put
+	\[
+	U_l=\ker\bigl(\SL_n(R)\longrightarrow\SL_n(R/t^l)\bigr),
+	\qquad \mathcal C=\mathfrak{gl}_n(R)/RI,\qquad
+	\mathcal C_l=\mathcal C/t^l\mathcal C .
+	\]
+	The action on $\mathcal C$ is by conjugation. The trace pairing
+	identifies $\mathcal C$ with the $R$-dual of
+	$\mathfrak{sl}_n(R)$, even when $p\mid n$. Indeed, the trace
+	map on $\mathfrak{gl}_n(R)$ is split surjective, and the
+	transpose of the trace map sends $1$ to $I$.
+	
+	As in Section~\ref{sec:bootstrap} put
+	\[
+	d_i=I+tE_{ii},\quad
+	\mathcal P=\{d_i:1\le i\le n\},\quad
+	H=\overline{\langle U_1,d_1\rangle}.
+	\]
+	Every $d_i$ belongs to $H$ since $d_1^{-1}d_i\in U_1$.
+	A cocycle $f$ on $H$ with values in $\mathcal C$, $\mathcal C_l$ or $\mathcal C[1/t]$
+	passes the \emph{diagonal tests} if the diagonal entries of any
+	representative of $f(d)$ are all equal for every $d\in\mathcal P$.
+	This condition is unchanged by adding a coboundary.
+	
+	\subsection{A rigidity lemma in both characteristics}
+	The diagonal matrices chosen in Section~\ref{sec:bootstrap} have a
+	second use. Conjugation by $d_i$ sends $I+xE_{ij}$ to
+	$I+(1+t)xE_{ij}$. The diagonal tests will therefore imply that
+	the relevant additive map in $x$ commutes with multiplication
+	by $t$. This is the step that gives linearity in positive
+	characteristic.
+	
+	We include the characteristic-zero case for use in
+	Section~\ref{sec:stop}. In this subsection only,
+	allow $R$ also to be the ring of integers in a finite extension
+	$F$ of $\Qp$. In that case define $U_l$ using the $l$th power of
+	the maximal ideal $\mathfrak m$, set $H=U_1$ and impose no diagonal
+	tests. For $R=k[[t]]$ put $\mathfrak m=(t)$. In both cases put $C_F=\mathfrak{gl}_n(F)/FI$.
+	
+	\begin{lemma}\label{lem:diag-rational}
+		Let $n\ge2$. Let $F=k((t))$ and $H=\overline{\langle U_1,d_1\rangle}$,
+		or let $F/\Qp$ be finite and $H=U_1$. In either case let
+		$H$ act on $C_F=\mathfrak{gl}_n(F)/FI$ by conjugation. Let
+		$f:H\to C_F$ be a continuous cocycle. In the first case assume
+		that the diagonal entries of $f(d_i)$ are equal for each $i$.
+		Then $f$ is a coboundary. In both cases $C_F^{U_l}=0$ for
+		every $l\ge1$.
+	\end{lemma}
+	
+	\begin{proof}
+		We normalize $f$ on the diagonal subgroup and then restrict
+		$f$ to the elementary unipotent matrices. The main point is
+		to show that on each such subgroup the parameter is multiplied
+		by a scalar.
+		
+		\proofstep{1}{Normalize the cocycle on diagonal matrices}
+		Let $A$ be the diagonal subgroup of $H$. Choose $a_0\in A$ with
+		distinct entries, for instance powers of a principal unit of infinite
+		order with exponents $2i-n-1$. Subtract a coboundary to make $f(a_0)$
+		diagonal. Commutativity with $a_0$ makes $f(A)$ diagonal. Thus in
+		positive characteristic $f(d)=0$ for $d\in\mathcal P$.
+		
+		\proofstep{2}{Restrict to one root subgroup}
+		For $i\ne j$ write $u_{ij}(x)=I+xE_{ij}$. We call
+		$\{u_{ij}(x):x\in\mathfrak m\}$ the corresponding root subgroup.
+		Fix $i,j$ and set $u(x)=u_{ij}(x)$, $Y(x)=f(u(x))$ for $x\in\mathfrak m$.
+		For $a\in A$ with $\lambda=a_{ii}/a_{jj}$ we have
+		\begin{equation}\label{eq:diag-covariance}
+			Y(\lambda x)=\Ad(a)Y(x)+
+			\lambda x\bigl(f(a)_{ii}-f(a)_{jj}\bigr)E_{ij}.
+		\end{equation}
+		Taking $\lambda=1$ leaves only the $ij$ and $ji$ entries off the
+		diagonal. Indeed, for each $l\ne i,j$ we may use the entries
+		$v,v,v^{-2}$ at $i,j,l$ and $1$ elsewhere, with $v$ a principal
+		unit of infinite order.
+		
+		Fix $x\ne0$ and put $D=Y(x)_{ii}-Y(x)_{jj}$, $B=Y(x)_{ji}$.
+		Commutativity of $u(x)$ and $u(\lambda x)$ gives
+		\[
+		(\Ad(u(x))-1)Y(\lambda x)=(\Ad(u(\lambda x))-1)Y(x).
+		\]
+		The $ij$ entry of $(\Ad(u(x))-1)X$ is
+		$x(X_{jj}-X_{ii})-x^2 X_{ji}$. Thus \eqref{eq:diag-covariance}
+		gives
+		\[
+		(1-\lambda)D+x(\lambda^{-1}-\lambda^2)B=0 .
+		\]
+		This holds for infinitely many $\lambda$, so $D=B=0$ in every
+		characteristic. Thus $Y(x)$ commutes with the whole root subgroup,
+		and $Y$ is additive. The diagonal part of $Y$ is unchanged under scaling
+		by $\lambda$, so vanishes on $(\lambda-1)\mathfrak m$. Choosing one ratio $\lambda\ne1$ for
+		each pair $i,j$, take $r$ large enough that $\mathfrak m^r$ lies
+		in all these ideals. Write $Y(x)=L(x)E_{ij}$ on $\mathfrak m^r$.
+		
+		\proofstep{3}{Prove that $L$ is $F$-linear}
+		In characteristic zero continuity and additivity make $L$ linear
+		over $\Zp$. In positive characteristic take $a=d_i$ in
+		\eqref{eq:diag-covariance}. We have $f(d_i)=0$ and $\lambda=1+t$.
+		Subtracting $L(x)$ gives $L(tx)=tL(x)$, so continuity makes $L$
+		linear over $\Fp[[t]]$.
+		Hence $L$ extends by localization to a linear endomorphism of $F$
+		over $F_0=\Qp$ or $\Fp((t))$, respectively.
+		
+		We need just one diagonal ratio $\lambda$ generating $F$ over
+		$F_0$. Choose a primitive element $z$ of the finite separable
+		extension $F/F_0$. For $u\in F_0$ sufficiently small,
+		$v=1+uz$ is a principal unit and $\lambda=v^2$ is the ratio
+		obtained by putting $v,v^{-1}$ in positions $i,j$. Distinct
+		embeddings of $F$ over $F_0$ give distinct polynomials
+		$(1+u z)^2$ in $u$, even in characteristic two. Excluding
+		finitely many values of $u$ therefore gives $F=F_0(\lambda)$.
+		
+		Let $m_\lambda$ denote multiplication by $\lambda$ on $F$.
+		By \eqref{eq:diag-covariance} the commutator
+		$L m_\lambda-m_\lambda L$ is multiplication by
+		$\lambda(f(a)_{ii}-f(a)_{jj})$, where $a$ is the diagonal
+		matrix just chosen. The identity extends from $\mathfrak m^r$
+		to $F$ by $F_0$-linearity.
+		After extending scalars to a splitting field, $m_\lambda$ has
+		distinct eigenvalues. In an eigenbasis every multiplication
+		operator is diagonal, whereas the commutator with a diagonal
+		matrix has zero diagonal. Hence $L m_\lambda=m_\lambda L$.
+		Since $\lambda$ generates $F$ over $F_0$, we obtain
+		$L(x)=c_{ij}x$. Returning to \eqref{eq:diag-covariance} for
+		every $i\ne j$ now gives $f(A)=0$.
+		
+		\proofstep{4}{Identify a single coboundary}
+		The map sending $g$ to the projective class of
+		$(I+\varepsilon f(g))g$ over $F[\varepsilon]/(\varepsilon^2)$
+		is a homomorphism by the cocycle identity. A change of representative
+		of $f(g)$ only multiplies the matrix by a scalar unit. The homomorphism fixes $A$
+		and rescales each $x\in\mathfrak m^r$ in the $ij$ root subgroup by $1+\varepsilon c_{ij}$.
+		For distinct indices the elementary commutator relation gives
+		$c_{il}=c_{ij}+c_{jl}$. For opposite roots use the factorization
+		\[
+		u_{ij}(x)u_{ji}(y)
+		=u_{ji}(y/s)\diag_{ij}(s,s^{-1})u_{ij}(x/s),\quad s=1+xy,
+		\]
+		for nonzero $x,y\in\mathfrak m^r$. The diagonal matrix here has
+		entries $s,s^{-1}$ at $i,j$ and $1$ elsewhere. The transformed representatives
+		have the same invertible $ij$ entry, hence are equal. The $ii$ entry
+		gives $c_{ij}+c_{ji}=0$. Thus $c_{ij}=b_j-b_i$, and subtracting
+		the coboundary of $\diag(b_i)$ kills $f$ on $U_r$ by
+		Gaussian elimination. For every $l\ge1$, a class fixed by $U_l$ is diagonal by
+		conjugation with a diagonal element of $U_l$ with distinct entries,
+		and then scalar by conjugation with the root subgroups of depth $l$.
+		Normality of $U_r$ forces the adjusted cocycle to take values in
+		these invariants.
+	\end{proof}
+	
+	\subsection{Uniformity in the length}
+	
+	\begin{lemma}\label{lem:bounded-linear}
+		Let $A$ be a complete discrete valuation ring with finite residue
+		field, fraction field $F$ and uniformizer $\varpi$. Let $H$ be a
+		topologically finitely generated profinite group acting continuously
+		on a finite free $A$-module $V$. Put $V_j=V/\varpi^j V$ and
+		$V_F=V\otimes_A F$.
+		\begin{enumerate}
+			\item Fix a set $\mathcal T\subseteq H\times\Hom_A(V,A)$.
+			Suppose every coboundary with values in $V$ satisfies
+			\[
+			\lambda(f(g))=0\quad((g,\lambda)\in\mathcal T)
+			\]
+			and every cocycle with values in $V_F$ satisfying these equations
+			is a coboundary. Then there is an integer $b\ge0$ such that for each
+			$j\ge1$ and each $f\in Z^1(H,V_j)$ satisfying the equations
+			modulo $\varpi^j$, one has $\varpi^b[f]=0$ in $H^1(H,V_j)$.
+			\item Let $U\subseteq H$ be a subgroup with $V_F^U=0$. Then there
+			is an integer $c\ge0$ such that $\varpi^cV_j^U=0$ for every $j\ge1$.
+			The length of $V_j^U$ over $A$ is constant for $j$ sufficiently large.
+		\end{enumerate}
+	\end{lemma}
+	
+	\begin{proof}
+		Choose a free profinite presentation on $m$ generators. Arbitrary
+		values on these generators define a unique continuous cocycle on
+		the free group, by the universal property applied to $V\rtimes H$.
+		This construction is linear and commutes with reduction, and extends
+		to $F$ by clearing denominators. Descent requires vanishing on the
+		relators. These equations and the given conditions are rows on
+		$V^m$ over $A$. Their span is finitely generated, so at every
+		precision the classes in question are the middle cohomology of
+		one complex of finite free modules
+		\[
+		V\xrightarrow{\partial}V^m\xrightarrow{D}A^r
+		\]
+		reduced to that precision. Here $\partial$ gives the coboundaries.
+		Exactness in the middle over $F$ gives a splitting. Take a complement of
+		$\ker D$ and invert the restriction of $D$ to this complement
+		on $\im D$. Lift $\ker D$ along $\partial$.
+		Clearing denominators gives integral matrices $P,Q$ with
+		$\varpi^b I=\partial P+QD$ for some $b$. Reduction proves the first
+		assertion. For the second, the rows of $u-1$ for all $u\in U$
+		again span a finitely generated module. The matrix of generators
+		is injective over $F$. If the elementary divisors of this matrix are
+		$\varpi^{b_i}$ then $V_j^U\simeq\bigoplus_i A/\varpi^{\min(j,b_i)}$,
+		by Smith normal form.
+	\end{proof}
+	
+	\begin{lemma}\label{lem:diag-integral}
+		Let $R=k[[t]]$ and $H=\overline{\langle U_1,d_1\rangle}$.
+		Then there exist integers $b_0,c\ge0$, depending only on $n,p,k$,
+		such that for every $l\ge1$,
+		\[
+		t^{b_0}[f]=0\ \text{in }H^1(H,\mathcal C_l)
+		\quad\text{and}\quad t^c\mathcal C_l^{U_1}=0
+		\]
+		for every $f\in Z^1(H,\mathcal C_l)$ passing the diagonal tests.
+	\end{lemma}
+	
+	\begin{proof}
+		Let $B$ be the closed subgroup generated by $d_1$ and lifts of
+		an $\Fp$-basis of $U_1/U_2$. Since $d_id_1^{-1}\in U_1$, the
+		terms of degree one of $B$ include those of all $d_i$.
+		Lemma~\ref{lem:graded} applied to $B\cap U_1$ as a subgroup
+		normalized by $B$ gives $B\cap U_1=U_1$. Thus $B=H$ and $H$ is
+		topologically finitely generated. Apply Lemma~\ref{lem:bounded-linear}
+		to $\mathcal C$, taking for the equations the diagonal differences
+		at the $d_i$ and for $U$ the group $U_1$. The hypotheses over
+		$F$ follow from Lemma~\ref{lem:diag-rational}.
+	\end{proof}
+	
+	\subsection{Passage to the finite joint image}
+	
+	Choose a power $w\ge2$ of $p$ with $w-1\ge b_0+c$. We now take $h=3w$
+	in Section~\ref{sec:bootstrap} and then choose the cyclotomic
+	level $r$ as there. In particular $e>h$. Fix integers $m\ge h$ and $L\ge2e$. Let
+	$P_m:G_K\to\GL_n(\OO/\pi^m)$ be a continuous lift of $\rhobar$
+	with determinant $\delta\bmod\pi^m$. Put
+	\[
+	J_m=\im(P_m,\delta,\epsilon_p\bmod\pi^L).
+	\]
+	In particular we retain the full character $\delta$, even if
+	reduction modulo $\pi^m$ lowers the order of $\delta$. We refer to the last
+	two coordinates as the determinant and cyclotomic coordinates.
+	
+	Assume the following local conditions.
+	\begin{enumerate}
+		\item At every marked prime $q$,
+		$P_m(\tau_q)\equiv P_h(\tau_q)\bmod\pi^2$.
+		\item At each marked diagonal prime $q$ of type $i$, the pair
+		$P_m(\tau_q),P_m(\phi_q)$ is the reduction of an integral local
+		lift of determinant $\delta$ in which $\tau_q$ acts by
+		$I+\pi E_{ii}$ and $\phi_q$ acts diagonally, in a basis obtained
+		by a change of basis congruent to $I$ modulo $\pi$.
+	\end{enumerate}
+	In $J_m$ write
+	\[
+	\Gamma(l)=\{(A,1,1):A\in\SL_n(\OO/\pi^m),\
+	A\equiv I\bmod\pi^l\}.
+	\]
+	Lemma~\ref{lem:marked} shows that all these triples occur.
+	Let $H_m$ be the subgroup generated by $\Gamma(1)$ and the
+	diagonal inertia elements with their determinant coordinates.
+	The latter determinants generate $\langle\zeta_{p^r}\rangle$.
+	Thus $H_m$ consists of precisely the triples with trivial residual
+	and cyclotomic coordinates and determinant in this cyclic group.
+	In particular $H_m$ is normal in $J_m$.
+	
+	For $1\le l\le w$ let $T_l=\mathfrak{sl}_n(\OO/\pi^l)$ with
+	the conjugation action of $P_m$ and write $D_l=T_l^D$. The identification
+	$t\mapsto\pi$ and the choice of $\xi_p$ identify $D_l$
+	with $\mathcal C_l(1)$ via the pairing
+	\begin{equation}\label{eq:top-trace}
+		(X,Y)\longmapsto
+		\Tr_{k/\Fp}\bigl([t^{l-1}]\tr(XY)\bigr).
+	\end{equation}
+	Here $[t^i]$ denotes the coefficient of $t^i$. This pairing
+	is perfect by the trace duality over $R$ and the nondegeneracy
+	of the field trace. The twist is trivial on $H_m$. Reduction
+	on the $\mathcal C_l$ corresponds to the transpose of inclusion
+	by multiplication by a power of $\pi$ on the $T_l$.
+	
+	At a marked diagonal prime $q$, let $Z_q\subseteq H^1(G_q,T_w)$
+	be the image of the unramified cocycles whose value on $\phi_q$
+	is diagonal of trace zero in the indicated basis.
+	We may multiply Frobenius on the left by a
+	diagonal matrix of determinant one congruent to $I$ modulo
+	$\pi^a$, where $a=m-w+1$. This preserves the tame relation.
+	Modulo $\pi^{m+1}$ the resulting variations are unramified
+	cocycles with arbitrary trace-zero diagonal Frobenius value in
+	$T_w$. Indeed the diagonals commute with the local image, and
+	one can solve for the last entry of the multiplier by the
+	determinant since $2a\ge m+1$.
+	
+	\begin{proposition}\label{prop:diagonal}
+		Let $w\ge2$ be a power of $p$ with $w-1\ge b_0+c$. Take
+		$h=3w$, $m\ge h$, $L\ge2e$, and suppose that $P_m$ satisfies
+		the two local conditions above. Put
+		$J_m=\im(P_m,\delta,\epsilon_p\bmod\pi^L)$.
+		Suppose that $\eta\in H^1(J_m,D_w)$ satisfies
+		\[
+		\inv_q(z\cup\res_q(\operatorname{inf}\eta))=0
+		\qquad\text{for every marked diagonal prime }q
+		\text{ and every }z\in Z_q .
+		\]
+		Then $\pi^{w-1}\eta=0$ in $H^1(J_m,D_w)$.
+	\end{proposition}
+	
+	\begin{proof}
+		We first show that the restriction to $H_m$ can be studied
+		over $k[[t]]$, independently of $m$. We then translate the
+		local orthogonality hypothesis into the diagonal tests.
+		
+		\proofstep{1}{Reduce the matrix precision to $w+1$}
+		Let $f$ represent $\eta$. We claim that $f$ vanishes on
+		$\Gamma(w+1)$. We prove by induction on $1\le l\le w$ that
+		$f_l=f\bmod t^l$ vanishes on $\Gamma(l+1)$.
+		The values on $\Gamma(l)$ lie in $t^{l-1}D_l$ by the
+		preceding step, vacuously for $l=1$. The last layer is fixed by $H_m$,
+		and $\Gamma(l)$ acts trivially on $D_l$. For $x\in H_m$ and
+		$y\in\Gamma(l)$ we therefore have
+		\[
+		f_l(xyx^{-1})=x f_l(y)+(1-xyx^{-1})f_l(x)=f_l(y).
+		\]
+		Thus $f_l$ kills $[H_m,\Gamma(l)]=\Gamma(l+1)$, by
+		Lemma~\ref{lem:graded} applied to the matrix projection of $H_m$.
+		Indeed, the other two coordinates of any commutator are trivial.
+		
+		\proofstep{2}{Retain the full determinant}
+		The reduced matrix need not determine the value of $\delta$.
+		More precisely, $H_m/\Gamma(w+1)$ consists of the triples
+		\[
+		(B,\zeta_{p^r}^z,1),\quad B\in\GL_n(\OO/\pi^{w+1}),\quad
+		B\equiv I\bmod\pi,\quad \det B=\zeta_{p^r}^z\bmod\pi^{w+1}.
+		\]
+		Map $H$ to this group by reducing the matrix modulo $t^{w+1}$,
+		sending $t$ to $\pi$, and sending the determinant $(1+t)^z$
+		to $\zeta_{p^r}^z$. The exponent $z\in\Zp$ is unique since $1+t$
+		has infinite pro-$p$ order. The two coordinates are compatible since
+		$p^r>w+1$. This map is onto. Divide by the image of $d_1^z$ and
+		lift the remaining special linear matrix to $U_1$ by correcting
+		one row.
+		
+		\proofstep{3}{Translate the local pairings into diagonal tests}
+		At a marked diagonal prime let $d\in\mathcal P$ be the associated
+		matrix over $R$. In the chosen local basis the inertia generator
+		maps to the reduction of $d$ in the quotient above. Indeed,
+		the character $\theta_1$ takes the value $1$ on the chosen inertia
+		generator by Proposition~\ref{prop:many-variables}. To justify
+		the change of basis, let $P\equiv I\bmod\pi$ conjugate
+		the prescribed diagonal pair to the given pair. Multiplying $P$
+		on the right by a diagonal matrix commuting with the pair makes
+		$\det P=1$, so $(P,1,1)\in\Gamma(1)$ at matrix precision $m$.
+		Writing $x$ for this triple and $y$ for the element with
+		diagonal inertia in the standard basis, we have
+		\[
+		x^{-1}f(xyx^{-1})=f(y)+(1-y)x^{-1}f(x).
+		\]
+		The second term has zero diagonal part, so the test in the
+		chosen local basis is exactly the test at $y$.
+		
+		By \eqref{eq:fixed-frobenius-pairing} the pairing with a Frobenius
+		variation is evaluation against the value on tame inertia.
+		The annihilator of all trace-zero diagonal matrices under
+		\eqref{eq:top-trace} consists of the classes with equal diagonal
+		entries. Indeed, pairing with all multiples of $E_{ii}-E_{jj}$
+		tests the difference of the $i$th and $j$th diagonal entries by a perfect pairing on
+		$k[t]/(t^w)$. Thus the pullback to $H$ passes the diagonal tests.
+		
+		Lemma~\ref{lem:diag-integral} kills the pullback class by
+		$\pi^{b_0}$. Both inflations, from $H_m/\Gamma(w+1)$ to $H$
+		and to $H_m$, are injective in degree one. Thus
+		$\pi^{b_0}\eta$ restricts to zero on $H_m$, and so comes from
+		$H^1(J_m/H_m,D_w^{H_m})$. The same lemma kills $D_w^{H_m}$
+		by $\pi^c$, since the image of $U_1$ acts by the corresponding
+		special linear matrices. Now $b_0+c\le w-1$ gives the conclusion.
+	\end{proof}
+	
+	\section{Finite approximations in mixed characteristic}\label{sec:mixed}
+	
+	We keep the integer $w$, the height $h=3w$, the coefficient ring
+	and the determinant just chosen. The identity $p=0$ in
+	$\OO/\pi^w$ remains available even when we seek a lift far beyond
+	height $e$. Only the \emph{kernel} of the step needs to have exponent
+	$p$.
+	
+	\subsection{Frobenius matrices and norms}
+	We want to allow inertia of the form $I+yE_{12}$ at a new
+	prime of norm $Q$. For a diagonal Frobenius matrix, the condition
+	$x_1/x_2=Q$ guarantees the tame relation for every $y$. In Section~\ref{sec:tame-families} we
+	will also need the eigenvalues to remain distinct as $Q$ varies.
+	Both requirements can be met by taking the eigenvalues in
+	geometric progression.
+	
+	Let $R_0\ge1$ be a prescribed length for local conditions. Write
+	$e=v_\pi(p)$. Choose $s$ divisible by $e$ and sufficiently large that
+	\begin{equation}\label{eq:norm-target}
+		s\ge\max(4e,R_0+e),\qquad
+		Q_0=1+p^{s/e}\in\epsilon_p(\ker(\rhobar,\delta)).
+	\end{equation}
+	This is possible by Lemma~\ref{lem:cyclotomic-open} since
+	$\ker(\rhobar,\delta)$ is open in $G_K$.
+	We use $Q_0$ only to prescribe congruences on the norms of
+	auxiliary primes. In particular, over a function field we need
+	$\mathrm Nq=q_0^{\deg q}$ to approximate $Q_0$ in $\Zp^\times$.
+	
+	\begin{lemma}\label{lem:regular-frobenius}
+		Suppose $n\ge2$ and fix $s,Q_0$ as in \eqref{eq:norm-target}.
+		Let $Q\in\Zp^\times$ satisfy $v_\pi(Q-Q_0)>s$. Write $b$ for
+		the square root of $Q$ in $1+p\Zp$ if $p$ is odd and in
+		$1+4\Z_2$ if $p=2$. Put
+		\[
+		t_Q=\diag(b^{n-1},b^{n-3},\ldots,b^{1-n})
+		=\diag(x_1,\ldots,x_n).
+		\]
+		Then $t_Q\in\SL_n(\OO)$, and for $i<j$ we have
+		\begin{equation}\label{eq:tame}
+			x_1/x_2=Q,\qquad v_\pi(x_i-x_j)=s+v_\pi(j-i).
+		\end{equation}
+		For every integer $L>s$ with $Q\equiv Q_0\bmod\pi^L$ we also have
+		\begin{equation}\label{eq:tame-precision}
+			t_Q\equiv I\bmod\pi^{s-e},\qquad
+			t_Q\equiv t_{Q_0}\bmod\pi^{L-e}.
+		\end{equation}
+	\end{lemma}
+	
+	\begin{proof}
+		Since $v_\pi(Q-1)=s\ge4e$, Hensel's lemma gives the indicated
+		square root. The exponents sum to zero and $x_i/x_j=Q^{j-i}$.
+		For every positive integer $d$ we have
+		\[
+		v_\pi(Q^d-1)=s+v_\pi(d).
+		\]
+		Indeed, for $X\in 1+p^4\Zp$ with $X\ne1$, raising $X$ to
+		a power prime to $p$ preserves $v_\pi(X-1)$, while raising $X$
+		to the $p$th power increases this valuation by $e$. Both
+		assertions follow by expanding in powers of $X-1$. This proves
+		\eqref{eq:tame}. If $b_0$ is the corresponding root of $Q_0$,
+		then $b+1$ and $b+b_0$ both have valuation $v_\pi(2)\le e$.
+		Factoring $Q-1$ and $Q-Q_0$ gives \eqref{eq:tame-precision}.
+	\end{proof}
+	
+	\subsection{One step at an arbitrary height}
+	
+	\begin{lemma}\label{lem:mixed-step}
+		Keep $w,h,\OO,\delta$ as in Section~\ref{sec:diagonal} and
+		$s,Q_0$ as in \eqref{eq:norm-target}. Choose the matrices $t_Q$
+		of Lemma~\ref{lem:regular-frobenius}. Let $m\ge h$ and put
+		$a=m-w+1$. Let $S$ be a finite admissible set for $\rhobar,\delta$
+		containing $S_0$ and the marked primes. Suppose that
+		$P_m:G_{K,S}\to\GL_n(\OO/\pi^m)$ is a continuous lift of
+		$\rhobar$ with determinant $\delta\bmod\pi^m$. For each $v\in S$
+		fix an integral lift $\sigma_v$ of $P_m|_{G_v}$ of determinant
+		$\delta$. Assume the two conditions of
+		Proposition~\ref{prop:diagonal} at the marked primes, using
+		these $\sigma_v$.
+		
+		Then there exist a finite set $S'\supseteq S$, a continuous lift
+		$P_{m+1}:G_{K,S'}\to\GL_n(\OO/\pi^{m+1})$ of $\rhobar$ and
+		integral lifts $\sigma'_v$ of $P_{m+1}|_{G_v}$ for all $v\in S'$
+		such that
+		\begin{enumerate}
+			\item $\det\sigma'_v=\delta|_{G_v}$,
+			$\det P_{m+1}=\delta\bmod\pi^{m+1}$ and
+			$P_{m+1}\equiv P_m\bmod\pi^a$.
+			\item At $v\in S$, $\sigma'_v$ is obtained from $\sigma_v$ by
+			conjugation by a matrix congruent to $I$ modulo $\pi^a$.
+			At a marked diagonal prime one may first multiply Frobenius,
+			in the indicated basis, by a diagonal matrix of determinant one
+			congruent to $I$ modulo $\pi^a$, leaving inertia unchanged.
+			\item Each $q\in S'\setminus S$ splits completely in the field
+			cut out by $(\rhobar,\delta)$. Writing $Q=\mathrm Nq$, one has
+			$v_\pi(Q-Q_0)>s$. In a suitable integral basis $\sigma'_q$ is
+			tame and satisfies
+			\[
+			\sigma'_q(\phi_q)=t_Q,\qquad
+			\sigma'_q(\tau_q)=I+yE_{12},\qquad a\le v_\pi(y)\le m.
+			\]
+		\end{enumerate}
+	\end{lemma}
+	
+	\begin{proof}
+		We use the diagonal primes to deal with classes inflated from
+		$J_m$. We then add temporary primes and move the ramification
+		so that the new local representations lift to characteristic zero.
+		
+		\proofstep{1}{Vary Frobenius at the diagonal primes}
+		Choose the cyclotomic precision of $J_m$ to be
+		$L\ge\max(m+1+e,s+1,3e)$. Choose bases at the old primes
+		so that $\sigma_v\bmod\pi^m=P_m|_{G_v}$.
+		For the step from $P_m\bmod\pi^a$ to height $m+1$, the error in
+		$H_c^2(G_{K,S},T_w)$ is $\pi^{w-1}O_w$ by Lemma~\ref{lem:window}.
+		By Proposition~\ref{prop:diagonal} every class from $H^1(J_m,D_w)$
+		orthogonal to the allowed diagonal Frobenius changes is killed by
+		$\pi^{w-1}$. Hence the error pairs to zero with every such class.
+		Let $U$ be the direct sum of the spaces of these variations and
+		put $B=H^1(J_m,D_w)$. By compatibility of the boundary map with
+		localization, changing the targets adds to the error functional
+		on $B$ an element of the image of $U\to B^\vee$, with
+		$\vee$ denoting the $\Fp$-dual. This image is exactly the
+		annihilator of $\ker(B\to U^\vee)$. We can therefore choose the
+		variations to make the resulting error orthogonal to all classes
+		inflated from $J_m$. Each new target still agrees with the base
+		representation modulo $\pi^a$.
+		
+		\proofstep{2}{Prescribe inertia at temporary primes}
+		The kernel for the step from precision $a$ to $m+1$ identifies
+		with $T_w$ by $X\mapsto I+\pi^a X$, since $a+w=m+1$ and
+		$2a\ge m+1$. Under $\OO/\pi^w\simeq k[t]/(t^w)$ the
+		kernel is killed by $p$ and spanned over $\Fp$ by
+		\[
+		t^j N,\qquad 0\le j<w,\quad N\in\mathcal N.
+		\]
+		For each $N$ use an integral basis lifting a basis in which
+		$N=E_{12}$. In this basis prescribe $t_{Q_0}\bmod\pi^m$ for the
+		matrix in $J_m$, together with determinant one and cyclotomic
+		coordinate $Q_0$. First choose the external coordinates using
+		\eqref{eq:norm-target}, then adjust the matrix by the full
+		congruence image. Let $L_0$ be the field cut out by
+		$P_m\bmod\pi^w$ and $\mu_p$, including also $\mu_4$ if $p=2$.
+		The field $L_0$ trivializes $T_w$ and $D_w$. By
+		\eqref{eq:tame-precision} and $s-e\ge w$ the prescribed
+		element is in the image of $G_{L_0}$.
+		
+		Apply Lemma~\ref{lem:inertia} to the pullback along $J_m$
+		of the lifting problem from height $a$ to height $m+1$, with
+		the determinant prescribed by the determinant coordinate. The
+		base matrix in this pullback is the reduction of $P_m$ modulo
+		$\pi^a$. Thus the resulting representation $P$ at height $m+1$
+		agrees with $P_m$ through height $a$, and we may change the
+		coefficients of degrees $a,\ldots,m-1$. At the old primes $P$
+		agrees with the chosen local lifts up to conjugacy. At each
+		temporary prime $P$ has inertia $I\pm\pi^{a+j}E_{12}$ in the
+		given basis, and the Frobenius matrix agrees with $t_{Q_0}$ modulo $\pi^a$. The latter agreement
+		alone need not give an integral local lift.
+		
+		\proofstep{3}{Express the Frobenius errors as commutators}
+		Use $\Gamma(l)$ now for the determinant-one congruence subgroup
+		of depth $l$ at matrix precision $m+1$, with trivial external
+		coordinates in the joint image of $P,\delta,\epsilon_p\bmod\pi^L$.
+		Lemma~\ref{lem:marked} still applies, since $a\ge2$. Let $D_i$ denote the triple
+		given by the marked inertia with diagonal entry $\zeta_{p^r}$
+		at $i$. The matrix of $D_i^w$ satisfies
+		\[
+		D_i^w\equiv I+\pi^w E_{ii}\pmod{\pi^{w+1}}
+		\qquad\text{in the matrix coordinate}.
+		\]
+		Indeed $w$ is a power of $p$, $e>w$, and the change of basis is
+		the identity modulo $\pi$. The cyclotomic coordinate is trivial.
+		The determinant of $D_i^w$ need not be trivial, which is why $L_0$ was
+		defined using only the matrix modulo $\pi^w$ and roots of unity.
+		
+		Let $B$ be the subgroup generated by $\Gamma(w)$ and all $D_i^w$.
+		Since $P$ and $P_m$ agree modulo $\pi^w$, we have
+		$B\subseteq\im G_{L_0}$. We claim that
+		\begin{equation}\label{eq:commutator}
+			\Gamma(a)\subseteq[B,B]
+			\subseteq\im\bigl([G_{L_0},G_{L_0}]\bigr).
+		\end{equation}
+		Indeed, the matrix projection of $B$ satisfies the hypotheses
+		of Lemma~\ref{lem:graded} with $r=w$, and the other coordinates
+		are abelian. Hence $[B,\Gamma(w)]=\Gamma(2w)$, which contains
+		$\Gamma(a)$ since $m\ge3w$.
+		
+		At a temporary prime $q$ the triple with matrix
+		$P(\phi_q)^{-1}t_{Q_0}$ and trivial external coordinates belongs to
+		$\Gamma(a)$, since both matrices have determinant one and agree
+		modulo $\pi^a$. By \eqref{eq:commutator} choose $\Delta$ in
+		Lemma~\ref{lem:move} with
+		$P(\phi_q\Delta)=t_{Q_0}\bmod\pi^{m+1}$ and with the cyclotomic
+		coordinate unchanged. Apply the lemma with $F$ recording the
+		current lift and $J_m$. Do this one temporary prime at a time.
+		At the other temporary primes the decomposition groups act trivially on $T_w$.
+		A local coboundary thus vanishes there, so the prescribed inertia
+		and the Frobenius congruence persist. At each replacement prime
+		the new cocycle has zero value on a suitable Frobenius lift, and
+		the new representation takes the value $t_{Q_0}$ there modulo
+		$\pi^{m+1}$. Once the representation is unramified at a temporary
+		prime, remove that prime from the support and exclude the prime
+		from subsequent choices.
+		
+		\proofstep{4}{Lift the new local representations}
+		At a replacement prime we have $Q\equiv Q_0\bmod\pi^L$. By
+		\eqref{eq:tame-precision} the new Frobenius lifts to $t_Q$,
+		and the inertia lifts to $I+yE_{12}$ with $v_\pi(y)=a+j$.
+		The new primes have trivial residual and determinant coordinates. Since
+		\[
+		t_Q E_{12}t_Q^{-1}=QE_{12},\qquad
+		(I+yE_{12})^Q=I+QyE_{12},
+		\]
+		we obtain an integral representation of the tame quotient.
+		Continuity follows by taking continuous powers of $t_Q$ on
+		$\widehat\Z$ and of $I+yE_{12}$ on $\Zp$. At the old primes
+		a conjugacy in the additive kernel lifts to a conjugacy by an
+		integral matrix congruent to $I$ modulo $\pi^a$. In particular,
+		at every marked diagonal prime the two matrices remain diagonal in a
+		common basis, and the coefficients of $\pi$ in the inertia
+		matrices remain unchanged.
+	\end{proof}
+	
+	\section{Integral local conditions}\label{sec:uniform}
+	
+	Lemma~\ref{lem:mixed-step} gives lifts of arbitrarily large
+	height over a fixed ring $\OO$. To stop adding primes, we must
+	know in advance when a cohomological correction can be realized
+	by changing an integral local lift.
+	
+	Suppose that two local lifts agree modulo $\pi^A$. If $A\ge r$,
+	the difference modulo $\pi^{A+r}$ gives a cocycle with coefficients
+	modulo $\pi^r$. We need a converse. Which cocycles can we realize
+	in this way? A bound on $A$ for each individual prime would not
+	suffice, since the set of primes may grow with the desired height.
+	We will obtain one bound for all auxiliary primes before choosing
+	the height in Proposition~\ref{prop:seed}.
+	
+	\subsection{Local tangent lattices}
+	
+	Put $T=\mathfrak{sl}_n(\OO)$, $T_r=T/\pi^rT$, $d=n^2-1$ and
+	$E=\Frac\OO$. For a local lift $\sigma$ at $v$, the group $G_v$
+	acts on $T$ by conjugation through $\sigma$.
+	We use finite free lattices $Z\subset Z^1(K_v,T)$ containing
+	the coboundaries. We require $Z$ to be \emph{saturated}. Thus
+	for an integral cochain $z$, the condition $\pi z\in Z$ implies
+	$z\in Z$.
+	Thus $Z_r=Z/\pi^r Z$ embeds into $Z^1(K_v,T_r)$ and
+	\begin{equation}\label{eq:uniform-z-exact}
+		0\longrightarrow Z_i\xrightarrow{\pi^j} Z_{i+j}
+		\longrightarrow Z_j\longrightarrow0.
+	\end{equation}
+	If $L_r$ is the image of $Z_r$ in cohomology, then
+	\begin{equation}\label{eq:local-length}
+		\ell L_r=r(\rank Z-d)+\ell H^0(K_v,T_r),
+	\end{equation}
+	since every coboundary modulo $\pi^r$ lifts to a coboundary.
+	Here $H^0$ denotes ordinary invariants at every prime.
+	
+	Fix $R\ge1$. We say that the local conditions in a family of
+	lifts of fixed determinant are \emph{constant modulo $\pi^R$} if
+	the actions on $T_r$ and the submodules $Z_r$ are independent
+	of the member for $r\le R$. We say that \emph{corrections are
+		possible from depth $a_0$}, where $a_0\ge R$, if for each member $\sigma$, $A\ge a_0$, $r\le R$
+	and $z\in Z_r$ there is a member $\sigma'$ with
+	\begin{equation}\label{eq:family}
+		\sigma'(g)\sigma(g)^{-1}\equiv I+\pi^A z(g)
+		\pmod{\pi^{A+r}}\qquad(g\in G_v).
+	\end{equation}
+	
+	We call $\rank Z$ the rank of this family.
+	For a tuple $F$ of generator matrices, the \emph{relative differential}
+	in direction $u$ is $F'(x)u\,F(x)^{-1}$, evaluated component by
+	component.
+	
+	\begin{lemma}\label{lem:analytic-ball}
+		Fix $R\ge1$. Let $G$ be a quotient of $G_v$ with topological
+		generators $g_1,\ldots,g_b$. Let $\sigma_x:G\to\GL_n(\OO)$
+		be continuous representations of the same determinant for $x$
+		in an open neighbourhood of $0$ in $E^t$. Suppose
+		$F(x)=(\sigma_x(g_i))_{i=1}^b$ is analytic, the differential of $F$ at
+		$0$ is injective, and, for each $x$ near $0$, the image of the
+		relative differential $D(x)$ contains
+		\[
+		(B-\Ad(\sigma_x(g_i))B)_{i=1}^b
+		\qquad(B\in\mathfrak{gl}_n(E)).
+		\]
+		Then on a ball about $0$ the representations admit saturated
+		lattices $Z$ of rank $t$ containing all coboundaries. The local
+		conditions are constant modulo $\pi^R$ and corrections are possible
+		from some depth $a_0\ge R$.
+		
+		Suppose in addition that the tuples $F(x)$ depend on a parameter
+		in a compact subset of $E^u$, extend jointly analytically to a
+		neighbourhood of the centres, and satisfy these hypotheses for all
+		parameters on a common neighbourhood of $x=0$. Then $a_0$ may be
+		chosen independently of the parameter, even if the quotient varies
+		with $b$ and $t$ fixed.
+	\end{lemma}
+	
+	\begin{proof}
+		We normalize the parameters once at the centre of the ball.
+		On a small enough ball the same normalization works at every
+		point.
+		
+		\proofstep{1}{Choose integral tangent coordinates}
+		We have $D(x)u=F'(x)u\,F(x)^{-1}$ component by component. Choose linear
+		coordinates so the columns of $D(0)$ are a basis of the intersection
+		of $\im D(0)$ with the integral matrices. This intersection is a
+		direct summand, so some maximal minor is a unit. On a small closed
+		ball both $F(x)$ and $D(x)$ are constant modulo $\pi^R$ and the
+		minor remains a unit. Uniformly for $x$ in this ball, $u\in\OO^t$
+		and all sufficiently large $A$, translation by $\pi^A u$ stays
+		in the ball and gives
+		\[
+		F(x+\pi^A u)F(x)^{-1}
+		\equiv I+\pi^A D(x)u\pmod{\pi^{A+R}}.
+		\]
+		Indeed, the difference quotient extends continuously to increment
+		zero with value $D(x)u$, by the convergent power series on a
+		smaller ball. Compactness gives the uniform assertion.
+		
+		\proofstep{2}{Pass from generator values to cocycles}
+		For any fixed precision $r$, the same calculation with $A$ large
+		gives a cocycle modulo $\pi^r$ on the whole group. Agreement of
+		the two representations modulo $\pi^A$ holds on generators and
+		hence everywhere, and $2A\ge A+r$ makes their relative difference
+		additive after division. The values on the generators determine the cocycle. Passing through all $r$ gives integral cocycles with
+		generator values $D(x)u$. Their lattice is saturated by the unit
+		minor and contains the coboundaries by hypothesis. The same argument
+		at precision $R$ proves constancy modulo $\pi^R$ and \eqref{eq:family}.
+		\proofstep{3}{Choose the depth uniformly}
+		The coordinate change, the unit minor and the congruences
+		persist in a neighbourhood of each additional parameter.
+		A finite cover of the compact parameter set gives one bound.
+		Only the generator matrices enter the estimate, so the relations
+		of the quotient may vary with the parameters.
+	\end{proof}
+	
+	\begin{lemma}\label{lem:local-systems}
+		Fix a prime $v$ of $K$, an integer $R\ge1$ and an integral
+		representation $\sigma:G_v\to\GL_n(\OO)$ lifting
+		$\rhobar|_{G_v}$. If $K$ is a number field and $v\mid p$,
+		assume that $\sigma$ is one of the smooth lifts chosen in
+		Proposition~\ref{prop:local-coefficients}, possibly after extension
+		of coefficients and integral conjugacy. Then $\sigma$ belongs
+		to a family with determinant $\det\sigma$ whose local conditions
+		are constant modulo $\pi^R$ and which admits corrections from
+		some depth $a_0\ge R$. Integral conjugacy preserves the depth.
+		
+		If $v$ is finite and $\ell_v\ne p$, then the rank of the family
+		is $d$. At a fixed such $v$ the depth can be chosen uniformly
+		for lifts with fixed determinant and fixed restriction to inertia
+		up to integral conjugacy. This case covers every prime of a
+		function field.
+		
+		If $K$ is a number field, then at the remaining primes the rank is
+		\[
+		\begin{cases}
+			(1+[K_v:\Qp])d & \text{if } v\mid p,\\
+			2ab & \text{if } v\text{ is real},\\
+			0 & \text{if } v\text{ is complex},
+		\end{cases}
+		\]
+		where $a,b$ are the multiplicities of $1,-1$ on complex conjugation
+		at a real prime.
+	\end{lemma}
+	
+	\begin{proof}
+		At a finite prime put $H=\ker(\rhobar|_{G_v})$. All integral lifts
+		factor through $G_v/\ker(H\to H^{(p)})$, where $H^{(p)}$
+		denotes the maximal pro-$p$ quotient of $H$. This quotient is topologically finitely generated
+		by Kummer theory as in Section~\ref{sec:framed}. Indeed, if
+		$F$ is the fixed field of $H$, then $H^1(H,\Fp)$ embeds in
+		$F(\mu_p)^\times/F(\mu_p)^{\times p}$, which is finite.
+		
+		\proofstep{1}{Treat the additional primes of a number field}
+		Suppose that $K$ is a number field. At $v\mid p$ use the
+		analytic parameters of Theorem~\ref{thm:transverse}.
+		These parameters are among the translated matrix entries on the
+		generators, and small conjugations preserve the equations. At
+		a real prime use the conjugacy orbit of the involution, parametrized
+		by exponentials of a complement to the centralizer. The tangent
+		space consists of the two off-diagonal blocks for the rational
+		eigenspaces and has dimension $2ab$. At a complex prime take
+		the constant family.
+		
+		\proofstep{2}{Fix inertia at a finite prime with $\ell_v\ne p$}
+		For either type of global field, fix the restriction $\iota$
+		to inertia and let $X$ be Frobenius.
+		Let $\mathfrak c$ be the centralizer of $\iota$ in
+		$\mathfrak{gl}_n(E)$. Put $\mathfrak c^0=\mathfrak c\cap\mathfrak{sl}_n(E)$
+		and choose a complement $\mathfrak b$ to $\mathfrak c$ in
+		$\mathfrak{gl}_n(E)$. Use the pairs
+		\[
+		\bigl(\exp(U)X,\iota\bigr)
+		\quad\text{conjugated by }\exp(B),\qquad
+		U\in\mathfrak c^0,\quad B\in \mathfrak b
+		\]
+		near zero. The determinant and the conjugation action of
+		Frobenius on the image of inertia are preserved up to simultaneous
+		conjugacy. Define the representations first on $G_v$. A Frobenius
+		lift defines a section of $G_v\to\widehat\Z$, so the displayed pairs define
+		continuous representations by taking continuous powers of the
+		Frobenius matrix. On a sufficiently small ball all the
+		representations reduce to $\rhobar|_{G_v}$, hence factor
+		through the finitely generated quotient above. We may take Frobenius and finitely many inertia
+		elements as generators of this quotient. Indeed, multiply each of
+		a finite set of generators by a continuous power of Frobenius so that
+		the product lies in the image of inertia.
+		
+		\proofstep{3}{Compute the rank and the uniform bound}
+		The differential on inertia detects $B$, and then Frobenius
+		detects $U$. The rank is $\dim \mathfrak b+\dim\mathfrak c^0=d$.
+		All infinitesimal conjugations occur, since conjugation by
+		$\mathfrak c$ fixes inertia and changes Frobenius by a relative
+		vector in $\mathfrak c^0$. This remains true nearby by the inverse
+		function theorem applied to the product of exponentials from
+		$\mathfrak b$ and $\mathfrak c$, and to the exponential on the determinant-one
+		centralizer. The possible $X$ form a compact set, being cut out in
+		$\GL_n(\OO)$ by the determinant, residual and inertia relations.
+		Apply Lemma~\ref{lem:analytic-ball} with $X$ as additional parameter.
+	\end{proof}
+	
+	\subsection{A common family for the auxiliary primes}\label{sec:tame-families}
+	
+	Let $q$ be a finite prime with $\ell_q\ne p$ and put $Q=\mathrm Nq$. We use the tame
+	quotient with pro-$p$ inertia. A Frobenius matrix $X$ and an
+	inertia matrix $Y$ of pro-$p$ order must satisfy $XYX^{-1}=Y^Q$.
+	We need one family in which inertia can become trivial. When
+	$X=\diag(x_1,\ldots,x_n)$ with $x_1=Qx_2$, we take $Y=I+yE_{12}$.
+	At $y=0$ the pair $(X,Y)$ is unramified. We still want
+	to vary $y$. To retain rank $d$ we therefore impose one equation
+	on the variations of $X$, namely the linearization of $x_1=Qx_2$.
+	On trace-zero diagonal matrices this gives $C_{11}=C_{22}$.
+	For $n=2$ the equation over $E$ reduces to $C_{11}=0$.
+	We use the latter equation before reducing modulo $\pi^r$,
+	so the resulting functional remains surjective even when $p=2$.
+	
+	Write $N=E_{12}$ and put
+	\[
+	\alpha(C)=
+	\begin{cases}
+		C_{11}-C_{22},&n\ge3,\\
+		C_{11},&n=2
+	\end{cases}
+	\qquad(C\in T).
+	\]
+	We also write $\alpha$ for the induced functional on $T_r$.
+	
+	Put $c_n=\max_{1\le d'<n}v_\pi(d')$. The bound in
+	\eqref{eq:tame} keeps the eigenvalues separated uniformly in $Q$.
+	
+	\begin{lemma}\label{lem:tame-family}
+		Fix integers $s\ge R\ge1$. Suppose that
+		\[
+		X=\diag(x_1,\ldots,x_n)\in\SL_n(\OO),\qquad x_1=Qx_2,
+		\]
+		and that $s\le v_\pi(x_i-x_j)\le s+c_n$ for every $i\ne j$.
+		Then for every $y\in\pi\OO$ the pair $(X,I+yN)$ belongs to a
+		family of determinant one and rank $d$ with constant local
+		conditions modulo $\pi^R$. Corrections are possible from a depth
+		$a_{\rm aux}(R,s)$ independent of $q,X,y$. If $y=0$, then the action
+		on $T_r$ is trivial for $1\le r\le R$, and in coordinates given by
+		evaluation on Frobenius and inertia the local lattice reduces to
+		\begin{equation}\label{eq:tame-condition}
+			Z_r=\ker(\alpha:T_r\to\OO/\pi^r)\oplus(\OO/\pi^r)N .
+		\end{equation}
+	\end{lemma}
+	
+	\begin{proof}
+		Conjugate the pairs
+		\[
+		\bigl(\exp(C)X,\ I+(y+b)N\bigr)
+		\]
+		by $\exp(B)$, where $B$ is off-diagonal, $C$ is traceless diagonal
+		with $C_{11}=C_{22}$, and $b\in E$, all near zero. The tame
+		relation and determinant are preserved. Distinct eigenvalues make
+		the differential on Frobenius injective in $B,C$, and the inertia
+		coordinate detects $b$. The rank is $n(n-1)+(n-2)+1=d$.
+		Small conjugations are allowed since every matrix near the identity
+		is a product of an exponential from the off-diagonal space and a
+		diagonal matrix, and diagonal conjugation merely rescales $y+b$.
+		The triples $(Q,X,y)$ lie in a compact set. Indeed, the lower
+		and upper bounds on $v_\pi(x_i-x_j)$ define closed conditions
+		in $\Zp^\times\times(\OO^\times)^n\times\pi\OO$, and the upper
+		bound excludes repeated eigenvalues even at a limit point.
+		The formulas are analytic and the differential has the same
+		rank throughout. Lemma~\ref{lem:analytic-ball} gives one depth
+		bound for the whole family.
+		
+		If $y=0$, then $X$ is scalar modulo $\pi^s$, so $T_r$ is
+		trivial for $r\le R$. The rational tangent on Frobenius consists
+		of all off-diagonal matrices and the trace-zero diagonal matrices
+		with first two entries equal. In dimension two the latter space is
+		zero. Thus the Frobenius space is $\ker\alpha$ over $E$, and the
+		inertia space is the independent line $EN$. The functional $\alpha$
+		is split surjective over $\OO$, by $E_{11}-E_{33}$ for $n\ge3$
+		and $E_{11}-E_{22}$ for $n=2$. Intersecting with integral matrices
+		and reducing gives \eqref{eq:tame-condition}.
+	\end{proof}
+	
+	\subsection{A bound independent of the final height}
+	
+	We first fix the coefficient ring and the determinant. We can
+	then prescribe the precision to which the local conditions must
+	remain constant, before choosing the height of the global lift.
+	
+	\begin{proposition}\label{prop:seed}
+		Let $n\ge2$ and let $\rhobar:G_K\to\GL_n(k_0)$ be continuous.
+		Then there exist a finite extension $k/k_0$, an integer
+		$r\ge3$ and a continuous finite-order lift
+		$\delta:G_K\to\OO^\times$ of $\det\rhobar$, where
+		$\OO=W(k)[\zeta_{p^r}]$, $\pi=\zeta_{p^r}-1$ and $e=v_\pi(p)$,
+		with the following property.
+		
+		For every $R_0\ge1$ and every positive multiple $s$ of $e$
+		satisfying \eqref{eq:norm-target}, there exists
+		$a_0\ge\max\{R_0,a_{\rm aux}(R_0,s)\}$ such that for every
+		sufficiently large $N$ there are a finite admissible set $S$
+		for $\rhobar,\delta$ and a continuous lift
+		$P_N:G_{K,S}\to\GL_n(\OO/\pi^N)$ of $\rhobar\otimes_{k_0}k$
+		satisfying
+		\begin{enumerate}
+			\item $\det P_N=\delta\bmod\pi^N$ and
+			$P_N(\ker(\rhobar,\delta,\epsilon_p))=\Gamma_1(\OO/\pi^N)$.
+			\item For each $v\in S$, $P_N|_{G_v}$ is the reduction of an
+			integral lift of determinant $\delta|_{G_v}$ in a family with
+			constant local conditions modulo $\pi^{R_0}$ admitting corrections
+			from depth $a_0$. The saturated lattices contain all coboundaries
+			and have the ranks of Lemma~\ref{lem:local-systems}.
+		\end{enumerate}
+	\end{proposition}
+	
+	\begin{proof}
+		Choose $w$ as in Section~\ref{sec:diagonal}, take $h=3w$ and
+		specialize as in Section~\ref{sec:bootstrap}. Keep this ring,
+		determinant and the specified inertia matrices. For the chosen $s$ iterate
+		Lemma~\ref{lem:mixed-step}. Consider the finitely many primes
+		used to construct $P_h$. At every finite $v$ with $\ell_v\ne p$,
+		inertia is fixed up to integral conjugacy, even where diagonal
+		Frobenius varies. For a number field the targets at the infinite
+		primes and the primes above $p$ vary only by integral conjugacy.
+		Lemma~\ref{lem:local-systems} therefore gives one bound for
+		this finite set.
+		
+		By \eqref{eq:tame}, the Frobenius eigenvalues at every later
+		prime satisfy $s\le v_\pi(x_i-x_j)\le s+c_n$ for $i\ne j$.
+		Lemma~\ref{lem:tame-family} gives the same bound
+		$a_{\rm aux}(R_0,s)$ at all these primes, independently of the
+		valuation of the inertia parameter.
+		The same bound applies to the unramified pairs $(t_Q,I)$
+		needed below. Take $a_0$ to be the maximum of these bounds and
+		$R_0$. Lemma~\ref{lem:marked} gives the asserted congruence image.
+	\end{proof}
+	
+	\section{Lifting with fixed ramification}\label{sec:stop}
+	
+	In Proposition~\ref{prop:seed} the set of ramified primes can
+	still depend on $N$. We now choose a single approximation $P_N$.
+	We first keep $P_N$ fixed and change the local conditions at
+	finitely many additional primes. We then fix the set of primes
+	and lift to every higher precision.
+	
+	\begin{proposition}\label{prop:stop-lift}
+		Let $n\ge2$, let $\rhobar:G_K\to\GL_n(k_0)$ be continuous, and
+		fix $k,\OO,\pi,\delta$ as in Proposition~\ref{prop:seed}.
+		Then there exist a finite admissible set $S$ for $\rhobar,\delta$
+		and a continuous representation
+		\[
+		\rho:G_{K,S}\longrightarrow\GL_n(\OO),\qquad
+		\det\rho=\delta,\qquad \rho\bmod\pi=\rhobar\otimes_{k_0}k .
+		\]
+	\end{proposition}
+	
+	We apply Lemma~\ref{lem:window} a second time. The length $w$
+	in Section~\ref{sec:diagonal} had to be chosen before $\OO$.
+	Here we can choose a new length $W$ after fixing $\OO$. Our goal
+	is to arrange that $\pi^{W-1}$ kills the dual Selmer group at
+	length $W$. To do so we compare the Selmer and dual Selmer groups
+	at two consecutive lengths, $W-1$ and $W$, and then change one
+	local condition at a time.
+	
+	\subsection{Bounds from the compact group}
+	
+	Put $E=\operatorname{Frac}(\OO)$, let $\mathfrak d$ be the different
+	of $E/\Qp$, and define
+	\[
+	T=\mathfrak{sl}_n(\OO),\qquad
+	\mathcal D=\operatorname{Hom}_{\OO}(T,\mathfrak d^{-1})(1).
+	\]
+	For either lattice $V$ write $V_j=V/\pi^j V$, and write
+	$D_j=\mathcal D_j$. The pairing
+	\[
+	T_j\times D_j\longrightarrow(\Qp/\Zp)(1),\qquad
+	(X,f)\longmapsto
+	(\Tr_{E/\Qp}\otimes 1)\bigl(\pi^{-j}f(X)\bigr)\pmod{\Zp(1)}
+	\]
+	identifies $D_j$ with the Cartier dual of $T_j$ by the definition
+	of the inverse different. Under these pairings reduction is transpose
+	to coefficient inclusion.
+	
+	The finite quotients in which we choose primes will vary with
+	the desired precision. We use a single compact group mapping onto
+	all of them, so that the cohomological bound below is independent
+	of the precision.
+	
+	Put $J_\infty=\im(\rhobar,\delta,\epsilon_p)$. We use the compact
+	group of triples in $\GL_n(\OO)\times\im\delta\times\Zp^\times$
+	given by
+	\[
+	\mathcal G=\{(A,d',u)\mid
+	(\bar A,d',u)\in J_\infty,\ \det A=d'\}.
+	\]
+	The triple $(A,d',u)$ acts on $T$ by conjugation by $A$ and on $\mathcal D$ by
+	the contragredient action twisted by $u$.
+	For any approximation $P_N$ of Proposition~\ref{prop:seed}, take
+	$S$ admissible for $P_N$ and $\delta$. For $L\ge1$ we have
+	\begin{equation}\label{eq:joint-quotient}
+		G_{K,S}\twoheadrightarrow
+		J_{N,L}:=\im(P_N,\delta,\epsilon_p\bmod\pi^L)
+		\twoheadleftarrow\mathcal G .
+	\end{equation}
+	The right map reduces $A$ modulo $\pi^N$ and $u$ modulo
+	$\pi^L$. Indeed, a matrix of determinant $d'\bmod\pi^N$
+	lifts integrally with determinant $d'$ by rescaling one row.
+	Conversely, choose $\gamma\in G_K$ realizing $(\bar A,d',u)$.
+	The matrix $P_N(\gamma)$ differs from the prescribed one by a
+	special linear matrix reducing to $I$, which is realized on
+	$\ker(\rhobar,\delta,\epsilon_p)$ by Proposition~\ref{prop:seed}.
+	For $1\le j\le\min(N,L)$, conjugation through $P_N\bmod\pi^j$
+	gives the $G_{K,S}$-action on $T_j$. The action on $D_j$ is the
+	Cartier dual action. Both actions factor through $J_{N,L}$.
+	
+	\begin{lemma}\label{lem:stop-bound}
+		Let $\mathcal G$ act on $T$ and $\mathcal D$ as above.
+		Then there exists an integer $b\ge1$, independent of $N,L$ and
+		$S$, such that for both $V=T$ and $V=\mathcal D$ one has
+		\[
+		\pi^b H^1(\mathcal G,V_j)=0\quad(j\ge1),\qquad
+		\ell H^0(\mathcal G,V_j)=\ell H^0(\mathcal G,V_b)\quad(j\ge b).
+		\]
+	\end{lemma}
+	
+	\begin{proof}
+		The group $\mathcal G$ contains the normal subgroup
+		$U_1=\{(A,1,1):A\in\SL_n(\OO),\ A\equiv I\bmod\pi\}$.
+		On this subgroup both rational modules identify with
+		$\mathfrak{gl}_n(E)/EI$ by the trace pairing and the trace-zero
+		splitting in characteristic zero. Lemma~\ref{lem:diag-rational}
+		in characteristic zero gives vanishing of invariants and of
+		$H^1$ on $U_1$, hence on $\mathcal G$ by inflation--restriction.
+		
+		By Gaussian elimination, $U_1$ is generated by the finitely
+		many root subgroups isomorphic to $\pi\OO$ and the diagonal
+		subgroup isomorphic to
+		$(1+\pi\OO)^{n-1}$. Each is topologically finitely generated,
+		using the logarithm on a sufficiently small open subgroup of the
+		units. The quotient $\mathcal G/U_1$ is a closed subgroup of a
+		finite group times $\Zp^\times$, hence also topologically finitely
+		generated. Apply Lemma~\ref{lem:bounded-linear} to $\mathcal G$
+		without extra conditions and take the larger of the two bounds.
+	\end{proof}
+	
+	\subsection{Choice of precision}
+	At a new prime we shall impose one equation on Frobenius and
+	allow ramification along one line. We use the functional $\alpha$
+	of Lemma~\ref{lem:tame-family} and the matrix $N_\alpha=E_{12}$
+	in a fixed basis. Why can we use these two particular directions
+	for every pair of classes of maximal length? The restrictions of cocycles to the
+	kernel of the finite quotient in \eqref{eq:joint-quotient} are
+	equivariant homomorphisms. We can therefore conjugate an element
+	of the kernel while keeping the local condition fixed.
+	
+	\begin{lemma}\label{lem:frame}
+		Put $T^\vee=\Hom_{\OO}(T,\OO)$, and let
+		$U_1=\ker(\SL_n(\OO)\to\SL_n(k))$ act on $T$ by conjugation
+		and on $T^\vee$ by the dual action.
+		Then there is an integer $B\ge0$, depending only on $\OO$ and $n$,
+		such that
+		\begin{equation}\label{eq:stop-frame}
+			\pi^B T\subseteq\Span_{\OO}(U_1\cdot N_\alpha),\qquad
+			\pi^B T^\vee\subseteq\Span_{\OO}(U_1\cdot\alpha).
+		\end{equation}
+	\end{lemma}
+	
+	\begin{proof}
+		The $U_1$-module $\mathfrak{sl}_n(E)$ is irreducible.
+		Indeed, a stable subspace is preserved by conjugation by
+		$I+xE_{ij}$ for all $x\in\pi\OO$ and $i\ne j$. Taking the
+		linear coefficient in $x$ shows that the subspace is stable
+		under $[E_{ij},-]$. The matrices $E_{ij}$ with $i\ne j$ generate
+		$\mathfrak{sl}_n(E)$ as a Lie algebra, so the subspace is an
+		ideal. Simplicity in characteristic zero proves the assertion.
+		The dual module is also irreducible. Since $N_\alpha$ and
+		$\alpha$ are nonzero, the two orbits span the corresponding
+		spaces over $E$. Clearing denominators in two finite spanning
+		sets gives \eqref{eq:stop-frame}.
+	\end{proof}
+	
+	With $b$ and $B$ as in Lemmas~\ref{lem:stop-bound} and~\ref{lem:frame},
+	put $C=b+B+e$. Choose an integer $W>2C+1$ and put $R_0=2W-1$.
+	Choose $s$ as in \eqref{eq:norm-target} and apply
+	Proposition~\ref{prop:seed} with these $R_0,s$ to obtain $a_0$.
+	Only now choose one approximation $P_N$ and a cyclotomic precision
+	$L$ satisfying
+	\begin{equation}\label{eq:stop-precisions}
+		N-W+1\ge\max\{R_0,a_0\},\qquad
+		L\ge\max\{N+e,s+1,3e\}.
+	\end{equation}
+	In particular $N\ge 2W-1$.
+	Take $S$ initially to be the set of primes retained with $P_N$.
+	We keep $P_N$, $J_{N,L}$ and all these integers fixed as $S$
+	grows. We also keep the local families chosen at the old primes.
+	
+	\subsection{Counting cyclic summands of maximal length}
+	For a finite $\OO$-module $F$ killed by $\pi^W$, a cyclic
+	summand contributes one to $\dim_k\pi^{W-1}F$ if the summand
+	has length $W$ and zero otherwise. The Greenberg--Wiles formula
+	compares total lengths. To count the summands of length $W$ we
+	shall subtract the formula at $W-1$ from the formula at $W$.
+	This requires a justification, since the Selmer group at $W-1$
+	need not be the reduction of the Selmer group at $W$.
+	
+	At each $v\in S$ let $Z_{j,v}\subset Z^1(K_v,T_j)$ be the
+	permitted cocycles through length $j\le R_0$ and $L_{j,v}$
+	their image in cohomology. The local families of
+	Lemmas~\ref{lem:local-systems} and~\ref{lem:tame-family}
+	contain all coboundaries at the cocycle level. By
+	\eqref{eq:uniform-z-exact} their lattices give exact sequences
+	\[
+	0\longrightarrow Z_{i,v}\xrightarrow{\pi^j}Z_{i+j,v}
+	\longrightarrow Z_{j,v}\longrightarrow0
+	\qquad (i+j\le R_0).
+	\]
+	Define the Selmer groups
+	\[
+	\begin{aligned}
+		A_j&=\ker\left(H^1(G_{K,S},T_j)\longrightarrow
+		\bigoplus_{v\in S} H^1(K_v,T_j)/L_{j,v}\right),\\
+		B_j&=\ker\left(H^1(G_{K,S},D_j)\longrightarrow
+		\bigoplus_{v\in S} H^1(K_v,D_j)/L_{j,v}^{\perp}\right).
+	\end{aligned}
+	\]
+	Here orthogonality is taken under local Tate duality and the
+	conditions outside $S$ are unramified. Denote $\OO$-length by
+	$\ell$.
+	
+	\begin{lemma}\label{lem:stop-length}
+		Let $W\ge2$ and suppose the above local conditions are given
+		through length $2W-1$. Then for both $F_j=A_j$ and $F_j=B_j$
+		one has
+		\[
+		\dim_k\pi^{W-1}F_W=\ell F_W-\ell F_{W-1}.
+		\]
+	\end{lemma}
+	
+	\begin{proof}
+		Let $V=T$ for $F_j=A_j$ and $V=\mathcal D$ for $F_j=B_j$.
+		Write $h_j=\ell H^0(K,V_j)$. The possible failure of
+		injectivity under coefficient inclusion is measured by a
+		connecting map. We show that the contribution of this map
+		cancels in the length calculation.
+		
+		\proofstep{1}{Check exactness with the local conditions}
+		For $i+j\le 2W-1$ the coefficient sequence
+		gives an exact segment
+		\[
+		0\to H^0(K,V_i)\to H^0(K,V_{i+j})\to H^0(K,V_j)
+		\to F_i\to F_{i+j}\to F_j .
+		\]
+		To check this, first consider the map on local cohomology induced
+		by $T_i\xrightarrow{\pi^j}T_{i+j}$. The inverse image of
+		$L_{i+j,v}$ is $L_{i,v}$. In fact, if the image of a cocycle
+		belongs to $L_{i+j,v}$ in cohomology, the image cocycle
+		belongs to $Z_{i+j,v}$ since $Z_{i+j,v}$ contains every coboundary.
+		The image cocycle reduces to zero at length $j$, so the assertion follows from
+		the exact sequence of cocycles. For $\mathcal D$ the inverse image
+		assertion follows by transposing the surjection
+		$L_{i+j,v}\to L_{i,v}$. Reduction preserves the conditions on
+		both sides, on the dual side by transposing the inclusion of
+		coefficients on the primal side. Thus the global connecting classes,
+		which map to zero under coefficient inclusion, satisfy every local
+		condition. The same inverse image assertion applies to a global
+		preimage of a Selmer class under coefficient inclusion, giving the
+		claimed exactness.
+		
+		\proofstep{2}{Lift the connecting classes}
+		Let $r:F_W\to F_1$ and $\iota:F_1\to F_W$ be induced by
+		reduction and coefficient inclusion. The key point is that
+		$\ker\iota\subseteq\im r$. Indeed, a class in $\ker\iota$ is the
+		boundary of an invariant $x\in V_{W-1}$. The boundary of $x$ for
+		\[
+		0\to V_W\xrightarrow{\pi^{W-1}}V_{2W-1}
+		\to V_{W-1}\to0
+		\]
+		lies in $F_W$ and reduces to the given class by naturality.
+		
+		\proofstep{3}{Count the summands of length $W$}
+		Since $\pi^{W-1}F_W=\iota(\im r)$ and $\ker\iota\subseteq\im r$,
+		we have
+		\[
+		\dim_k\pi^{W-1}F_W=\ell\im r-\ell\ker\iota .
+		\]
+		Apply the exact sequence of Step~1 first with $(i,j)=(W-1,1)$
+		and then with $(i,j)=(1,W-1)$. We obtain
+		\[
+		\begin{aligned}
+			\ell\im r&=\ell F_W-\ell F_{W-1}+h_1+h_{W-1}-h_W,\\
+			\ell\ker\iota&=\phantom{\ell F_W-\ell F_{W-1}+{}}h_1+h_{W-1}-h_W .
+		\end{aligned}
+		\]
+		Subtraction gives the result.
+	\end{proof}
+	
+	We recall the Greenberg--Wiles formula for the two Selmer
+	groups (see \cite[Theorem~2.19]{DDT} for number fields). Write
+	$X^*=\Hom(X,\Qp/\Zp)$ for the Pontryagin dual of a
+	finite abelian $p$-group $X$. By \eqref{eq:pair}, the annihilator of the image
+	of $\bigoplus_{v\in S}L_{j,v}$ in $H^2_c(G_{K,S},T_j)$ is
+	precisely $B_j$. Thus the quotient by this image is $B_j^*$.
+	The compact support sequence gives
+	\[
+	\begin{aligned}
+		0\longrightarrow A_j\longrightarrow H^1_S(T_j)
+		&\longrightarrow \bigoplus_{v\in S}H^1(K_v,T_j)/L_{j,v}
+		\longrightarrow B_j^*\\
+		&\longrightarrow H^2_S(T_j)
+		\longrightarrow\bigoplus_{v\in S}H^2(K_v,T_j)
+		\longrightarrow H^0(K,D_j)^*\longrightarrow0.
+	\end{aligned}
+	\]
+	Here we used the identification of $H^3_c(G_{K,S},T_j)$ with
+	$H^0(K,D_j)^*$ and the injectivity of restriction in degree
+	three \cite[Theorem~4.2.6]{LimPT}, \cite[I, Theorem~4.10(c)]{Milne}.
+	
+	For $G=G_{K,S}$ or $G_v$ put
+	$\chi(G,T_j)=\sum_{i=0}^2(-1)^i\ell H^i(G,T_j)$, with ordinary
+	invariants in degree zero. The local and global Euler characteristic
+	formulas give
+	\[
+	\chi(G_{K,S},T_j)=\sum_{v\in S}\chi(G_v,T_j)
+	\]
+	by \cite[I, Theorem~2.8, Lemma~2.9, Theorem~5.1 and
+	Remark~5.2(a)]{Milne}. For a function field all these Euler
+	characteristics are zero. For a number field the local term
+	at each infinite prime is $\ell H^0(K_v,T_j)$. Indeed, at a
+	real prime the groups in degrees one and two have the same
+	order since the Herbrand quotient of a finite module is one.
+	Taking alternating lengths in the exact sequence gives
+	\[
+	\ell A_j-\ell B_j
+	=\ell H^0(K,T_j)-\ell H^0(K,D_j)
+	+\sum_{v\in S}\bigl(\ell L_{j,v}-\ell H^0(K_v,T_j)\bigr).
+	\]
+	
+	Write $d=n^2-1$. By \eqref{eq:local-length} the summand at $v$
+	is $j(\rank Z_v-d)$, where $Z_v$ is the lattice of permitted
+	cocycles. By Lemmas~\ref{lem:local-systems}
+	and~\ref{lem:tame-family} the rank is $d$ at every finite
+	prime $v$ with $\ell_v\ne p$. Thus over a function field the
+	sum is zero.
+	
+	Over a number field the remaining terms are $j[K_v:\Qp]d$
+	at $v\mid p$, $j(2a_vb_v-d)$ at a real prime and $-jd$ at a
+	complex prime. Here $r_2$ denotes the number of complex primes,
+	and $a_v,b_v$ are the multiplicities of $1,-1$ on the chosen
+	lift of complex conjugation at the real prime $v$. Since
+	$\sum_{v\mid p}[K_v:\Qp]=[K:\Q]$, the sum in the formula is
+	$j\kappa$ in both cases, where
+	\[
+	\kappa=
+	\begin{cases}
+		r_2d+\displaystyle\sum_{v\ {\rm real}}2a_vb_v
+		& \text{if $K$ is a number field},\\
+		0  & \text{if $K$ is a function field}.
+	\end{cases}
+	\]
+	Since the global actions factor through
+	$J_{N,L}$ with full image, Lemma~\ref{lem:stop-bound} gives
+	stabilization of the invariant lengths. Subtracting at $W,W-1$
+	and applying Lemma~\ref{lem:stop-length} yields
+	\begin{equation}\label{eq:stop-balance}
+		\dim_k\pi^{W-1}A_W-\dim_k\pi^{W-1}B_W=\kappa\ge0.
+	\end{equation}
+	
+	\subsection{A finite descent}
+	
+	Write $A=\OO/\pi^W$. Choose generators of the inverse different
+	and the Tate twist, identifying the underlying module of $D_W$
+	with $\Hom_A(T_W,A)$. By \eqref{eq:stop-balance}, whenever
+	$\pi^{W-1}B_W\ne0$ we can choose classes of length $W$ in both
+	$A_W$ and $B_W$. We will detect the two classes at one prime
+	using the fixed directions $\alpha$ and $N_\alpha$.
+	
+	\begin{lemma}\label{lem:stop-prime}
+		With $P_N,J_{N,L},W,C$ as above, suppose $\pi^{W-1}B_W\ne0$.
+		Then there exist a finite prime $q\notin S$ of norm
+		$Q\equiv Q_0\bmod\pi^L$ and a choice of Frobenius $\phi$
+		above $q$ such that
+		\[
+		P_N(\phi)=t_Q\bmod\pi^N,\qquad \delta(\phi)=1.
+		\]
+		The local actions on $T_{R_0},D_{R_0}$ are trivial. In the fixed
+		basis the following maps are well defined and have the indicated
+		images for some integers $0\le u,v\le C$.
+		\[
+		\begin{aligned}
+			A_W&\longrightarrow A,\quad [f]\longmapsto\alpha(f(\phi)),
+			&&\im=\pi^u A,\\
+			B_W&\longrightarrow A,\quad [f^*]\longmapsto f^*(\phi)(N_\alpha),
+			&&\im=\pi^v A .
+		\end{aligned}
+		\]
+	\end{lemma}
+	
+	\begin{proof}
+		Choose cocycles $f,f^*$ representing classes in $A_W,B_W$
+		that remain nonzero after multiplication by $\pi^{W-1}$.
+		Let $\Delta$ be the kernel of $G_{K,S}\to J_{N,L}$. We will
+		vary Frobenius within a single coset of $\Delta$.
+		
+		\proofstep{1}{Detect each class on $\Delta$}
+		For either cocycle the restriction to $\Delta$ is nonzero
+		modulo $\pi^{b+1}$. Otherwise the reduced cocycle would
+		descend to $J_{N,L}$. Inflation from $J_{N,L}$ to $\mathcal G$
+		is injective in degree one, so Lemma~\ref{lem:stop-bound}
+		would kill the reduced class by $\pi^b$. Composing reduction
+		with the inclusion $V_{b+1}\to V_W$ by $\pi^{W-b-1}$ would
+		then give zero after multiplying the original class by
+		$\pi^{W-1}$, a contradiction.
+		
+		\proofstep{2}{Use the two fixed directions}
+		The restrictions of $f,f^*$ to $\Delta$ are homomorphisms.
+		For every $g\in U_1$, the triple $(g,1,1)$ belongs to
+		$\mathcal G$. Choose $\gamma\in G_{K,S}$ with the same image in
+		$J_{N,L}$ by \eqref{eq:joint-quotient}. Equivariance gives
+		\[
+		f(\gamma h\gamma^{-1})=g f(h)g^{-1},\qquad
+		f^*(\gamma h\gamma^{-1})(X)=f^*(h)(g^{-1}Xg)
+		\quad(h\in\Delta).
+		\]
+		In particular the twist in the second formula is trivial.
+		Consider the homomorphisms
+		\[
+		h\longmapsto\alpha(f(h)),\qquad
+		h\longmapsto f^*(h)(N_\alpha)
+		\quad\text{on }\Delta .
+		\]
+		Both are nonzero modulo $\pi^{b+B+1}$. Indeed, if the first
+		vanished, every translate of $\alpha$ would vanish on
+		$f(\Delta)$ modulo $\pi^{b+B+1}$. By \eqref{eq:stop-frame} this
+		would force $f(\Delta)=0$ modulo $\pi^{b+1}$, contrary to Step~1.
+		The same argument with the translates of $N_\alpha$ applies
+		to the second homomorphism.
+		
+		\proofstep{3}{Choose one Frobenius element}
+		A group cannot be the union of two proper subgroups. Indeed,
+		if neither subgroup contains the other, the product of an
+		element in the first alone and an element in the second alone
+		lies in neither. Hence some $h\in\Delta$ lies outside both kernels modulo $\pi^{b+B+1}$.
+		Choose $\phi_0$ above the image of $(t_{Q_0},1,Q_0)$ in
+		$J_{N,L}$, which exists by \eqref{eq:norm-target} and
+		\eqref{eq:joint-quotient}. Consider the three elements
+		\[
+		\phi_0,\qquad h\phi_0,\qquad h^2\phi_0 .
+		\]
+		Since $\Delta$ acts trivially on the coefficients, the cocycle
+		identity gives $f(h^i\phi_0)=i f(h)+f(\phi_0)$ and the same
+		identity for $f^*$. Thus for either evaluation the three values
+		form an arithmetic progression with difference of valuation
+		at most $b+B$.
+		Since $v_\pi(2)\le e$ and $C=b+B+e$, the three values are
+		distinct modulo $\pi^{C+1}$, even when $p=2$. Each evaluation
+		rules out at most one choice. At least one element therefore
+		gives two nonzero evaluations modulo $\pi^{C+1}$.
+		
+		Apply Chebotarev in the finite image of the map recording
+		both cocycles and $J_{N,L}$ in
+		$(T_W\oplus D_W)\rtimes J_{N,L}$. Choose a prime $q\notin S$
+		and a prime above $q$ realizing the selected element.
+		The norm $Q$ thus satisfies $Q\equiv Q_0\bmod\pi^L$. By \eqref{eq:tame-precision} and
+		\eqref{eq:stop-precisions}, $t_Q\equiv t_{Q_0}\bmod\pi^N$.
+		The local actions on both lattices modulo $\pi^{R_0}$ are trivial,
+		since $s-e\ge R_0$ and the representations are unramified there.
+		The two evaluations thus descend to cohomology, and their images
+		are ideals by $A$-linearity. Our choice gives the two bounds.
+	\end{proof}
+	
+	We keep $P_N$ fixed. At $q$ we impose one equation on Frobenius
+	and allow ramification in one direction. The two evaluations
+	of Lemma~\ref{lem:stop-prime} measure the effect of these changes
+	on the dual Selmer group.
+	
+	Identify local classes by evaluation on $(\phi,\tau)$. As the action
+	is trivial and $Q\equiv1\bmod\pi^W$, every pair in $T_W\oplus T_W$
+	occurs. The unramified condition $U$ and the condition $L_q$ of
+	Lemma~\ref{lem:tame-family} are
+	\[
+	U=T_W\oplus0,\qquad L_q=\ker\alpha\oplus AN_\alpha.
+	\]
+	Put $I_q=U\cap L_q$. Evaluation on Frobenius and inertia gives
+	\[
+	U/I_q\xrightarrow[\alpha]{\ \sim\ } A,\qquad
+	L_q/I_q\xrightarrow[\text{inertia}]{\ \sim\ } AN_\alpha.
+	\]
+	
+	\begin{lemma}\label{lem:stop-drop}
+		Let $q,u,v$ be as in Lemma~\ref{lem:stop-prime}. Let $B'_W$ be
+		the dual Selmer group for $S\cup\{q\}$ with local condition
+		$L_q^\perp$ at $q$ and the original conditions at all other
+		primes. Then
+		\[
+		\ell B'_W\le\ell B_W-(W-u-v)<\ell B_W .
+		\]
+	\end{lemma}
+	
+	\begin{proof}
+		We compare the two groups through their intersection. The
+		dual class detected in Lemma~\ref{lem:stop-prime} gives a loss
+		of length $W-v$, while the Selmer class bounds any gain by $u$.
+		
+		Regard both groups as subgroups of $H^1(G_{K,S\cup\{q\}},D_W)$
+		and put $B_{\cap}=B_W\cap B'_W$. The old condition at $q$ is
+		$U^\perp$. Indeed, unramified subgroups are exact annihilators
+		and classes trivial on inertia at $q$ descend to $G_{K,S}$.
+		
+		\proofstep{1}{Compute the loss}
+		A class $[f^*]\in B_W$ already annihilates $I_q$. Membership
+		in $B_{\cap}$ therefore amounts to annihilating $AN_\alpha$.
+		Pull $[f^*]$ back along $A\to T_W$, $1\mapsto N_\alpha$.
+		The pullback is unramified, so the local pairing with the
+		unramified summand of $H^1(K_q,A)$ vanishes. By local duality
+		the pairing with the inertia summand vanishes as well exactly
+		when the pullback is zero. The Frobenius value of the pullback
+		is $f^*(\phi)(N_\alpha)$ under the chosen identification of
+		the dual of $A$ with $A$. Thus
+		\[
+		\ell(B_W/B_{\cap})=\ell(\pi^v A)=W-v.
+		\]
+		
+		\proofstep{2}{Bound the gain}
+		Local pairing gives an injection
+		\[
+		B'_W/B_{\cap}\hookrightarrow
+		\Hom(U/I_q,\Qp/\Zp).
+		\]
+		Indeed, the new classes annihilate $I_q$, and the kernel before
+		passage to the quotient consists precisely of those annihilating
+		$U$. By global reciprocity the image annihilates the localization
+		of $A_W$ in $U/I_q$, since at every other prime the local
+		conditions are orthogonal. This localization is $\pi^u A$.
+		Hence $\ell(B'_W/B_{\cap})\le\ell(A/\pi^u A)=u$. Subtracting gives
+		the assertion, since $u+v\le2C<W$.
+	\end{proof}
+	
+	At $q$ use the family of Lemma~\ref{lem:tame-family} through
+	$(t_Q,I)$. This pair lifts $P_N|_{G_q}$ and
+	$a_{\rm aux}(R_0,s)\le a_0$. Thus we may enlarge $S$ without
+	changing $P_N$, $J_{N,L}$, the old local families or any of
+	the bounds. Whenever $\pi^{W-1}B_W\ne0$,
+	Lemmas~\ref{lem:stop-prime} and~\ref{lem:stop-drop} decrease
+	$\ell B_W$ by at least $W-2C>0$. After finitely many steps,
+	\begin{equation}\label{eq:stop-killed}
+		\pi^{W-1}B_W=0.
+	\end{equation}
+	
+	\subsection{Proof of Theorem~\ref{thm:main}}
+	
+	\begin{proof}[Proof of Proposition~\ref{prop:stop-lift}]
+		We now use \eqref{eq:stop-killed} at every higher precision.
+		The point is that both the coefficient action and the local
+		conditions defining $B_W$ depend only on data that will remain
+		fixed throughout the induction.
+		
+		\proofstep{1}{Gain one coefficient without enlarging $S$}
+		Fix the set $S$ just constructed. Suppose given a representation
+		$P_m$ at height $m\ge N$, with determinant $\delta\bmod\pi^m$,
+		agreeing with $P_N$ modulo $\pi^{R_0}$ and locally equal to the
+		reduction of a member $\sigma_v$ of each chosen family. These
+		conditions hold at $m=N$. Put $a=m-W+1$, so
+		$a\ge\max(R_0,a_0)$ and $2a\ge m+1$ by
+		\eqref{eq:stop-precisions}.
+		
+		Consider the problem of lifting $P_m\bmod\pi^a$ to height $m+1$
+		with determinant $\delta\bmod\pi^{m+1}$ and local targets
+		$\sigma_v\bmod\pi^{m+1}$. The lifting kernel is $T_W$, with the action
+		given by $P_N\bmod\pi^W$. By Lemma~\ref{lem:window} and
+		\eqref{eq:stop-killed} the compactly supported obstruction pairs
+		trivially with $B_W$. Compact Poitou--Tate duality
+		\cite[Theorem~4.2.6]{LimPT} therefore gives \eqref{eq:correction}
+		with the conditions $L_{W,v}$. Correcting the global section as
+		there, we obtain a homomorphism whose local discrepancies are
+		cocycles in $Z_{W,v}$, since these contain all coboundaries.
+		More explicitly, let $P_{m+1}$ denote the corrected homomorphism
+		and write
+		\[
+		\sigma_v(g)P_{m+1}(g)^{-1}
+		\equiv I+\pi^a z_v(g)\pmod{\pi^{m+1}}
+		\qquad (g\in G_v).
+		\]
+		Since $a\ge a_0$, \eqref{eq:family} realizes $-z_v$ by a change
+		of $\sigma_v$ within the chosen family. The new local lift
+		agrees with $P_{m+1}$ through height $m+1$, and
+		\[
+		P_{m+1}\equiv P_m\pmod{\pi^{m-W+1}}.
+		\]
+		Since $a\ge R_0$, both $P_m\bmod\pi^{R_0}$ and the local
+		conditions through length $R_0$ are unchanged. In particular
+		\eqref{eq:stop-killed} still holds, so we can repeat the argument.
+		
+		\proofstep{2}{Pass to the limit}
+		For each $j\ge1$ the reduction modulo $\pi^j$ is constant once
+		$m\ge\max(N,j+W-1)$. The stable reductions are compatible and
+		continuous. Taking the inverse limit of the stable reductions
+		gives a continuous representation of $G_{K,S}$ with determinant
+		$\delta$.
+	\end{proof}
+	
+	\begin{proof}[Proof of Theorem~\ref{thm:main}]
+		For $n=1$ take the Teichm\"uller lift. For $n\ge2$ inflate
+		the representation of Proposition~\ref{prop:stop-lift} to $G_K$.
+		The resulting lift is unramified outside $S$, has coefficients in the ring of
+		integers of the finite extension $\Frac\OO$ of $W(k_0)[1/p]$,
+		and reduces to $\rhobar\otimes_{k_0}k$.
+	\end{proof}
+	
+	\begingroup
+	\renewcommand{\addcontentsline}[3]{}
+	\section*{Use of artificial intelligence}
+	\small
+	The author has been thinking about this lifting problem since~2021.
+	The initial idea for the proof grew out of the author's study of
+	several examples. Drawing on these examples and earlier research
+	notes, the author formulated the general conjecture, set the
+	research goals and chose which generalizations to pursue.
+	Throughout this work the author identified mathematical obstacles
+	and repeatedly requested independent checks of the arguments.
+
+	The large language models used through OpenAI's ChatGPT and Codex
+	contributed substantially to the proof strategy, the mathematical
+	constructions, the derivation of lemmas, the correction of errors
+	and the formalization and verification of the results throughout
+	the paper in Lean (Section~\ref{sec:lean}).
+	Several technical ideas first appeared in the models' responses.
+	The author chose which to pursue, including the direct construction
+	of a lift with large congruence image at finite level
+	(Sections~\ref{sec:move} and~\ref{sec:bootstrap}). The models also
+	helped derive the obstruction identity in Lemma~\ref{lem:window},
+	develop the diagonal inertia argument in Sections~\ref{sec:diagonal}
+	and~\ref{sec:mixed}, and prove the strict decrease in the length of
+	the dual Selmer group in Lemma~\ref{lem:stop-drop}.
+
+	The work involved several failed approaches, counterexamples to
+	intermediate claims, changes of proof strategy and a complete
+	rewrite of the manuscript. The author takes full responsibility
+	for the contents of the paper.
+	\endgroup
+	
+	\begin{thebibliography}{99}
+		\setlength{\itemsep}{0pt plus .4pt}
+		
+		\bibitem{Boeckle03}
+		G.~B\"ockle,
+		\href{https://doi.org/10.1016/S0022-314X(03)00058-1}{%
+			\emph{Lifting mod $p$ representations to characteristics $p^2$}},
+		J. Number Theory \textbf{101} (2003), no.~2, 310--337.
+		
+		\bibitem{BIP}
+		G.~B\"ockle, A.~Iyengar, and V.~Pa\v{s}k\={u}nas,
+		\href{https://doi.org/10.1017/fmp.2023.25}{%
+			\emph{On local Galois deformation rings}},
+		Forum Math. Pi \textbf{11} (2023), e30, 1--54.
+		
+		\bibitem{BK05}
+		G.~B\"ockle and C.~Khare,
+		\href{https://doi.org/10.1215/S0012-7094-05-12925-8}{%
+			\emph{Mod $\ell$ representations of arithmetic fundamental groups,
+				I: An analog of Serre's conjecture for function fields}},
+		Duke Math. J. \textbf{129} (2005), no.~2, 337--369.
+		
+		\bibitem{Calegari}
+		F.~Calegari, \href{https://doi.org/10.1090/S0894-0347-2011-00721-2}{%
+			\emph{Even Galois representations and the
+				Fontaine--Mazur conjecture. II}}, J. Amer. Math. Soc. \textbf{25} (2012), no.~2, 533--554.
+		
+		\bibitem{Ces}
+		K.~\v{C}esnavi\v{c}ius,
+		\href{https://archive.intlpress.com/site/pub/files/_fulltext/journals/mrl/2015/0022/0006/MRL-2015-0022-0006-a005.pdf}{%
+			\emph{Poitou--Tate without restrictions on the order}},
+		Math. Res. Lett. \textbf{22} (2015), no.~6, 1621--1666.
+		
+		\bibitem{DDT}
+		H.~Darmon, F.~Diamond, and R.~Taylor,
+		\href{https://doi.org/10.4310/CDM.1995.v1995.n1.a1}{%
+			\emph{Fermat's last theorem}}, in \emph{Current Developments
+			in Mathematics, 1995}, International Press, Cambridge, MA,
+		1995, 1--154.
+		
+		\bibitem{EK}
+		M.~Emerton and M.~Kisin,
+		\href{https://doi.org/10.2307/2661344}{%
+			\emph{Unit $L$-functions and a conjecture of Katz}},
+		Ann. of Math. (2) \textbf{153} (2001), no.~2, 329--354.
+		
+		\bibitem{FKP21}
+		N.~Fakhruddin, C.~Khare, and S.~Patrikis,
+		\href{https://doi.org/10.1215/00127094-2021-0003}{%
+			\emph{Relative deformation theory, relative Selmer groups, and
+				lifting irreducible Galois representations}}, Duke Math. J.
+		\textbf{170} (2021), no.~16, 3505--3599.
+		
+		\bibitem{FKP22}
+		N.~Fakhruddin, C.~Khare, and S.~Patrikis,
+		\href{https://doi.org/10.1007/s00222-021-01085-7}{%
+			\emph{Lifting and automorphy of reducible mod $p$ Galois
+				representations over global fields}},
+		Invent. Math. \textbf{228} (2022), no.~1, 415--492.
+		
+		\bibitem{Fried}
+		M.~Fried,
+		\href{https://msp.org/pjm/1984/112-2/pjm-v112-n2-p05-s.pdf}{%
+			\emph{The nonregular analogue of Tchebotarev's theorem}},
+		Pacific J. Math. \textbf{112} (1984), no.~2, 303--311.
+		
+		\bibitem{KL}
+		C.~Khare and M.~Larsen,
+		\href{https://arxiv.org/abs/2009.01301}{%
+			\emph{Liftable groups, negligible cohomology and Heisenberg
+				representations}}, in \emph{Arithmetic Geometry}, Tata Institute of
+		Fundamental Research Studies in Mathematics \textbf{41} (2024), 315--344.
+		
+		\bibitem{KLR}
+		C.~Khare, M.~Larsen, and R.~Ramakrishna,
+		\href{https://doi.org/10.1353/ajm.2005.0026}{%
+			\emph{Constructing semisimple $p$-adic Galois representations with
+				prescribed properties}}, Amer. J. Math. \textbf{127} (2005), no.~4,
+		709--734.
+		
+		\bibitem{KW1}
+		C.~Khare and J.-P.~Wintenberger,
+		\href{https://doi.org/10.1007/s00222-009-0205-7}{%
+			\emph{Serre's modularity conjecture (I)}},
+		Invent. Math. \textbf{178} (2009), no.~3, 485--504.
+		
+		\bibitem{KW2}
+		C.~Khare and J.-P.~Wintenberger,
+		\href{https://doi.org/10.1007/s00222-009-0206-6}{%
+			\emph{Serre's modularity conjecture (II)}},
+		Invent. Math. \textbf{178} (2009), no.~3, 505--586.
+		
+		\bibitem{Kisin}
+		M.~Kisin, \href{https://doi.org/10.1007/s00222-009-0207-5}{%
+			\emph{Modularity of $2$-adic Barsotti--Tate representations}},
+		Invent. Math. \textbf{178} (2009), no.~3, 587--634.
+		
+		\bibitem{LimPT}
+		M.~F.~Lim, \href{https://doi.org/10.1016/j.jnt.2012.05.007}{%
+			\emph{Poitou--Tate duality over extensions of global fields}},
+		J. Number Theory \textbf{132} (2012), no.~11, 2636--2672.
+		The numbering follows \href{https://arxiv.org/abs/1104.1484}{arXiv:1104.1484}.
+		
+		\bibitem{LuoLocal}
+		Y.~Luo, \emph{Lifting mod $p$ Galois representations over local
+			fields}, \href{https://arxiv.org/abs/2610.38581}{arXiv:2610.38581}
+		[math.NT] (2026).
+		
+		\bibitem{LuoPrescribed}
+		Y.~Luo, \emph{Lifting mod $p$ Galois representations over global
+			fields with prescribed ramification},
+		\href{https://arxiv.org/abs/2612.37126}{arXiv:2612.37126}
+		[math.NT] (2026).
+		
+		\bibitem{The20}
+		The mathlib Community,
+		\href{https://doi.org/10.1145/3372885.3373824}{%
+			\emph{The Lean mathematical library}}, in \emph{Proceedings of
+			the 9th ACM SIGPLAN International Conference on Certified
+			Programs and Proofs} (CPP '20), ACM, New York, 2020, 367--381.
+
+		\bibitem{Matsumura}
+		H.~Matsumura,
+		\href{https://www.cambridge.org/9780521367646}{\emph{Commutative Ring Theory}},
+		translated by M.~Reid, Cambridge Studies in Advanced Mathematics,
+		vol.~8, Cambridge University Press, Cambridge, 1989.
+		
+		\bibitem{Milne}
+		J.~S.~Milne, \href{https://jmilne.org/math/Books/ADTnot.pdf}{%
+			\emph{Arithmetic Duality Theorems}},
+		second ed., BookSurge, LLC, Charleston, SC, 2006.
+		
+		\bibitem{MU21}
+		L.~de Moura and S.~Ullrich,
+		\href{https://doi.org/10.1007/978-3-030-79876-5_37}{%
+			\emph{The Lean 4 theorem prover and programming language}},
+		in \emph{Automated Deduction---CADE 28}, Lecture Notes in
+		Computer Science, vol.~12699, Springer, Cham, 2021, 625--635.
+
+		\bibitem{Neukirch}
+		J.~Neukirch, \href{https://doi.org/10.1007/978-3-662-03983-0}{%
+			\emph{Algebraic Number Theory}},
+		translated from the German by N.~Schappacher,
+		Grundlehren der mathematischen Wissenschaften \textbf{322},
+		Springer-Verlag, Berlin, 1999.
+		
+		\bibitem{NeukirchCFT}
+		J.~Neukirch,
+		\href{https://doi.org/10.1007/978-3-642-35437-3}{\emph{Class Field Theory---The Bonn Lectures}},
+		edited by A.~Schmidt, Springer, Berlin, 2013.
+		
+		\bibitem{Ram}
+		R.~Ramakrishna, \href{https://doi.org/10.1007/s002229900016}{%
+			\emph{Lifting Galois representations}},
+		Invent. Math. \textbf{138} (1999), no.~3, 537--562.
+		
+		\bibitem{Ram02}
+		R.~Ramakrishna, \href{https://doi.org/10.2307/3597186}{%
+			\emph{Deforming Galois representations and the conjectures of
+				Serre and Fontaine--Mazur}},
+		Ann. of Math. (2) \textbf{156} (2002), no.~1, 115--154.
+		
+		\bibitem{Scavia}
+		F.~Scavia, \emph{The lifting problem for Galois representations of
+			global fields}, \href{https://arxiv.org/abs/2611.17255}{arXiv:2611.17255}
+		[math.NT] (2026).
+		
+		\bibitem{SerreLie}
+		J.-P.~Serre,
+		\href{https://doi.org/10.1007/978-3-540-70634-2}{\emph{Lie Algebras and Lie Groups}},
+		second ed., Lecture Notes in Mathematics, vol.~1500, Springer,
+		Berlin, 1992.
+		
+		\bibitem{Tomiyama}
+		Y.~Tomiyama, \href{https://doi.org/10.1016/j.jnt.2010.02.019}{%
+			\emph{Lifting Galois representations over arbitrary
+				number fields}}, J. Number Theory \textbf{130} (2010),
+		no.~10, 2214--2222.
+		
+	\end{thebibliography}
+\end{document}

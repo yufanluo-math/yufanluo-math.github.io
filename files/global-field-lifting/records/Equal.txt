@@ -1,0 +1,80 @@
+import GlobalProof.Conclusion
+
+/-!
+# The equal-characteristic clause of Theorem 1.1
+
+Böckle, J. Number Theory 101 (2003), Theorem 1.7 (last sentence).
+Only the stated Witt-vector lift, continuous and finitely ramified, is
+an input. The extension to the common integral conclusion is proved here.
+-/
+noncomputable section
+namespace GlobalProof.FF
+open NewProof Matrix IsLocalRing NewProof.Framed NewProof.Tower
+open LiftingAudit LiftingCharZero.PadicFixedDeterminant
+open scoped Padic Classical MatrixGroups
+set_option maxRecDepth 9500
+set_option maxHeartbeats 3600000
+set_option synthInstance.maxHeartbeats 230000
+variable {K k : Type} [Field K] [Field k] [Finite k] {p n : ℕ} [Fact p.Prime] [CharP k p]
+local notation "Γ" => Gal(AlgebraicClosure K/K)
+local notation "W" => WittVector p k
+local notation "O[" L "," E "]" => ultrametricIntegralRing433 (WittFiniteSpectralCarrier433 p L E)
+
+def WittLift (p : ℕ) [Fact p.Prime] [CharP k p] (ρ : Γ →* GL (Fin n) k) : Prop :=
+  letI : TopologicalSpace (WittVector p k) := (maximalIdeal (WittVector p k)).adicTopology
+  ∃ U : Γ →* GL (Fin n) (WittVector p k), Continuous U ∧
+    (∀ g, GeneralLinearGroup.map WittVector.constantCoeff (U g) = ρ g) ∧
+    {v : FinPrime K | ¬ Unramified U v}.Finite
+
+/-- The function-field consequence of the cited theorem. -/
+def Boeckle17 (K : Type) [Field K] (p : ℕ) [Fact p.Prime] : Prop :=
+  ∀ (k : Type) [Field k] [Finite k] [CharP k p] (n : ℕ), 1 ≤ n →
+    ∀ ρ : Gal(AlgebraicClosure K/K) →* GL (Fin n) k, IsLocallyConstant ρ → WittLift p ρ
+
+variable (C : Type) [Field C] [Algebra (RatFunc C) K] [FunctionField C K]
+include C
+
+theorem WittLift.conclusion {ρ : Γ →* GL (Fin n) k} (h : WittLift p ρ) : Conclusion p ρ := by
+  let : TopologicalSpace W := (maximalIdeal W).adicTopology
+  obtain ⟨U,hu,hr,hs⟩ := h
+  obtain ⟨z,hz⟩ := root p k 0
+  obtain ⟨E,fe,ce,ae,me,⟨V⟩⟩ := layer (L:=k) hz
+  let R := O[k,E]
+  let j := wittFiniteExtension_integerMap433 p k E
+  let : IsDiscreteValuationRing R := V.dvr
+  let : IsLocalHom j := by
+    constructor
+    intro x hx
+    apply WittVector.isUnit_of_coeff_zero_ne_zero
+    intro he
+    have ne := isUnit_iff_ne_zero.mp (hx.map (residue R))
+    apply ne
+    exact (DFunLike.congr_fun V.witt x).trans ((congrArg V.sec he).trans (map_zero _))
+  have cj : Continuous j := local_continuous j rfl V.adic
+  obtain ⟨v₀⟩ := GlobalProof.nonempty_prime C (K:=K)
+  have q : SpectralLift p ρ k (RingHom.id k) E := by
+    refine ⟨V.dvr,V.sec,V.witt,V.complete,V.adic,(GeneralLinearGroup.map j).comp U,
+      cj.generalLinearGroup_map.comp hu,?_,insert v₀ hs.toFinset,Finset.insert_nonempty _ _,?_⟩
+    · intro g
+      rw [← hr g]
+      apply Units.ext
+      ext a b
+      exact DFunLike.congr_fun V.witt ((U g).val a b)
+    · intro v hv
+      have he : Unramified U v := by
+        by_contra bad
+        exact hv (Finset.mem_insert_of_mem (hs.mem_toFinset.mpr bad))
+      intro w hw g hg
+      exact (congrArg (GeneralLinearGroup.map j) (he w hw g hg)).trans (map_one _)
+  exact q.conclusion
+
+theorem equal_characteristic [TopologicalSpace k] [DiscreteTopology k]
+    (lit : Boeckle17 K p) {ρ : Γ →* GL (Fin n) k} (hn : 1 ≤ n) (hc : Continuous ρ) :
+    Conclusion p ρ := by
+  have ha := (IsLocallyConstant.of_discrete (id : GL (Fin n) k → GL (Fin n) k)).comp_continuous hc
+  exact (lit k n hn ρ ha).conclusion C
+
+#print axioms WittLift.conclusion
+#print axioms equal_characteristic
+end GlobalProof.FF
+end

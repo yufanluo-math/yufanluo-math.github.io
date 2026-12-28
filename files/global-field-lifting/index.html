@@ -1,0 +1,1385 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Lean 4 proofs, formal statements and verification instructions for Yufan Luo’s paper on lifting Galois representations over global fields.">
+<title>Lifting mod p Galois representations over global fields · Yufan Luo</title>
+<style>
+:root{--blue:#134b83;--line:#d3dce6;--text:#18283a;--dim:#495d70;--ink:#0b655a}
+*{box-sizing:border-box}body{margin:0 auto;padding:0 5% 3em;max-width:1100px;color:var(--text);background:#fff;font:17px/1.55 system-ui,sans-serif}
+a{color:var(--blue);text-decoration-thickness:1px;text-underline-offset:.21em}a:hover,summary:hover{color:var(--ink)}
+a:focus-visible,summary:focus-visible{outline:3px solid #cc7d00;outline-offset:4px}
+nav,footer{display:flex;flex-wrap:wrap;gap:.9em 1.4em;font-size:.88rem;padding:1.2em 0;align-items:center}
+nav{border-bottom:1px solid var(--line)}nav a:first-child{margin-right:auto;font: bold 1.25rem Georgia,serif;text-decoration:none;color:var(--text)}
+h1,h2,h3{font-family:Georgia,serif;font-weight:normal;line-height:1.15;text-wrap:balance}
+h1{max-width:28em;font-size:clamp(2.05rem,5.3vw,3.35rem);margin:.3em 0 .45em;letter-spacing:-.025em}
+h2{font-size:2rem;margin:0 0 .45em}h3{font-size:1.4rem;margin:.1em 0 .5em}header{padding:2.25em 0 1.5em}
+.kicker{color:var(--ink);font-size:.8rem;font-weight:bold;letter-spacing:.1em;text-transform:uppercase}
+section,footer{border-top:1px solid var(--line)}section{padding:1.9em 0}p{margin:.65em 0;max-width:51em}
+.actions{display:flex;gap:.7em 1.5em;align-items:center;flex-wrap:wrap;font-size:.94em;margin-top:1.4em}
+.primary{background:var(--blue);color:white;border-radius:4px;text-decoration:none;padding:.45em .95em}
+.primary:hover{background:var(--ink);color:white}
+.split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2.2em;margin-top:1.6em}
+.split>div{border-top:3px solid var(--ink);padding-top:1.1em}
+.split p,.group{font-size:.95rem}.record{display:flex;gap:.2em 1em;flex-wrap:wrap;font-size:.89rem;margin-top:.85em}
+code,pre,.path{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.88em;overflow-wrap:anywhere}
+pre{padding:.95em 1em;white-space:pre-wrap;background:#f3f6fa;border-left:2px solid #8daabc;line-height:1.55;max-width:100%;tab-size:2}
+small,.path,footer{color:var(--dim)}.path{font-size:.84rem}summary{cursor:pointer;color:var(--blue);padding:.3em 0}
+summary code{font-size:.87rem}.entry{display:grid;grid-template-columns:11em minmax(0,1fr);padding:1em 0;border-top:1px solid var(--line);gap:1em}
+.entry h3{font-size:1.2rem;margin:.2em 0}.entry a,.entry small{font-size:.8rem}.entry:target{background:#f7fbf9}
+#results{padding-bottom:0}.instructions{margin-top:1em}.instructions summary{font-weight:600}.lead{font:1.25rem/1.5 Georgia,serif}
+@media(max-width:760px){body{font-size:16px}.entry,.split{grid-template-columns:minmax(0,1fr);gap:.65em}.split{gap:1.7em}
+nav a:first-child{width:100%}header{padding:1.5em 0}.entry h3{display:inline-block;margin-right:1em}.entry pre{font-size:.8rem}}
+</style></head>
+<body id="top">
+<nav aria-label="Page navigation"><a href="https://yufanluo-math.github.io/">Yufan Luo</a><a href="#theorem">Theorem 1.1</a><a href="#checking">Verification</a><a href="#results">Result index</a></nav>
+<main><header><div class="kicker">Lean 4 · Formal verification</div>
+<h1>Lifting mod <i>p</i> Galois representations over global fields</h1>
+<p class="lead">Let <i>K</i> be a global field and <i>k</i> a finite field. Every continuous representation <i>G</i><sub><i>K</i></sub> → GL<sub><i>n</i></sub>(<i>k</i>) admits a lift to characteristic zero that is unramified outside a finite set of primes of <i>K</i>.</p>
+<div class="actions"><a class="primary" href="GlobalFieldLifting.pdf">Read the paper · PDF</a><a href="GlobalFieldLifting.tex" download>TeX source</a><a href="GlobalFieldLifting.pdf#page=5">§1.4 · Scope of verification</a></div></header>
+<section id="theorem"><h2>Direct proofs of Theorem 1.1</h2>
+<p>Let <i>p</i> be the characteristic of the residual coefficient field. In each of the two cases below, Lean reports exactly three axioms for the main theorem, <code>propext</code>, <code>Classical.choice</code> and <code>Quot.sound</code>. The finite set of ramified primes may depend on the lift.</p>
+<div class="split">
+<div><h3>Number fields</h3>
+<code>NumberFieldLifting.theorem_1_1</code>
+<p>The predicate <code>HasLift</code> specifies the coefficient extension, integral representation, reduction and finite ramification.</p>
+<a href="NumberFields.tar.xz" download>Download the number field proof</a>
+<div class="record"><a href="records/NFConclusion.txt">Conclusion</a><a href="records/NFMain.txt">Proof</a><a href="records/NumberFieldAxioms.txt">Lean output</a></div></div>
+<div><h3>Global function fields, char <i>K</i> ≠ <i>p</i></h3>
+<code>LiftingClaim.proved</code>
+<p>The statement imports only Mathlib. The recorded kernel replay starts from an empty environment and checks 99,170 declarations.</p>
+<a href="FunctionFields.tar.xz" download>Download the function field proof</a>
+<div class="record"><a href="records/Claim.txt">Statement</a><a href="records/ProveClaim.txt">Proof</a><a href="records/FunctionFieldAxioms.txt">Lean output</a><a href="records/Replay.txt">Replay log</a></div></div>
+</div></section>
+<section><h2>The argument of the paper</h2>
+<p>A separate project follows the numbered results. Its <a href="records/Progression.txt">global theorem</a> takes <a href="records/Hypotheses.txt"><code>GlobalProof.Literature</code></a> as a hypothesis. Such arguments appear in the type of a theorem and are not counted by <code>#print axioms</code>.</p>
+<p>For char <i>K</i> = <i>p</i> the <a href="records/Equal.txt">equal-characteristic argument</a> assumes the Witt-vector lifting theorem of Böckle and Emerton–Kisin. Lean proves the passage to the common conclusion of Theorem 1.1. The two direct proofs above establish their respective cases without assuming <code>GlobalProof.Literature</code>.</p>
+<div class="actions"><a class="primary" href="Paper.tar.xz" download>Download the paper project</a><a href="#results">Browse 27 results</a><a href="results.tsv" download>Concordance · TSV</a></div>
+<p class="group">The <a href="NumberFields-Statements.tar.xz" download>supplementary number field project</a> follows an earlier draft. Its <a href="records/NumberFieldStatement.txt">theorem statement</a> retains explicit hypotheses on framed deformation rings and arithmetic duality. The result numbers in that project refer to the earlier draft.</p>
+</section>
+<section id="checking"><h2>Checking the proofs</h2>
+<p>Each download is a <code>.tar.xz</code> archive. Extract each project separately, for example with <code>tar -xJf NumberFields.tar.xz</code>. Use Lean 4.33.1, Lake, Git and Python 3.11 or later on a POSIX system. Each project pins <a href="https://github.com/leanprover-community/mathlib4/tree/0df444a360eaa60ab8c11dca51a86af692955474">the same Mathlib revision</a>. Run the commands from the directory containing <code>lean-toolchain</code> and <code>lakefile.toml</code>.</p>
+<p>The first command checks the source inventory only. The remaining commands fetch the dependencies and run the project’s proof checks. A full build can take substantial time, memory and disk space.</p>
+<details class="instructions"><summary>Number fields</summary><pre>python3 -I verify_source.py --inventory-only
+lake exe cache get
+lake env python3 verify_source.py --jobs 1</pre></details><details class="instructions"><summary>Function fields in characteristic different from p</summary><pre>python3 -I verify.py --inventory-only
+lake exe cache get
+lake env python3 verify.py --jobs 1 --group-starts
+lake env python3 from_empty.py</pre></details><details class="instructions"><summary>Paper project</summary><pre>python3 -I verify.py --inventory-only
+lake exe cache get
+lake env python3 verify.py --jobs 1 --group-starts</pre></details><details class="instructions"><summary>Supplementary number field project</summary><pre>python3 -I verify.py --inventory-only
+lake exe cache get
+lake env python3 verify.py --jobs 1</pre></details>
+<p class="group"><a href="SHA256SUMS" download>SHA-256 checksums</a> · <a href="check.py" download>Distribution checker</a>. With a complete local copy of this directory, run <code>python3 -I check.py</code> to verify file integrity and the archived evidence. This step does not invoke Lean.</p></section>
+<section id="results"><h2>Index of formal statements</h2>
+<p>Each page reference opens the accompanying PDF. Expand any of the 76 declarations to read its type as printed by Lean and find its source file in <a href="Paper.tar.xz">the paper project</a>. Some lemmas have multiple versions or were checked separately from the main proof.</p>
+<div class="actions"><a href="results.tsv" download>Download the index · TSV</a><a href="#r1.1">§1</a><a href="#r2.1">§2</a><a href="#r3.1">§3</a><a href="#r4.1">§4</a><a href="#r5.1">§5</a><a href="#r6.1">§6</a><a href="#r7.1">§7</a><a href="#r8.1">§8</a><a href="#r9.1">§9</a><a href="#r10.1">§10</a></div><br>
+<article class="entry" id="r1.1"><div><h3>Theorem 1.1</h3><a href="GlobalFieldLifting.pdf#page=1">p. 1</a><small> · TeX 111</small></div><div><details id="GlobalProof.theorem_1_1_progression"><summary><code>GlobalProof.theorem_1_1_progression</code></summary><p class="path">src/GlobalProof/Progression.lean</p><pre>GlobalProof.theorem_1_1_progression (K k : Type) [Field K] [Field k] [Finite k] [TopologicalSpace k]
+  [DiscreteTopology k] (p : ℕ) [Fact (Nat.Prime p)] [CharP k p] (global : GlobalProof.IsGlobal K)
+  (lit : GlobalProof.Literature K p) (n : ℕ) (hn : 1 ≤ n) (ρ : Field.absoluteGaloisGroup K →* GL (Fin n) k)
+  (hc : Continuous ⇑ρ) : GlobalProof.FF.Conclusion p ρ</pre></details><details id="GlobalProof.FF.curve_1_1_progression"><summary><code>GlobalProof.FF.curve_1_1_progression</code></summary><p class="path">src/GlobalProof/ProgressionCurve.lean</p><pre>GlobalProof.FF.curve_1_1_progression {K k : Type} [Field K] [Field k] [Finite k] {p n : ℕ} [Fact (Nat.Prime p)]
+  [CharP k p] {ρ : Gal(AlgebraicClosure K/K) →* GL (Fin n) k} [TopologicalSpace k] [DiscreteTopology k] (F : Type)
+  [Field F] [Finite F] [Algebra (RatFunc F) K] [FunctionField F K] (hne : ringChar K ≠ p)
+  (cheb : GlobalProof.FF.Rosen913A K) (du : GlobalProof.FF.DualityAtCompletions F hne) (hc : Continuous ⇑ρ) :
+  GlobalProof.FF.Conclusion p ρ</pre></details><details id="GlobalProof.FF.number_1_1_progression"><summary><code>GlobalProof.FF.number_1_1_progression</code></summary><p class="path">src/GlobalProof/ProgressionNumber.lean</p><pre>GlobalProof.FF.number_1_1_progression {K k : Type} [Field K] [NumberField K] [Field k] [Finite k] {p n : ℕ}
+  [Fact (Nat.Prime p)] [CharP k p] [TopologicalSpace k] [DiscreteTopology k]
+  {ρ : Field.absoluteGaloisGroup K →* GL (Fin n) k} (bip : NewProof.Framed.BIP)
+  (ar : NewProof.Number.StandardArithmetic K p) (cont : Continuous ⇑ρ) : GlobalProof.FF.Conclusion p ρ</pre></details><details id="GlobalProof.theorem_1_1_progression_on_quotient"><summary><code>GlobalProof.theorem_1_1_progression_on_quotient</code></summary><p class="path">src/GlobalProof/Progression.lean</p><pre>GlobalProof.theorem_1_1_progression_on_quotient (K k : Type) [Field K] [Field k] [Finite k] [TopologicalSpace k]
+  [DiscreteTopology k] (p : ℕ) [Fact (Nat.Prime p)] [CharP k p] (global : GlobalProof.IsGlobal K)
+  (lit : GlobalProof.Literature K p) (n : ℕ) (hn : 1 ≤ n) (ρ : Field.absoluteGaloisGroup K →* GL (Fin n) k)
+  (hc : Continuous ⇑ρ) : GlobalProof.FF.QuotientConclusion p ρ</pre></details><details id="GlobalProof.theorem_1_1"><summary><code>GlobalProof.theorem_1_1</code></summary><p class="path">src/GlobalProof/Main.lean</p><pre>GlobalProof.theorem_1_1 (K k : Type) [Field K] [Field k] [Finite k] [TopologicalSpace k] [DiscreteTopology k] (p : ℕ)
+  [Fact (Nat.Prime p)] [CharP k p] (global : GlobalProof.IsGlobal K) (lit : GlobalProof.Literature K p) (n : ℕ)
+  (hn : 1 ≤ n) (ρ : Field.absoluteGaloisGroup K →* GL (Fin n) k) (hc : Continuous ⇑ρ) : GlobalProof.FF.Conclusion p ρ</pre></details><details id="GlobalProof.FF.curve_1_1"><summary><code>GlobalProof.FF.curve_1_1</code></summary><p class="path">src/GlobalProof/CurveArithmetic.lean</p><pre>GlobalProof.FF.curve_1_1 {K k : Type} [Field K] [Field k] [Finite k] {p n : ℕ} [Fact (Nat.Prime p)] [CharP k p]
+  {ρ : Gal(AlgebraicClosure K/K) →* GL (Fin n) k} [TopologicalSpace k] [DiscreteTopology k] (F : Type) [Field F]
+  [Finite F] [Algebra (RatFunc F) K] [FunctionField F K] (hne : ringChar K ≠ p) (cheb : GlobalProof.FF.Rosen913A K)
+  (du : GlobalProof.FF.DualityAtCompletions F hne) (hc : Continuous ⇑ρ) : GlobalProof.FF.Conclusion p ρ</pre></details><details id="GlobalProof.FF.curve_1_1_on_quotient"><summary><code>GlobalProof.FF.curve_1_1_on_quotient</code></summary><p class="path">src/GlobalProof/OneSupport.lean</p><pre>GlobalProof.FF.curve_1_1_on_quotient {K k : Type} [Field K] [Field k] [Finite k] [TopologicalSpace k]
+  [DiscreteTopology k] {p n : ℕ} [Fact (Nat.Prime p)] [CharP k p] (F : Type) [Field F] [Finite F]
+  [Algebra (RatFunc F) K] [FunctionField F K] (hne : ringChar K ≠ p) (cheb : GlobalProof.FF.Rosen913A K)
+  (du : GlobalProof.FF.DualityAtCompletions F hne) {ρ : Field.absoluteGaloisGroup K →* GL (Fin n) k}
+  (hc : Continuous ⇑ρ) : GlobalProof.FF.QuotientConclusion p ρ</pre></details><details id="GlobalProof.theorem_1_1_on_quotient"><summary><code>GlobalProof.theorem_1_1_on_quotient</code></summary><p class="path">src/GlobalProof/OneSupport.lean</p><pre>GlobalProof.theorem_1_1_on_quotient (K k : Type) [Field K] [Field k] [Finite k] [TopologicalSpace k]
+  [DiscreteTopology k] (p : ℕ) [Fact (Nat.Prime p)] [CharP k p] (global : GlobalProof.IsGlobal K)
+  (lit : GlobalProof.Literature K p) (n : ℕ) (hn : 1 ≤ n) (ρ : Field.absoluteGaloisGroup K →* GL (Fin n) k)
+  (hc : Continuous ⇑ρ) : GlobalProof.FF.QuotientConclusion p ρ</pre></details><details id="GlobalProof.FF.number_field"><summary><code>GlobalProof.FF.number_field</code></summary><p class="path">src/GlobalProof/EndNumber.lean</p><pre>GlobalProof.FF.number_field {K k : Type} [Field K] [NumberField K] [Field k] [Finite k] {p n : ℕ} [Fact (Nat.Prime p)]
+  [CharP k p] {ρ : Gal(AlgebraicClosure K/K) →* GL (Fin n) k} [TopologicalSpace k] [DiscreteTopology k]
+  (bip : NewProof.Framed.BIP) (ar : NewProof.Number.StandardArithmetic K p) (hc : Continuous ⇑ρ) :
+  GlobalProof.FF.Conclusion p ρ</pre></details><details id="GlobalProof.FF.equal_characteristic"><summary><code>GlobalProof.FF.equal_characteristic</code></summary><p class="path">src/GlobalProof/Equal.lean</p><pre>GlobalProof.FF.equal_characteristic {K k : Type} [Field K] [Field k] [Finite k] {p n : ℕ} [Fact (Nat.Prime p)]
+  [CharP k p] (C : Type) [Field C] [Algebra (RatFunc C) K] [FunctionField C K] [TopologicalSpace k] [DiscreteTopology k]
+  (lit : GlobalProof.FF.Boeckle17 K p) {ρ : Gal(AlgebraicClosure K/K) →* GL (Fin n) k} (hn : 1 ≤ n)
+  (hc : Continuous ⇑ρ) : GlobalProof.FF.Conclusion p ρ</pre></details></div></article>
+<article class="entry" id="r2.1"><div><h3>Lemma 2.1</h3><a href="GlobalFieldLifting.pdf#page=7">p. 7</a><small> · TeX 515</small></div><div><details id="GlobalProof.lemma_2_1"><summary><code>GlobalProof.lemma_2_1</code></summary><p class="path">src/GlobalProof/OpenCyclo.lean</p><pre>GlobalProof.lemma_2_1 (p : ℕ) [Fact (Nat.Prime p)] (F K : Type) [Field F] [Finite F] [Field K] [Algebra (RatFunc F) K]
+  [FunctionField F K] (hne : ringChar K ≠ p) (H : Subgroup Gal(AlgebraicClosure K/K)) (hH : IsOpen ↑H) :
+  IsOpen ↑(Subgroup.map (NewProof.Cyclotomic.epsilon p K) H) ∧
+    ∃ b, ∀ a ≥ b, ∃ g ∈ H, ↑((NewProof.Cyclotomic.epsilon p K) g) = 1 + ↑p ^ a</pre></details><details id="GlobalProof.deep_value_in_kernel"><summary><code>GlobalProof.deep_value_in_kernel</code></summary><p class="path">src/GlobalProof/OpenCyclo.lean</p><pre>GlobalProof.deep_value_in_kernel.{u_1} (p : ℕ) [Fact (Nat.Prime p)] (F K : Type) [Field F] [Finite F] [Field K]
+  [Algebra (RatFunc F) K] [FunctionField F K] (hne : ringChar K ≠ p) {A : Type u_1} [Group A]
+  (f : Gal(AlgebraicClosure K/K) →* A) (hf : IsLocallyConstant ⇑f) :
+  ∃ b, ∀ a ≥ b, ∃ g, f g = 1 ∧ ↑((NewProof.Cyclotomic.epsilon p K) g) = 1 + ↑p ^ a</pre></details><details id="NewProof.Cyclotomic.lemma_2_1"><summary><code>NewProof.Cyclotomic.lemma_2_1</code></summary><p class="path">src/NewProof/Cyclotomic.lean</p><pre>NewProof.Cyclotomic.lemma_2_1.{u_1} (p : ℕ) [Fact (Nat.Prime p)] (K : Type u_1) [Field K] [NumberField K]
+  (H : Subgroup Gal(AlgebraicClosure K/K)) (hH : IsOpen ↑H) :
+  IsOpen ↑(Subgroup.map (NewProof.Cyclotomic.epsilon p K) H) ∧
+    ∃ b, ∀ a ≥ b, ∃ g ∈ H, ↑((NewProof.Cyclotomic.epsilon p K) g) = 1 + ↑p ^ a</pre></details></div></article>
+<article class="entry" id="r2.2"><div><h3>Lemma 2.2</h3><a href="GlobalFieldLifting.pdf#page=8">p. 8</a><small> · TeX 631</small></div><div><details id="GlobalProof.FF.lemma_2_2"><summary><code>GlobalProof.FF.lemma_2_2</code></summary><p class="path">src/GlobalProof/Window.lean</p><pre>GlobalProof.FF.lemma_2_2 {K : Type} [Field K] {p l m : ℕ} [Fact (Nat.Prime p)] (c : GlobalProof.FF.Cross K p)
+  {S : Finset (GlobalProof.FinPrime K)} (f : GlobalProof.FinPrime K → Gal(AlgebraicClosure K/K)) {R I : Type}
+  [CommRing R] [IsDomain R] [IsDiscreteValuationRing R] [Finite (IsLocalRing.ResidueField R)]
+  [CharP (IsLocalRing.ResidueField R) p] [TopologicalSpace R] [Fintype I] [DecidableEq I] {π : R} (hs : S.Nonempty)
+  (ar :
+    ∃ inv, GlobalProof.FFTheorems (GlobalProof.FF.places K) (NewProof.Local.cyclotomic K (AlgebraicClosure K) p) R inv)
+  (hπ : Irreducible π) (h : IsAdic (LiftingAudit.principalAdicIdeal π)) (i : I) (hl : 2 ≤ l) (hm : 2 * l - 1 ≤ m)
+  (ρ : (GlobalProof.FF.places K).group S →* GL I (LiftingAudit.PrincipalAdicQuotient π m))
+  (δ : (GlobalProof.FF.places K).group S →* Rˣ) (σ : (v : ↥S) → GlobalProof.FF.localGroup ↑v →* GL I R)
+  (hρ : IsLocallyConstant ⇑ρ) (hδ : Continuous ⇑δ) (hσ : ∀ (v : ↥S), Continuous ⇑(σ v))
+  (det :
+    ∀ (g : (GlobalProof.FF.places K).group S),
+      (Units.map ↑(LiftingAudit.principalAdicMk π m)) (δ g) = Matrix.GeneralLinearGroup.det (ρ g))
+  (lifts :
+    ∀ (v : ↥S) (x : GlobalProof.FF.localGroup ↑v),
+      (Matrix.GeneralLinearGroup.map (LiftingAudit.principalAdicMk π m)) ((σ v) x) =
+        ρ ((NewProof.Selmer.Standard.place (GlobalProof.FF.places K) S f v) x))
+  (fixed :
+    ∀ (v : ↥S) (x : GlobalProof.FF.localGroup ↑v),
+      Matrix.GeneralLinearGroup.det ((σ v) x) =
+        δ ((NewProof.Selmer.Standard.place (GlobalProof.FF.places K) S f v) x)) :
+  let D :=
+    NewProof.Window.Integral.mk (NewProof.Selmer.Standard.place (GlobalProof.FF.places K) S f) ⋯ ρ δ σ hρ hδ hσ det
+      lifts fixed;
+  let a := m - l + 1;
+  let F := D.family ⋯;
+  have P := D.problem h ⋯;
+  have Ω := (P.shorten ⋯ ⋯).obstruction ⋯ i;
+  a + l = m + 1 ∧
+    Ω = (LiftingAudit.principalAdicMk π l) π ^ (l - 1) • P.obstruction ⋯ i ∧
+      ∃ inv,
+        GlobalProof.FFTheorems (GlobalProof.FF.places K) (NewProof.Local.cyclotomic K (AlgebraicClosure K) p) R inv ∧
+          NewProof.Window.Family.Orthogonal (GlobalProof.FF.Scalar.quotientCyclo c S) ⋯ hπ F (fun v =&gt; inv (↑v) (f ↑v))
+            Ω</pre></details><details id="NewProof.Number.lemma_2_2"><summary><code>NewProof.Number.lemma_2_2</code></summary><p class="path">src/NewProof/NumberWindow.lean</p><pre>NewProof.Number.lemma_2_2 {K : Type} [Field K] [NumberField K] {p l m : ℕ} [Fact (Nat.Prime p)]
+  (u : (v : NewProof.Local.FinPlace K) → NewProof.Local.FinEmbedding (AlgebraicClosure K) v)
+  (b : (w : NumberField.InfinitePlace K) → NewProof.Local.InfEmbedding (AlgebraicClosure K) w)
+  {S : Finset (NewProof.Local.Place K)} (req : NewProof.Local.ContainsRequired p S)
+  (f : NewProof.Local.Place K → Gal(AlgebraicClosure K/K)) {R I : Type} [CommRing R] [IsDomain R]
+  [IsDiscreteValuationRing R] [CharZero R] [Finite (IsLocalRing.ResidueField R)] [CharP (IsLocalRing.ResidueField R) p]
+  [IsAdicComplete (IsLocalRing.maximalIdeal R) R] [Algebra ℤ_[p] R] [Module.Finite ℤ_[p] R] [TopologicalSpace R]
+  [Fintype I] [DecidableEq I] {π : R} (ar : NewProof.Number.SelmerCompact u b p)
+  (hinj : Function.Injective ⇑(algebraMap ℤ_[p] R)) (hπ : Irreducible π)
+  (h : IsAdic (LiftingAudit.principalAdicIdeal π)) (i : I) (hl : 2 ≤ l) (hm : 2 * l - 1 ≤ m)
+  (ρ : (NewProof.Selmer.Number.places u b).group S →* GL I (LiftingAudit.PrincipalAdicQuotient π m))
+  (δ : (NewProof.Selmer.Number.places u b).group S →* Rˣ) (σ : (v : ↥S) → NewProof.Selmer.Number.GroupAt ↑v →* GL I R)
+  (hρ : IsLocallyConstant ⇑ρ) (hδ : Continuous ⇑δ) (hσ : ∀ (v : ↥S), Continuous ⇑(σ v))
+  (det :
+    ∀ (g : (NewProof.Selmer.Number.places u b).group S),
+      (Units.map ↑(LiftingAudit.principalAdicMk π m)) (δ g) = Matrix.GeneralLinearGroup.det (ρ g))
+  (lifts :
+    ∀ (v : ↥S) (x : NewProof.Selmer.Number.GroupAt ↑v),
+      (Matrix.GeneralLinearGroup.map (LiftingAudit.principalAdicMk π m)) ((σ v) x) =
+        ρ ((NewProof.Selmer.Standard.place (NewProof.Selmer.Number.places u b) S f v) x))
+  (fixed :
+    ∀ (v : ↥S) (x : NewProof.Selmer.Number.GroupAt ↑v),
+      Matrix.GeneralLinearGroup.det ((σ v) x) =
+        δ ((NewProof.Selmer.Standard.place (NewProof.Selmer.Number.places u b) S f v) x)) :
+  let D :=
+    NewProof.Window.Integral.mk (NewProof.Selmer.Standard.place (NewProof.Selmer.Number.places u b) S f) ⋯ ρ δ σ hρ hδ
+      hσ det lifts fixed;
+  let a := m - l + 1;
+  let F := D.family ⋯;
+  have P := D.problem h ⋯;
+  have Ω := (P.shorten ⋯ ⋯).obstruction ⋯ i;
+  a + l = m + 1 ∧
+    Ω = (LiftingAudit.principalAdicMk π l) π ^ (l - 1) • P.obstruction ⋯ i ∧
+      ∃ inv,
+        NewProof.Selmer.Number.CompactArithmetic u b p R inv ∧
+          NewProof.Window.Family.Orthogonal (NewProof.Selmer.Unified.quotientCyclo u b req) ⋯ hπ F
+            (fun v =&gt; inv (↑v) (f ↑v)) Ω</pre></details></div></article>
+<article class="entry" id="r3.1"><div><h3>Theorem 3.1</h3><a href="GlobalFieldLifting.pdf#page=9">p. 9</a><small> · TeX 697</small></div><div><details id="NewProof.Framed.theorem_3_1"><summary><code>NewProof.Framed.theorem_3_1</code></summary><p class="path">src/NewProof/Theorem31.lean</p><pre>NewProof.Framed.theorem_3_1 (p : ℕ) [Fact (Nat.Prime p)] (F : Type) [Field F] [CharZero F] [Algebra ℚ_[p] F]
+  [Module.Finite ℚ_[p] F] (n : Type) [Fintype n] [DecidableEq n] [Nonempty n] (k : Type) [Field k] [Finite k]
+  [CharP k p] [TopologicalSpace k] [DiscreteTopology k] (β : NewProof.Framed.LocalGalois F →* GL n k)
+  (cβ : Continuous ⇑β) (bip : NewProof.Framed.BIP) :
+  ∃ l x,
+    ∃ (x_1 : Finite l) (x_2 : CharP l p),
+      ∃ j r₀,
+        1 ≤ r₀ ∧
+          ∀ r ≥ r₀,
+            ∃ E x_3,
+              ∃ (_ : CharZero E),
+                ∃ x_5,
+                  ∃ (x_6 : Module.Finite (LiftingAudit.wittBaseField p l) E),
+                    ∃ ζ,
+                      IsPrimitiveRoot ζ (p ^ r) ∧
+                        let K₀ := LiftingAudit.WittFiniteSpectralCarrier433 p l E;
+                        let O := LiftingCharZero.PadicFixedDeterminant.ultrametricIntegralRing433 K₀;
+                        have inc := (LiftingAudit.wittFiniteExtension_integerMap433 p l E).comp (WittVector.map j);
+                        O = (WittVector p l)[ζ].toSubring ∧
+                          O = (integralClosure (WittVector p l) E).toSubring ∧
+                            IsDiscreteValuationRing ↥O ∧
+                              IsAdic (IsLocalRing.maximalIdeal ↥O) ∧
+                                IsAdicComplete (IsLocalRing.maximalIdeal ↥O) ↥O ∧
+                                  ∃ e ρ,
+                                    (IsLocalRing.residue ↥O).comp
+                                          (LiftingAudit.wittFiniteExtension_integerMap433 p l E) =
+                                        e.toRingHom.comp WittVector.constantCoeff ∧
+                                      Continuous ⇑ρ ∧
+                                        (Matrix.GeneralLinearGroup.map (IsLocalRing.residue ↥O)).comp ρ =
+                                            (Matrix.GeneralLinearGroup.map (e.toRingHom.comp j)).comp β ∧
+                                          Matrix.GeneralLinearGroup.det.comp ρ =
+                                              (Units.map ↑inc).comp (NewProof.Framed.teichDet p β) ∧
+                                            NewProof.Framed.SmoothFramed p β (Module.finrank ℚ_[p] F)
+                                              ((1 + Module.finrank ℚ_[p] F) * (Fintype.card n ^ 2 - 1)) j e ρ</pre></details></div></article>
+<article class="entry" id="r4.1"><div><h3>Proposition 4.1</h3><a href="GlobalFieldLifting.pdf#page=10">p. 10</a><small> · TeX 807</small></div><div><details id="GlobalProof.FF.proposition_4_1_at_completions"><summary><code>GlobalProof.FF.proposition_4_1_at_completions</code></summary><p class="path">src/GlobalProof/LocalExact.lean</p><pre>GlobalProof.FF.proposition_4_1_at_completions {K : Type} [Field K] {p : ℕ} [Fact (Nat.Prime p)] {ι k : Type} [Fintype ι]
+  [DecidableEq ι] [Nonempty ι] [Field k] [Finite k] [CharP k p] {S : Finset (GlobalProof.FinPrime K)}
+  {ρ : Gal(AlgebraicClosure K/K) →* GL ι k} (F : Type) [Field F] [Finite F] [Algebra (RatFunc F) K] [FunctionField F K]
+  (hne : ringChar K ≠ p) [TopologicalSpace k] [DiscreteTopology k] (hc : Continuous ⇑ρ)
+  (hu : ∀ v ∉ S, GlobalProof.Unramified ρ v) (B₀ : IntermediateField k (AlgebraicClosure k)) [Finite ↥B₀] :
+  ∃ L,
+    ∃ (x : Finite ↥L),
+      ∃ χ S₀ r₀,
+        B₀ ≤ L ∧
+          IsLocallyConstant ⇑χ ∧
+            (p ≠ 2 → χ = 1) ∧
+              (∀ (v : GlobalProof.FinPrime K), v ∈ S₀ ↔ v ∈ S ∨ ¬GlobalProof.Unramified χ v) ∧
+                1 ≤ r₀ ∧
+                  ∀ r ≥ r₀,
+                    ∃ E x_1,
+                      ∃ (_ : CharZero E),
+                        ∃ x_3,
+                          ∃ (x_4 : Module.Finite (LiftingAudit.wittBaseField p ↥L) E),
+                            ∃ z t V,
+                              r = t + 1 ∧
+                                IsPrimitiveRoot z (p ^ r) ∧
+                                  NewProof.Framed.FieldLevel p (↥L) r E V.ζ ∧
+                                    have A := V.residual (algebraMap k ↥L) ρ;
+                                    have δ := NewProof.Local.signedDet A V.teich χ;
+                                    ∀ v ∈ S₀,
+                                      ∃ σ,
+                                        NewProof.Local.LiftAt A δ
+                                          ((GlobalProof.FF.D (GlobalProof.FF.base v)).subtype.comp
+                                            (GlobalProof.FF.actualModel F
+                                                    (GlobalProof.FF.base v)).comparison.e.toMonoidHom)
+                                          σ</pre></details><details id="GlobalProof.FF.proposition_4_1"><summary><code>GlobalProof.FF.proposition_4_1</code></summary><p class="path">src/GlobalProof/Prop41.lean</p><pre>GlobalProof.FF.proposition_4_1 {K : Type} [Field K] {p : ℕ} [Fact (Nat.Prime p)] {ι k : Type} [Fintype ι]
+  [DecidableEq ι] [Nonempty ι] [Field k] [Finite k] [CharP k p] {S : Finset (GlobalProof.FinPrime K)}
+  {ρ : Gal(AlgebraicClosure K/K) →* GL ι k} (F : Type) [Field F] [Finite F] [Algebra (RatFunc F) K] [FunctionField F K]
+  (c : GlobalProof.FF.Cross K p) (M : GlobalProof.FF.Frame K) (hc : IsLocallyConstant ⇑ρ) (hu : M.sites.Supported S ρ)
+  (B₀ : IntermediateField k (AlgebraicClosure k)) [Finite ↥B₀] :
+  ∃ L,
+    ∃ (x : Finite ↥L),
+      ∃ χ r₀,
+        B₀ ≤ L ∧
+          IsLocallyConstant ⇑χ ∧
+            (p ≠ 2 → χ = 1) ∧
+              1 ≤ r₀ ∧
+                ∀ r ≥ r₀,
+                  ∃ E x_1,
+                    ∃ (x_2 : CharZero E),
+                      ∃ x_3,
+                        ∃ (x_4 : Module.Finite (LiftingAudit.wittBaseField p ↥L) E),
+                          ∃ z t V,
+                            r = t + 1 ∧
+                              IsPrimitiveRoot z (p ^ r) ∧
+                                NewProof.Framed.FieldLevel p (↥L) r E V.ζ ∧ GlobalProof.FF.AllLocal p ρ S χ V</pre></details><details id="GlobalProof.FF.quadraticApproximation"><summary><code>GlobalProof.FF.quadraticApproximation</code></summary><p class="path">src/GlobalProof/Quadratic.lean</p><pre>GlobalProof.FF.quadraticApproximation {K : Type} [Field K] (F : Type) [Field F] [Finite F] [Algebra (RatFunc F) K]
+  [FunctionField F K] (c : GlobalProof.FF.Cross K 2) (S : Finset (GlobalProof.FinPrime K)) :
+  GlobalProof.FF.QuadraticApproximation S</pre></details><details id="NewProof.Number.proposition_4_1"><summary><code>NewProof.Number.proposition_4_1</code></summary><p class="path">src/NewProof/Proposition41.lean</p><pre>NewProof.Number.proposition_4_1 {K Ω : Type} [Field K] [NumberField K] [Field Ω] [Algebra K Ω] [IsAlgClosure K Ω]
+  {p : ℕ} [Fact (Nat.Prime p)] {ι k : Type} [Fintype ι] [DecidableEq ι] [Nonempty ι] [Field k] [Finite k] [CharP k p]
+  {S : Finset (NewProof.Local.FinPlace K)} {ρ : Gal(Ω/K) →* GL ι k} (bip : NewProof.Framed.BIP)
+  (j : (v : NewProof.Local.FinPlace K) → NewProof.Local.FinEmbedding Ω v)
+  (l : (w : NumberField.InfinitePlace K) → NewProof.Local.InfEmbedding Ω w) (hc : IsLocallyConstant ⇑ρ)
+  (hu : NewProof.Local.ramification j ρ ⊆ ↑S)
+  (hall : ∀ (v : NewProof.Local.FinPlace K), NewProof.Local.Above p v → v ∈ S)
+  (B₀ : IntermediateField k (AlgebraicClosure k)) [Finite ↥B₀] :
+  ∃ L,
+    ∃ (x : Finite ↥L),
+      ∃ χ r₀,
+        B₀ ≤ L ∧
+          IsLocallyConstant ⇑χ ∧
+            (p ≠ 2 → χ = 1) ∧
+              (∀ (v : NewProof.Local.FinPlace K), NewProof.Local.Above p v → χ.comp (NewProof.Local.atFin (j v)) = 1) ∧
+                1 ≤ r₀ ∧
+                  ∀ r ≥ r₀,
+                    ∃ E x_1,
+                      ∃ (x_2 : CharZero E),
+                        ∃ x_3,
+                          ∃ (x_4 : Module.Finite (LiftingAudit.wittBaseField p ↥L) E),
+                            ∃ z t V,
+                              r = t + 1 ∧
+                                IsPrimitiveRoot z (p ^ r) ∧
+                                  NewProof.Framed.FieldLevel p (↥L) r E V.ζ ∧ NewProof.Number.AllLocal p ρ j l S χ V</pre></details></div></article>
+<article class="entry" id="r5.1"><div><h3>Lemma 5.1</h3><a href="GlobalFieldLifting.pdf#page=14">p. 14</a><small> · TeX 1103</small></div><div><details id="GlobalProof.FF.Five.lemma_5_1"><summary><code>GlobalProof.FF.Five.lemma_5_1</code></summary><p class="path">src/GlobalProof/FiveInertia.lean</p><pre>GlobalProof.FF.Five.lemma_5_1 {K : Type} [Field K] {p : ℕ} [Fact (Nat.Prime p)] {M : GlobalProof.FF.Frame K}
+  {Γ E J V I L : Type} [Group Γ] [Finite Γ] [Group E] [Finite E] [Group J] [Finite J] [TopologicalSpace J]
+  [DiscreteTopology J] [Fintype I] [Fintype L] [AddCommGroup V] [Module (ZMod p) V] [Finite V]
+  {D : Gal(AlgebraicClosure K/K) →* J} {π : E →* J} {τ : J →* Γ} {χ : Γ →* (ZMod p)ˣ} {ρ : Γ →* V ≃ₗ[ZMod p] V}
+  {t : L → GlobalProof.FF.Branch K} (C : Type) [Field C] [Finite C] [Algebra (RatFunc C) K] [FunctionField C K]
+  (c : GlobalProof.FF.Cross K p) (ch : GlobalProof.FF.Rosen913A K) (du : GlobalProof.FF.Scalar.Arithmetic M p)
+  (req : (NewProof.Inertia.places M.sites t).Nonempty) (dt : M.sites.Distinct t) (onto : Function.Surjective ⇑D)
+  (hd : IsLocallyConstant ⇑D) (su : M.sites.Supported (NewProof.Inertia.places M.sites t) D)
+  (hπ : Function.Surjective ⇑π) (he : χ.comp (τ.comp D) = NewProof.Moving.Number.lowCharacter K (AlgebraicClosure K) p)
+  (four : p = 2 → (τ.comp D).ker ≤ (NewProof.Local.cycloDigits K (AlgebraicClosure K) p 2).ker)
+  (ι : NewProof.Moving.Kernel V π.ker) (act : NewProof.Inertia.Action π ι D (τ.comp D) ρ)
+  (d : (j : L) → NewProof.Inertia.LocalLift M.sites π D (t j)) (ann : NewProof.SectionFive.Annihilates act d hd su ⋯ ⋯)
+  (v : I → V) (span : Submodule.span (ZMod p) (Set.range v) = ⊤) (g : I → J) (split : ∀ (i : I), τ (g i) = 1)
+  (avoid : Finset (GlobalProof.FinPrime K)) :
+  ∃ q R,
+    M.sites.Distinct q ∧
+      (NewProof.Inertia.places M.sites q).card = 2 * Fintype.card I ∧
+        M.sites.Avoids q (NewProof.Inertia.places M.sites t ∪ avoid) ∧
+          IsLocallyConstant ⇑R ∧
+            M.sites.Supported (NewProof.Inertia.places M.sites t ∪ NewProof.Inertia.places M.sites q) R ∧
+              (∃ Q,
+                  IsLocallyConstant ⇑Q ∧
+                    R =
+                      Q.comp
+                        ((GlobalProof.FF.places K).proj
+                          (NewProof.Inertia.places M.sites t ∪ NewProof.Inertia.places M.sites q))) ∧
+                π.comp R = D ∧
+                  (∀ (j : L), ∃ k ∈ π.ker, ∀ (x : ↥(M.sites.decomp (t j))), R ↑x = k * (d j).hom x * k⁻¹) ∧
+                    ∀ (i : I ⊕ I),
+                      M.sites.Split (τ.comp D).ker (q i) ∧
+                        D (M.sites.φ (q i)) = NewProof.Inertia.both g i ∧
+                          R (M.sites.τ (q i)) = ι.inc (NewProof.Inertia.signed v i)</pre></details><details id="NewProof.SectionFive.lemma_5_1"><summary><code>NewProof.SectionFive.lemma_5_1</code></summary><p class="path">src/NewProof/SectionFiveInertia.lean</p><pre>NewProof.SectionFive.lemma_5_1 {K Ω : Type} [Field K] [NumberField K] [Field Ω] [Algebra K Ω] [IsAlgClosure K Ω] {p : ℕ}
+  [Fact (Nat.Prime p)] {M : NewProof.Local.Orientation K} {ζ : AlgebraicClosure K} {Γ E J V I L : Type} [Group Γ]
+  [Finite Γ] [Group E] [Finite E] [Group J] [Finite J] [TopologicalSpace J] [DiscreteTopology J] [Fintype I] [Fintype L]
+  [AddCommGroup V] [Module (ZMod p) V] [Finite V] {D : Gal(Ω/K) →* J} {π : E →* J} {τ : J →* Γ} {χ : Γ →* (ZMod p)ˣ}
+  {ρ : Γ →* V ≃ₗ[ZMod p] V} {t : L → NewProof.Local.Branch K Ω} (H : NewProof.Temporary.ArithmeticTheorems K Ω p)
+  (P : M.Presentations p) (hz : IsPrimitiveRoot ζ p) (hn : M.NormalizedAt p p ζ)
+  (req : NewProof.Local.ContainsRequired p (NewProof.Inertia.places (M.sites Ω) t)) (dt : (M.sites Ω).Distinct t)
+  (onto : Function.Surjective ⇑D) (hd : IsLocallyConstant ⇑D)
+  (su : (M.sites Ω).Supported (NewProof.Inertia.places (M.sites Ω) t) D) (hπ : Function.Surjective ⇑π)
+  (he : χ.comp (τ.comp D) = NewProof.Moving.Number.lowCharacter K Ω p)
+  (four : p = 2 → (τ.comp D).ker ≤ (NewProof.Local.cycloDigits K Ω p 2).ker) (ι : NewProof.Moving.Kernel V π.ker)
+  (act : NewProof.Inertia.Action π ι D (τ.comp D) ρ) (d : (j : L) → NewProof.Inertia.LocalLift (M.sites Ω) π D (t j))
+  (ann : NewProof.SectionFive.Annihilates act d hd su ⋯ ⋯) (v : I → V)
+  (span : Submodule.span (ZMod p) (Set.range v) = ⊤) (g : I → J) (split : ∀ (i : I), τ (g i) = 1)
+  (avoid : Finset (NewProof.Local.Place K)) :
+  ∃ q R,
+    (M.sites Ω).Distinct q ∧
+      (NewProof.Inertia.places (M.sites Ω) q).card = 2 * Fintype.card I ∧
+        (M.sites Ω).Avoids q (NewProof.Inertia.places (M.sites Ω) t ∪ avoid) ∧
+          IsLocallyConstant ⇑R ∧
+            (M.sites Ω).Supported (NewProof.Inertia.places (M.sites Ω) t ∪ NewProof.Inertia.places (M.sites Ω) q) R ∧
+              (∃ Q,
+                  IsLocallyConstant ⇑Q ∧
+                    R =
+                      Q.comp
+                        ((NewProof.Temporary.fixedPlaces K Ω).proj
+                          (NewProof.Inertia.places (M.sites Ω) t ∪ NewProof.Inertia.places (M.sites Ω) q))) ∧
+                π.comp R = D ∧
+                  (∀ (j : L), ∃ k ∈ π.ker, ∀ (x : ↥((M.sites Ω).decomp (t j))), R ↑x = k * (d j).hom x * k⁻¹) ∧
+                    ∀ (i : I ⊕ I),
+                      (M.sites Ω).Split (τ.comp D).ker (q i) ∧
+                        D ((M.sites Ω).φ (q i)) = NewProof.Inertia.both g i ∧
+                          R ((M.sites Ω).τ (q i)) = ι.inc (NewProof.Inertia.signed v i)</pre></details></div></article>
+<article class="entry" id="r5.2"><div><h3>Lemma 5.2</h3><a href="GlobalFieldLifting.pdf#page=15">p. 15</a><small> · TeX 1202</small></div><div><details id="GlobalProof.FF.Five.lemma_5_2"><summary><code>GlobalProof.FF.Five.lemma_5_2</code></summary><p class="path">src/GlobalProof/FiveMove.lean</p><pre>GlobalProof.FF.Five.lemma_5_2 {K : Type} [Field K] {p : ℕ} [Fact (Nat.Prime p)] {M : GlobalProof.FF.Frame K}
+  {S : Finset (GlobalProof.FinPrime K)} {Γ E J R : Type} [Group Γ] [Finite Γ] [Group E] [Group J] [Group R]
+  {σ : Gal(AlgebraicClosure K/K) →* Γ} {F : Gal(AlgebraicClosure K/K) →* R} {P : Gal(AlgebraicClosure K/K) →* E}
+  {π : E →* J} {q : GlobalProof.FF.Branch K} {V : Type} [AddCommGroup V] [Module (ZMod p) V] {ρ : Γ →* V ≃ₗ[ZMod p] V}
+  (C : Type) [Field C] [Finite C] [Algebra (RatFunc C) K] [FunctionField C K] (c : GlobalProof.FF.Cross K p)
+  (ch : GlobalProof.FF.Rosen913A K) (du : GlobalProof.FF.Scalar.Arithmetic M p) (req : S.Nonempty)
+  (onto : Function.Surjective ⇑σ) (lc : IsLocallyConstant ⇑σ) (sup : M.sites.Supported S σ)
+  (roots : σ.ker ≤ (NewProof.Moving.Number.lowCharacter K (AlgebraicClosure K) p).ker)
+  (four : p = 2 → σ.ker ≤ (NewProof.Local.cycloDigits K (AlgebraicClosure K) p 2).ker) (hq : M.sites.prime q ∉ S)
+  (sq : M.sites.Split σ.ker q) (hP : IsLocallyConstant ⇑P) (rs : M.sites.Supported (insert (M.sites.prime q) S) P)
+  (base : M.sites.Supported S (π.comp P)) (ι : NewProof.Moving.Kernel V π.ker) (act : ι.Acts σ ρ P) (v : V)
+  (hv : ι.inc v = P (M.sites.τ q)) (hf : IsLocallyConstant ⇑F)
+  (through : ∀ (x y : Gal(AlgebraicClosure K/K)), F x = F y → P x = P y) (Δ : Gal(AlgebraicClosure K/K))
+  (hΔ : Δ ∈ ⁅σ.ker, σ.ker⁆.topologicalClosure) (avoid : Finset (GlobalProof.FinPrime K)) :
+  ∃ f z P&#x27;,
+    M.sites.Distinct f ∧
+      (NewProof.Inertia.places M.sites f).card = p + 1 ∧
+        M.sites.Avoids f (insert (M.sites.prime q) S ∪ avoid) ∧
+          NewProof.Moving.Cocycle σ ρ z ∧
+            NewProof.Moving.Unram M.sites (insert (M.sites.prime q) S ∪ NewProof.Inertia.places M.sites f) z ∧
+              GlobalProof.FF.Five.OnQuotient σ ρ (insert (M.sites.prime q) S ∪ NewProof.Inertia.places M.sites f) z ∧
+                (∀ (g : Gal(AlgebraicClosure K/K)), P&#x27; g = ι.inc (z g) * P g) ∧
+                  π.comp P&#x27; = π.comp P ∧
+                    IsLocallyConstant ⇑P&#x27; ∧
+                      M.sites.Supported (S ∪ NewProof.Inertia.places M.sites f) P&#x27; ∧
+                        (∃ Q,
+                            IsLocallyConstant ⇑Q ∧
+                              P&#x27; = Q.comp ((GlobalProof.FF.places K).proj (S ∪ NewProof.Inertia.places M.sites f))) ∧
+                          (∀ (b : GlobalProof.FF.Branch K),
+                              M.sites.prime b ∈ S →
+                                M.sites.ConjugateAt π.ker P P&#x27; b ∧ (M.sites.Split σ.ker b → M.sites.FixedAt P P&#x27; b)) ∧
+                            ∀ (i : ZMod (p + 1)),
+                              M.sites.Split σ.ker (f i) ∧
+                                (∀ t ∈ M.sites.inertia (f i), F t = 1) ∧
+                                  F (M.sites.φ (f i)) = F (M.sites.φ q * Δ) ∧
+                                    z (M.sites.τ (f i)) = v ∧
+                                      z (M.sites.φ (f i)) = 0 ∧
+                                        P&#x27; (M.sites.τ (f i)) = ι.inc v ∧ P&#x27; (M.sites.φ (f i)) = P (M.sites.φ q * Δ)</pre></details><details id="NewProof.SectionFive.lemma_5_2"><summary><code>NewProof.SectionFive.lemma_5_2</code></summary><p class="path">src/NewProof/SectionFiveMove.lean</p><pre>NewProof.SectionFive.lemma_5_2 {K Ω : Type} [Field K] [NumberField K] [Field Ω] [Algebra K Ω] [IsAlgClosure K Ω] {p : ℕ}
+  [Fact (Nat.Prime p)] {M : NewProof.Local.Orientation K} {S : Finset (NewProof.Local.Place K)} {Γ E J R : Type}
+  [Group Γ] [Finite Γ] [Group E] [Group J] [Group R] {σ : Gal(Ω/K) →* Γ} {F : Gal(Ω/K) →* R} {ζ : AlgebraicClosure K}
+  {P : Gal(Ω/K) →* E} {π : E →* J} {q : NewProof.Local.Branch K Ω} {V : Type} [AddCommGroup V] [Module (ZMod p) V]
+  {ρ : Γ →* V ≃ₗ[ZMod p] V} (H : NewProof.Temporary.ArithmeticTheorems K Ω p) (D : M.Presentations p)
+  (hz : IsPrimitiveRoot ζ p) (hn : M.NormalizedAt p p ζ) (req : NewProof.Local.ContainsRequired p S)
+  (onto : Function.Surjective ⇑σ) (lc : IsLocallyConstant ⇑σ) (sup : (M.sites Ω).Supported S σ)
+  (roots : σ.ker ≤ (NewProof.Moving.Number.lowCharacter K Ω p).ker)
+  (four : p = 2 → σ.ker ≤ (NewProof.Local.cycloDigits K Ω p 2).ker) (hq : (M.sites Ω).prime q ∉ S)
+  (sq : (M.sites Ω).Split σ.ker q) (hP : IsLocallyConstant ⇑P)
+  (rs : (M.sites Ω).Supported (insert ((M.sites Ω).prime q) S) P) (base : (M.sites Ω).Supported S (π.comp P))
+  (ι : NewProof.Moving.Kernel V π.ker) (act : ι.Acts σ ρ P) (v : V) (hv : ι.inc v = P ((M.sites Ω).τ q))
+  (hf : IsLocallyConstant ⇑F) (through : ∀ (x y : Gal(Ω/K)), F x = F y → P x = P y) (Δ : Gal(Ω/K))
+  (hΔ : Δ ∈ ⁅σ.ker, σ.ker⁆.topologicalClosure) (avoid : Finset (NewProof.Local.Place K)) :
+  ∃ f z P&#x27;,
+    (M.sites Ω).Distinct f ∧
+      (NewProof.Inertia.places (M.sites Ω) f).card = p + 1 ∧
+        (M.sites Ω).Avoids f (insert ((M.sites Ω).prime q) S ∪ avoid) ∧
+          NewProof.Moving.Cocycle σ ρ z ∧
+            NewProof.Moving.Unram (M.sites Ω) (insert ((M.sites Ω).prime q) S ∪ NewProof.Inertia.places (M.sites Ω) f)
+                z ∧
+              NewProof.SectionFive.OnQuotient σ ρ
+                  (insert ((M.sites Ω).prime q) S ∪ NewProof.Inertia.places (M.sites Ω) f) z ∧
+                (∀ (g : Gal(Ω/K)), P&#x27; g = ι.inc (z g) * P g) ∧
+                  π.comp P&#x27; = π.comp P ∧
+                    IsLocallyConstant ⇑P&#x27; ∧
+                      (M.sites Ω).Supported (S ∪ NewProof.Inertia.places (M.sites Ω) f) P&#x27; ∧
+                        (∃ Q,
+                            IsLocallyConstant ⇑Q ∧
+                              P&#x27; =
+                                Q.comp
+                                  ((NewProof.Temporary.fixedPlaces K Ω).proj
+                                    (S ∪ NewProof.Inertia.places (M.sites Ω) f))) ∧
+                          (∀ (b : NewProof.Local.Branch K Ω),
+                              (M.sites Ω).prime b ∈ S →
+                                (M.sites Ω).ConjugateAt π.ker P P&#x27; b ∧
+                                  ((M.sites Ω).Split σ.ker b → (M.sites Ω).FixedAt P P&#x27; b)) ∧
+                            ∀ (i : ZMod (p + 1)),
+                              (M.sites Ω).Split σ.ker (f i) ∧
+                                (∀ t ∈ (M.sites Ω).inertia (f i), F t = 1) ∧
+                                  F ((M.sites Ω).φ (f i)) = F ((M.sites Ω).φ q * Δ) ∧
+                                    z ((M.sites Ω).τ (f i)) = v ∧
+                                      z ((M.sites Ω).φ (f i)) = 0 ∧
+                                        P&#x27; ((M.sites Ω).τ (f i)) = ι.inc v ∧
+                                          P&#x27; ((M.sites Ω).φ (f i)) = P ((M.sites Ω).φ q * Δ)</pre></details></div></article>
+<article class="entry" id="r5.3"><div><h3>Lemma 5.3</h3><a href="GlobalFieldLifting.pdf#page=16">p. 16</a><small> · TeX 1233</small></div><div><details id="GlobalProof.FF.Five.lemma_5_3"><summary><code>GlobalProof.FF.Five.lemma_5_3</code></summary><p class="path">src/GlobalProof/FiveStart.lean</p><pre>GlobalProof.FF.Five.lemma_5_3 {K : Type} [Field K] {p : ℕ} [Fact (Nat.Prime p)] {M : GlobalProof.FF.Frame K}
+  {S : Finset (GlobalProof.FinPrime K)} {Γ E : Type} [Group Γ] [Finite Γ] [Group E] {σ : Gal(AlgebraicClosure K/K) →* Γ}
+  {F : Gal(AlgebraicClosure K/K) →* E} {r : ℕ} {V : Type} [AddCommGroup V] [Module (ZMod (p ^ r)) V] (C : Type)
+  [Field C] [Finite C] [Algebra (RatFunc C) K] [FunctionField C K] (c : GlobalProof.FF.Cross K p)
+  (ch : GlobalProof.FF.Rosen913A K) (du : GlobalProof.FF.Scalar.Arithmetic M p) (hr : 0 &lt; r) (req : S.Nonempty)
+  (onto : Function.Surjective ⇑σ) (lc : IsLocallyConstant ⇑σ) (sup : M.sites.Supported S σ)
+  (roots : σ.ker ≤ (NewProof.Local.cycloDigits K (AlgebraicClosure K) p r).ker)
+  (four : p = 2 → σ.ker ≤ (NewProof.Local.cycloDigits K (AlgebraicClosure K) p 2).ker) (hf : IsLocallyConstant ⇑F)
+  (ρ : Γ →* V ≃ₗ[ZMod (p ^ r)] V) (v : V) (avoid : Finset (GlobalProof.FinPrime K)) :
+  ∃ f z,
+    M.sites.Distinct f ∧
+      (NewProof.Inertia.places M.sites f).card = p + 1 ∧
+        M.sites.Avoids f (S ∪ avoid) ∧
+          NewProof.Moving.Cocycle σ ρ z ∧
+            NewProof.Moving.Unram M.sites (S ∪ NewProof.Inertia.places M.sites f) z ∧
+              GlobalProof.FF.Five.OnQuotient σ ρ (S ∪ NewProof.Inertia.places M.sites f) z ∧
+                (∀ (b : GlobalProof.FF.Branch K), M.sites.prime b ∈ S → NewProof.Moving.CoboundaryAt M.sites σ ρ z b) ∧
+                  ∀ (i : ZMod (p + 1)),
+                    M.sites.Split σ.ker (f i) ∧
+                      M.sites.Split F.ker (f i) ∧ z (M.sites.τ (f i)) = v ∧ z (M.sites.φ (f i)) = 0</pre></details><details id="NewProof.SectionFive.lemma_5_3"><summary><code>NewProof.SectionFive.lemma_5_3</code></summary><p class="path">src/NewProof/SectionFiveStart.lean</p><pre>NewProof.SectionFive.lemma_5_3 {K Ω : Type} [Field K] [NumberField K] [Field Ω] [Algebra K Ω] [IsAlgClosure K Ω] {p : ℕ}
+  [Fact (Nat.Prime p)] {M : NewProof.Local.Orientation K} {S : Finset (NewProof.Local.Place K)} {Γ E : Type} [Group Γ]
+  [Finite Γ] [Group E] {σ : Gal(Ω/K) →* Γ} {F : Gal(Ω/K) →* E} {ζ : AlgebraicClosure K} {r : ℕ} {V : Type}
+  [AddCommGroup V] [Module (ZMod (p ^ r)) V] (H : NewProof.Temporary.ArithmeticTheorems K Ω p) (D : M.Presentations p)
+  (hr : 0 &lt; r) (hz : IsPrimitiveRoot ζ (p ^ r)) (hn : M.NormalizedAt p (p ^ r) ζ)
+  (req : NewProof.Local.ContainsRequired p S) (onto : Function.Surjective ⇑σ) (lc : IsLocallyConstant ⇑σ)
+  (sup : (M.sites Ω).Supported S σ) (roots : σ.ker ≤ (NewProof.Local.cycloDigits K Ω p r).ker)
+  (four : p = 2 → σ.ker ≤ (NewProof.Local.cycloDigits K Ω p 2).ker) (hf : IsLocallyConstant ⇑F)
+  (ρ : Γ →* V ≃ₗ[ZMod (p ^ r)] V) (v : V) (avoid : Finset (NewProof.Local.Place K)) :
+  ∃ f z,
+    (M.sites Ω).Distinct f ∧
+      (NewProof.Inertia.places (M.sites Ω) f).card = p + 1 ∧
+        (M.sites Ω).Avoids f (S ∪ avoid) ∧
+          NewProof.Moving.Cocycle σ ρ z ∧
+            NewProof.Moving.Unram (M.sites Ω) (S ∪ NewProof.Inertia.places (M.sites Ω) f) z ∧
+              NewProof.SectionFive.OnQuotient σ ρ (S ∪ NewProof.Inertia.places (M.sites Ω) f) z ∧
+                (∀ (b : NewProof.Local.Branch K Ω),
+                    (M.sites Ω).prime b ∈ S → NewProof.Moving.CoboundaryAt (M.sites Ω) σ ρ z b) ∧
+                  ∀ (i : ZMod (p + 1)),
+                    (M.sites Ω).Split σ.ker (f i) ∧
+                      (M.sites Ω).Split F.ker (f i) ∧ z ((M.sites Ω).τ (f i)) = v ∧ z ((M.sites Ω).φ (f i)) = 0</pre></details></div></article>
+<article class="entry" id="r6.1"><div><h3>Lemma 6.1</h3><a href="GlobalFieldLifting.pdf#page=19">p. 19</a><small> · TeX 1473</small></div><div><details id="NewProof.Graded.lemma_6_1_complete"><summary><code>NewProof.Graded.lemma_6_1_complete</code></summary><p class="path">src/NewProof/GradedComplete.lean</p><pre>NewProof.Graded.lemma_6_1_complete.{u_1, u_2, u_3} {R : Type u_1} {ι : Type u_2} {α : Type u_3} [CommRing R]
+  [IsLocalRing R] [Fintype ι] [DecidableEq ι] [IsAdicComplete (IsLocalRing.maximalIdeal R) R] (r : ℕ) (hr : 1 ≤ r)
+  (B : Subgroup (GL ι R)) (hB : B ≤ NewProof.Graded.principal (IsLocalRing.maximalIdeal R) r)
+  (hM : ∀ (M : Matrix ι ι (NewProof.Graded.Piece R r)), M.trace = 0 → M ∈ NewProof.Graded.terms r B)
+  (basis : Module.Basis α (IsLocalRing.ResidueField R) (NewProof.Graded.Piece R r))
+  (hdiag : ∀ (i : ι) (x : α), Matrix.single i i (basis x) ∈ NewProof.Graded.terms r B) :
+  (∀ (s : ℕ),
+      1 ≤ s →
+        ⁅B, NewProof.Graded.gamma (IsLocalRing.maximalIdeal R) s⁆.topologicalClosure =
+          NewProof.Graded.gamma (IsLocalRing.maximalIdeal R) (r + s)) ∧
+    (r = 1 → ⁅B, B⁆.topologicalClosure = NewProof.Graded.gamma (IsLocalRing.maximalIdeal R) 2) ∧
+      (r = 1 →
+        ∀ (D : Subgroup (GL ι R)) (hd : D ≤ NewProof.Graded.gamma (IsLocalRing.maximalIdeal R) 1),
+          IsClosed ↑D →
+            B ≤ Subgroup.normalizer ↑D →
+              Function.Surjective
+                  ⇑((QuotientGroup.mk&#x27;
+                          ((NewProof.Graded.gamma (IsLocalRing.maximalIdeal R) 2).subgroupOf
+                            (NewProof.Graded.gamma (IsLocalRing.maximalIdeal R) 1))).comp
+                      (Subgroup.inclusion hd)) →
+                D = NewProof.Graded.gamma (IsLocalRing.maximalIdeal R) 1)</pre></details></div></article>
+<article class="entry" id="r6.2"><div><h3>Proposition 6.2</h3><a href="GlobalFieldLifting.pdf#page=20">p. 20</a><small> · TeX 1565</small></div><div><details id="GlobalProof.FF.proposition_6_2"><summary><code>GlobalProof.FF.proposition_6_2</code></summary><p class="path">src/GlobalProof/Prop62.lean</p><pre>GlobalProof.FF.proposition_6_2 {K : Type} [Field K] {p r h : ℕ} [Fact (Nat.Prime p)] {ι k E : Type} [Fintype ι]
+  [DecidableEq ι] [Field k] [Finite k] [CharP k p] [CommGroup E] {ρ : Gal(AlgebraicClosure K/K) →* GL ι k}
+  {δ : Gal(AlgebraicClosure K/K) →* E} {M : GlobalProof.FF.Frame K} (C : Type) [Field C] [Finite C]
+  [Algebra (RatFunc C) K] [FunctionField C K] (c : GlobalProof.FF.Cross K p) (ch : GlobalProof.FF.Rosen913A K)
+  (du : GlobalProof.FF.Scalar.Arithmetic M p) (S₀ : Finset (GlobalProof.FinPrime K)) (req : S₀.Nonempty)
+  (ha : IsLocallyConstant ⇑ρ) (hc : IsLocallyConstant ⇑δ) (hA : M.sites.Supported S₀ ρ) (hδ : M.sites.Supported S₀ δ)
+  (a b : ι) (hne : a ≠ b) (hh : 3 ≤ h) (hr : 3 ≤ r) (hcap : h ≤ p ^ r) :
+  ∃ W,
+    W.init = S₀ ∧
+      W.norm = GlobalProof.FF.norm ∧
+        ∀ (D : Type) [inst : Fintype D] [inst_1 : DecidableEq D] [Nonempty D] (j : ℕ),
+          2 ≤ j → j ≤ h → GlobalProof.FF.DisplayedVariables M W D j</pre></details><details id="NewProof.Number.proposition_6_2_arbitrary"><summary><code>NewProof.Number.proposition_6_2_arbitrary</code></summary><p class="path">src/NewProof/GradedGivenProposition.lean</p><pre>NewProof.Number.proposition_6_2_arbitrary {K Ω : Type} [Field K] [NumberField K] [Field Ω] [Algebra K Ω]
+  [IsAlgClosure K Ω] {p r h : ℕ} [Fact (Nat.Prime p)] {ι k E : Type} [Fintype ι] [DecidableEq ι] [Field k] [Finite k]
+  [CharP k p] [CommGroup E] {ρ : Gal(Ω/K) →* GL ι k} {δ : Gal(Ω/K) →* E}
+  (u : (v : NewProof.Local.FinPlace K) → NewProof.Local.FinEmbedding Ω v)
+  (l : (w : NumberField.InfinitePlace K) → NewProof.Local.InfEmbedding Ω w)
+  (ar : NewProof.Temporary.ArithmeticTheorems K Ω p) (S₀ : Finset (NewProof.Local.FinPlace K))
+  (hp : ∀ (v : NewProof.Local.FinPlace K), NewProof.Local.Above p v → v ∈ S₀) (ha : IsLocallyConstant ⇑ρ)
+  (hc : IsLocallyConstant ⇑δ) (hA : NewProof.Local.ramification u ρ ⊆ ↑S₀) (hδ : NewProof.Local.ramification u δ ⊆ ↑S₀)
+  (a b : ι) (hne : a ≠ b) (hh : 3 ≤ h) (hr : 3 ≤ r) (hcap : h ≤ p ^ r) :
+  ∃ M P W,
+    (∀ (v : NewProof.Local.FinPlace K) (h : ¬NewProof.Local.Above p v)
+        (j : NewProof.Local.FinEmbedding (AlgebraicClosure K) v), (P v h j).W.Normal) ∧
+      NewProof.Temporary.NumberLaws M Ω p ∧
+        W.init = NewProof.Local.allPlaces S₀ ∧
+          W.norm = NewProof.Local.placeNorm ∧
+            ∀ (N : Set (Matrix ι ι k)),
+              (∀ A ∈ N, A.rank = 1) →
+                (∀ A ∈ N, A * A = 0) →
+                  NewProof.Number.PrimeSpan p N →
+                    ∀ (d : ℕ),
+                      1 ≤ d →
+                        ∀ (j : ℕ) (hj : 2 ≤ j) (le : j ≤ h), NewProof.Number.PrescribedVariables u l M W N (Fin d) hj le</pre></details></div></article>
+<article class="entry" id="r6.3"><div><h3>Lemma 6.3</h3><a href="GlobalFieldLifting.pdf#page=23">p. 23</a><small> · TeX 1809</small></div><div><details id="NewProof.Bootstrap.Parameters.lemma_6_3"><summary><code>NewProof.Bootstrap.Parameters.lemma_6_3</code></summary><p class="path">src/NewProof/BootstrapMarks.lean</p><pre>NewProof.Bootstrap.Parameters.lemma_6_3 {R ι : Type} [CommRing R] [IsLocalRing R] [Fintype ι] [DecidableEq ι] {π : R}
+  {h p r : ℕ} [Fact (Nat.Prime p)] [Finite (IsLocalRing.ResidueField R)] [CharP (IsLocalRing.ResidueField R) p]
+  {G P Y Γ E L : Type} [Group G] [TopologicalSpace G] [Group Γ] [CommGroup E] [DecidableEq P] {X : NewProof.Sites G P Y}
+  {σ : G →* Γ} {ε : G →* E} {ρ : G →* GL ι (IsLocalRing.ResidueField R)} {W : NewProof.Trunc.Base X σ ρ ε p r h}
+  [Fintype L] {t : L → Y} (B : NewProof.Bootstrap.Parameters R π p r h) (d : E →* Rˣ)
+  (A : NewProof.Trunc.State W Unit t h) {F : Type} [Group F] {χ : G →* F}
+  [Module (ZMod p) (R ⧸ IsLocalRing.maximalIdeal R)] (i₀ : ι) (hs : X.Supported W.init χ) {m : ℕ} (hm : 2 ≤ m)
+  (C : G →* GL ι (NewProof.Graded.trunc (IsLocalRing.maximalIdeal R) m))
+  (ha : NewProof.Mixed.Agree ⋯ hm (B.initial A) C)
+  (hd :
+    ∀ (g : G),
+      Matrix.GeneralLinearGroup.det (C g) =
+        (NewProof.Trunc.umap (NewProof.Graded.proj (IsLocalRing.maximalIdeal R) m)) ((B.determinant d A) g)) :
+  Subgroup.map C (NewProof.Graded.joint ρ (B.determinant d A) χ) =
+      NewProof.Graded.gamma (NewProof.Graded.layerIdeal (IsLocalRing.maximalIdeal R) m) 1 ∧
+    NewProof.Mixed.DiagonalInertia (NewProof.Graded.layerIdeal (IsLocalRing.maximalIdeal R) m)
+      ((NewProof.Graded.proj (IsLocalRing.maximalIdeal R) m) π) C χ</pre></details><details id="NewProof.Bootstrap.Parameters.lemma_6_3_at_inertia"><summary><code>NewProof.Bootstrap.Parameters.lemma_6_3_at_inertia</code></summary><p class="path">src/NewProof/Lemma63.lean</p><pre>NewProof.Bootstrap.Parameters.lemma_6_3_at_inertia {R ι : Type} [CommRing R] [IsLocalRing R] [Fintype ι] [DecidableEq ι]
+  {π : R} {h p r : ℕ} [Fact (Nat.Prime p)] [Finite (IsLocalRing.ResidueField R)] [CharP (IsLocalRing.ResidueField R) p]
+  {G P Y Γ E L : Type} [Group G] [TopologicalSpace G] [Group Γ] [CommGroup E] [DecidableEq P] {X : NewProof.Sites G P Y}
+  {σ : G →* Γ} {ε : G →* E} {ρ : G →* GL ι (IsLocalRing.ResidueField R)} {W : NewProof.Trunc.Base X σ ρ ε p r h}
+  [Fintype L] {t : L → Y} (B : NewProof.Bootstrap.Parameters R π p r h) (d : E →* Rˣ)
+  (A : NewProof.Trunc.State W Unit t h) {F : Type} [Group F] {χ : G →* F} {m : ℕ}
+  {Pm : G →* GL ι (NewProof.Graded.trunc (IsLocalRing.maximalIdeal R) m)}
+  [Module (ZMod p) (R ⧸ IsLocalRing.maximalIdeal R)] (i₀ : ι) (hs : X.Supported W.init χ) (hm : 2 ≤ m)
+  (hρ : ∀ (g : G), (Matrix.GeneralLinearGroup.map (NewProof.Graded.res (IsLocalRing.maximalIdeal R) ⋯)) (Pm g) = ρ g)
+  (hd :
+    ∀ (g : G),
+      Matrix.GeneralLinearGroup.det (Pm g) =
+        (NewProof.Trunc.umap (NewProof.Graded.proj (IsLocalRing.maximalIdeal R) m)) ((B.determinant d A) g))
+  (ha : B.AtInertia A hm Pm) :
+  Subgroup.map Pm (NewProof.Graded.joint ρ (B.determinant d A) χ) =
+      NewProof.Graded.gamma (NewProof.Graded.layerIdeal (IsLocalRing.maximalIdeal R) m) 1 ∧
+    NewProof.Mixed.DiagonalInertia (NewProof.Graded.layerIdeal (IsLocalRing.maximalIdeal R) m)
+      ((NewProof.Graded.proj (IsLocalRing.maximalIdeal R) m) π) Pm χ</pre></details></div></article>
+<article class="entry" id="r7.1"><div><h3>Lemma 7.1</h3><a href="GlobalFieldLifting.pdf#page=24">p. 24</a><small> · TeX 1885</small></div><div><details id="NewProof.SectionSeven.lemma_7_1_equal"><summary><code>NewProof.SectionSeven.lemma_7_1_equal</code></summary><p class="path">src/NewProof/SectionSevenRigidity.lean</p><pre>NewProof.SectionSeven.lemma_7_1_equal.{u_1, u_4} {n : Type u_1} [DecidableEq n] [Fintype n] {k : Type u_4} [Field k]
+  [Finite k] [TopologicalSpace k] [DiscreteTopology k] (e : n)
+  {η : NewProof.SectionSeven.H1 (NewProof.SectionSeven.laurent k e)}
+  (hη : NewProof.SectionSeven.TestedClass PowerSeries.X η) : η = 0</pre></details><details id="NewProof.SectionSeven.lemma_7_1_mixed"><summary><code>NewProof.SectionSeven.lemma_7_1_mixed</code></summary><p class="path">src/NewProof/SectionSevenRigidity.lean</p><pre>NewProof.SectionSeven.lemma_7_1_mixed.{u_1, u_2, u_3} {n : Type u_1} {R : Type u_2} {F : Type u_3} [DecidableEq n]
+  [Fintype n] [CommRing R] [Infinite R] [IsLocalRing R] [Field F] {r : R →+* F} {t : R} [TopologicalSpace R]
+  [IsTopologicalRing R] [TopologicalSpace F] [IsTopologicalRing F] [T2Space F] (e : n) (p : ℕ) [Fact (Nat.Prime p)]
+  [CharZero F] [Algebra ℤ_[p] R] [Algebra.IsAlgebraic ℤ_[p] R] (hinj : Function.Injective ⇑(algebraMap ℤ_[p] R))
+  (hp : Continuous ⇑(algebraMap ℤ_[p] R)) (hr : Function.Injective ⇑r) (hcont : Continuous ⇑r)
+  (ht : t ∈ IsLocalRing.maximalIdeal R) (ht0 : r t ≠ 0)
+  (η :
+    NewProof.SectionSeven.H1
+      (NewProof.SectionSeven.coefficient (NewProof.Diagonal.inclusion (NewProof.Diagonal.principalSL t) r))) :
+  η = 0</pre></details><details id="NewProof.SectionSeven.lemma_7_1_fixed"><summary><code>NewProof.SectionSeven.lemma_7_1_fixed</code></summary><p class="path">src/NewProof/SectionSevenRigidity.lean</p><pre>NewProof.SectionSeven.lemma_7_1_fixed.{u_1, u_2, u_3} {n : Type u_1} {R : Type u_2} {F : Type u_3} [DecidableEq n]
+  [Fintype n] [CommRing R] [Infinite R] [IsLocalRing R] [Field F] {r : R →+* F} {t : R} (hr : Function.Injective ⇑r)
+  (ht : t ∈ IsLocalRing.maximalIdeal R) (ht0 : r t ≠ 0) (m : ℕ) (hm : 0 &lt; m) (v : NewProof.SectionSeven.C n F)
+  (hv :
+    ∀ (g : ↥(NewProof.Graded.gamma (Ideal.span {t}) m)),
+      ((NewProof.SectionSeven.coefficient (NewProof.Diagonal.inclusion (NewProof.Graded.gamma (Ideal.span {t}) m) r)) g)
+          v =
+        v) :
+  v = 0</pre></details></div></article>
+<article class="entry" id="r7.2"><div><h3>Lemma 7.2</h3><a href="GlobalFieldLifting.pdf#page=25">p. 25</a><small> · TeX 1998</small></div><div><details id="NewProof.SectionSeven.lemma_7_2_i"><summary><code>NewProof.SectionSeven.lemma_7_2_i</code></summary><p class="path">src/NewProof/SectionSevenBound.lean</p><pre>NewProof.SectionSeven.lemma_7_2_i.{u, u_1, u_2, u_3} {G : Type u_1} {ι : Type u_2} {I : Type u_3} [Group G] [Fintype ι]
+  [DecidableEq ι] [TopologicalSpace G] [IsTopologicalGroup G] [T2Space G] [CompactSpace G] {R E : Type u} [CommRing R]
+  [IsDomain R] [IsDiscreteValuationRing R] [TopologicalSpace R] [IsTopologicalRing R] [CompactSpace R] [Field E]
+  [Algebra R E] [IsFractionRing R E] [TopologicalSpace E] [IsTopologicalRing E] [T2Space E] [Fintype I] [DecidableEq I]
+  (ρ : G →* GL ι R) (hρ : Continuous ⇑ρ) (g : I → G) (hg : (Subgroup.closure (Set.range g)).topologicalClosure = ⊤)
+  (π : R) (hπ : Irreducible π) (had : IsAdic (LiftingAudit.principalAdicIdeal π)) (hE : Continuous ⇑(algebraMap R E))
+  (tests : Set (G × (ι → R)))
+  (hcob : ∀ (v : ι → R), NewProof.Diagonal.Passes tests (LiftingAudit.matrixCoboundaryFunction ρ v))
+  (hrat :
+    ∀ (f : ↥(NewProof.SectionSeven.cycles (NewProof.SectionSeven.column (NewProof.Diagonal.CoeffRep ρ E)))),
+      NewProof.Diagonal.Passes tests ↑f →
+        (NewProof.SectionSeven.cl (NewProof.SectionSeven.column (NewProof.Diagonal.CoeffRep ρ E))) f = 0) :
+  ∃ b,
+    ∀ (j : ℕ),
+      0 &lt; j →
+        ∀
+          (f :
+            ↥(NewProof.SectionSeven.cycles
+                (NewProof.SectionSeven.column
+                  (NewProof.Diagonal.CoeffRep ρ (LiftingAudit.PrincipalAdicQuotient π j))))),
+          NewProof.Diagonal.Passes tests ↑f →
+            (LiftingAudit.principalAdicMk π j) π ^ b •
+                (NewProof.SectionSeven.cl
+                    (NewProof.SectionSeven.column
+                      (NewProof.Diagonal.CoeffRep ρ (LiftingAudit.PrincipalAdicQuotient π j))))
+                  f =
+              0</pre></details><details id="NewProof.SectionSeven.lemma_7_2_ii"><summary><code>NewProof.SectionSeven.lemma_7_2_ii</code></summary><p class="path">src/NewProof/SectionSevenBound.lean</p><pre>NewProof.SectionSeven.lemma_7_2_ii.{u, u_1, u_2} {G : Type u_1} {ι : Type u_2} [Group G] [Fintype ι] [DecidableEq ι]
+  {R E : Type u} [CommRing R] [IsDomain R] [IsDiscreteValuationRing R] [Field E] [Algebra R E] [IsFractionRing R E]
+  (ρ : G →* GL ι R) (π : R) (hπ : Irreducible π) (U : Subgroup G)
+  (h : ∀ x ∈ NewProof.Diagonal.Fixed (fun g =&gt; ↑(ρ ↑g)) E, x = 0) :
+  ∃ c,
+    (∀ (j : ℕ),
+        ∀ x ∈ NewProof.Diagonal.Fixed (fun g =&gt; ↑(ρ ↑g)) (LiftingAudit.PrincipalAdicQuotient π j),
+          (LiftingAudit.principalAdicMk π j) π ^ c • x = 0) ∧
+      ∀ j ≥ c,
+        Module.length R ↥(NewProof.Diagonal.Fixed (fun g =&gt; ↑(ρ ↑g)) (LiftingAudit.PrincipalAdicQuotient π j)) =
+          Module.length R ↥(NewProof.Diagonal.Fixed (fun g =&gt; ↑(ρ ↑g)) (LiftingAudit.PrincipalAdicQuotient π c))</pre></details></div></article>
+<article class="entry" id="r7.3"><div><h3>Lemma 7.3</h3><a href="GlobalFieldLifting.pdf#page=26">p. 26</a><small> · TeX 2046</small></div><div><details id="NewProof.SectionSeven.lemma_7_3"><summary><code>NewProof.SectionSeven.lemma_7_3</code></summary><p class="path">src/NewProof/SectionSevenIntegral.lean</p><pre>NewProof.SectionSeven.lemma_7_3.{u_1, u_2} {n : Type u_1} [DecidableEq n] [Fintype n] (k : Type u_2) [Field k]
+  [Finite k] [TopologicalSpace k] [DiscreteTopology k] (e : n) :
+  ∃ b c, ∀ (j : ℕ), 0 &lt; j → NewProof.SectionSeven.ClassBounds k e b c j</pre></details></div></article>
+<article class="entry" id="r7.4"><div><h3>Proposition 7.4</h3><a href="GlobalFieldLifting.pdf#page=27">p. 27</a><small> · TeX 2132</small></div><div><details id="NewProof.SectionSeven.proposition_7_4"><summary><code>NewProof.SectionSeven.proposition_7_4</code></summary><p class="path">src/NewProof/SectionSevenDetection.lean</p><pre>NewProof.SectionSeven.proposition_7_4.{u_1, u_2, u_3, u_4, u_5, u_6, u_7} {n : Type u_1} {G : Type u_2} {O : Type u_3}
+  {E : Type u_4} {k : Type u_5} [Fintype n] [DecidableEq n] [Group G] [CommGroup E] [CommRing O] [IsLocalRing O]
+  [Field k] [Finite k] [TopologicalSpace k] [DiscreteTopology k] {p : ℕ} [Fact (Nat.Prime p)] [CharP k p]
+  [Algebra (ZMod p) k] {I : Ideal O} [Module (ZMod p) (O ⧸ I)] {m w : ℕ} {P : G →* GL n (NewProof.Graded.trunc I m)}
+  {δ : G →* Oˣ} {ε : G →* E} {P₀ : G →* GL n (NewProof.Graded.trunc I (3 * w))} {ρ : G →* GL n (O ⧸ I)}
+  {N : Set (Matrix n n (O ⧸ I))} (i₀ : n) {b c : ℕ} (hb : NewProof.SectionSeven.ClassBounds k i₀ b c w) (hw : 2 ≤ w)
+  (hbc : b + c ≤ w - 1) (hm : 3 * w ≤ m) {π : O} (hi : I = Ideal.span {π}) (hπ : π ∈ IsLocalRing.maximalIdeal O)
+  (s : NewProof.Graded.trunc I (w + 1) ≃+* NewProof.Diagonal.Level k (w + 1))
+  (hs : (NewProof.Diagonal.level k (w + 1)) PowerSeries.X = s ((NewProof.Graded.proj I (w + 1)) π)) (ζ : Oˣ)
+  (hu : ↑ζ = 1 + π) {r : ℕ} (hz : ζ ^ p ^ r = 1) (ν : E →* (ZMod p)ˣ)
+  (hρ : ∀ (g : G), (Matrix.GeneralLinearGroup.map (NewProof.Graded.res I ⋯)) (P g) = ρ g)
+  (hd : ∀ (g : G), Matrix.GeneralLinearGroup.det (P g) = (Units.map ↑(NewProof.Graded.proj I m)) (δ g))
+  (hspan : ∀ (Z : Matrix n n (O ⧸ I)), Z.trace = 0 → Z ∈ Submodule.span (ZMod p) N)
+  (hN :
+    ∀ Z ∈ N,
+      ∃ τ A, (Ideal.Quotient.mk I).mapMatrix A = Z ∧ δ τ = 1 ∧ ε τ = 1 ∧ NewProof.Graded.AtMark ⋯ ⋯ P P₀ τ (π • A))
+  (hdiag : ∀ (i : n), ∃ τ, NewProof.Graded.AtMark ⋯ ⋯ P P₀ τ (Matrix.single i i π))
+  [TopologicalSpace ↥(NewProof.Diagonal.triples P δ ε)]
+  (η :
+    NewProof.SectionSeven.H1
+      (NewProof.SectionSeven.dualAction
+        ((Matrix.GeneralLinearGroup.map ((NewProof.Diagonal.lower k w).comp (NewProof.Diagonal.reduction ⋯ s))).comp
+          (NewProof.Diagonal.matrixPart P δ ε))
+        (NewProof.Diagonal.cycloPart P δ ε ν)))
+  (K : n → Type u_6) (A : n → Type u_7) [(i : n) → Group (K i)] [(i : n) → TopologicalSpace (K i)]
+  [∀ (i : n), IsTopologicalGroup (K i)] [(i : n) → CommGroup (A i)]
+  (ht :
+    ∀ (i : n),
+      NewProof.SectionSeven.PrimeClass (K i) (A i) (NewProof.Diagonal.matrixPart P δ ε)
+        (NewProof.Diagonal.extraPart P δ ε) ((NewProof.Graded.proj I m) π) ((Units.map ↑(NewProof.Graded.proj I m)) ζ)
+        (ζ, 1) ((NewProof.Diagonal.lower k w).comp (NewProof.Diagonal.reduction ⋯ s))
+        (NewProof.Diagonal.cycloPart P δ ε ν) η i) :
+  (NewProof.Diagonal.level k w) PowerSeries.X ^ (w - 1) • η = 0</pre></details></div></article>
+<article class="entry" id="r8.1"><div><h3>Lemma 8.1</h3><a href="GlobalFieldLifting.pdf#page=29">p. 29</a><small> · TeX 2244</small></div><div><details id="GlobalProof.FF.FrobFamily.lemma_8_1"><summary><code>GlobalProof.FF.FrobFamily.lemma_8_1</code></summary><p class="path">src/GlobalProof/FrobFamily.lean</p><pre>GlobalProof.FF.FrobFamily.lemma_8_1.{u_1} {p e s : ℕ} [Fact (Nat.Prime p)] {R : Type u_1} [CommRing R] [IsDomain R]
+  [IsDiscreteValuationRing R] {π : R} {n : ℕ} (hn : 2 ≤ n) (f : ℤ_[p] →+* R) (he : 0 &lt; e)
+  (hp : (IsDiscreteValuationRing.addVal R) (f ↑p) = ↑e) (hπ : Irreducible π) (hs : 4 * e ≤ s) (hd : e ∣ s) (Q : ℤ_[p])
+  (hQ : ↑s &lt; (IsDiscreteValuationRing.addVal R) (f Q - f (GlobalProof.FF.FrobFamily.baseNorm p s e))) :
+  have Q₀ := GlobalProof.FF.FrobFamily.baseNorm p s e;
+  have b := GlobalProof.FF.FrobFamily.imageRoot f Q;
+  have x := GlobalProof.FF.FrobFamily.entry b;
+  (GlobalProof.FF.FrobFamily.Root Q₀ (GlobalProof.FF.FrobFamily.root Q₀) ∧
+      ∀ (a : ℤ_[p]ˣ), GlobalProof.FF.FrobFamily.Root Q₀ a → a = GlobalProof.FF.FrobFamily.root Q₀) ∧
+    (GlobalProof.FF.FrobFamily.Root Q (GlobalProof.FF.FrobFamily.root Q) ∧
+        ∀ (a : ℤ_[p]ˣ), GlobalProof.FF.FrobFamily.Root Q a → a = GlobalProof.FF.FrobFamily.root Q) ∧
+      ↑b ^ 2 = f Q ∧
+        (↑(GlobalProof.FF.FrobFamily.t n f Q) = Matrix.diagonal fun i =&gt; ↑(b ^ (↑n - 1 - 2 * ↑↑i))) ∧
+          ↑(x ⟨0, ⋯⟩) = f Q * ↑(x ⟨1, ⋯⟩) ∧
+            (∀ (i j : Fin n),
+                i &lt; j →
+                  ↑(x i) = f Q ^ (↑j - ↑i) * ↑(x j) ∧
+                    (IsDiscreteValuationRing.addVal R) (↑(x i) - ↑(x j)) =
+                      ↑s + (IsDiscreteValuationRing.addVal R) ↑(↑j - ↑i)) ∧
+              NewProof.Graded.Deep (Ideal.span {π}) (s - e) (↑(GlobalProof.FF.FrobFamily.t n f Q) - 1) ∧
+                ∀ (L : ℕ),
+                  s &lt; L →
+                    π ^ L ∣ f Q - f Q₀ →
+                      NewProof.Graded.Deep (Ideal.span {π}) (L - e)
+                        (↑(GlobalProof.FF.FrobFamily.t n f Q) - ↑(GlobalProof.FF.FrobFamily.t n f Q₀))</pre></details><details id="GlobalProof.FF.TameBounds.lemma_8_1_matrices"><summary><code>GlobalProof.FF.TameBounds.lemma_8_1_matrices</code></summary><p class="path">src/GlobalProof/FrobFamilyNorm.lean</p><pre>GlobalProof.FF.TameBounds.lemma_8_1_matrices {R : Type} [CommRing R] {n : ℕ} [IsDomain R] [IsDiscreteValuationRing R]
+  {π : R} {p s e : ℕ} [Fact (Nat.Prime p)] [CharZero R] (hn : 2 ≤ n) (f : ℤ_[p] →+* R) (he : 0 &lt; e)
+  (hp : (IsDiscreteValuationRing.addVal R) (f ↑p) = ↑e) (hπ : Irreducible π) (hs : 4 * e ≤ s) (hd : e ∣ s) :
+  GlobalProof.FF.TameBounds.Matrices f π s e ⟨0, ⋯⟩ ⟨1, ⋯⟩ (GlobalProof.FF.FrobFamily.baseNorm p s e)
+    (GlobalProof.FF.FrobFamily.t n f)</pre></details><details id="GlobalProof.FF.TameBounds.separated"><summary><code>GlobalProof.FF.TameBounds.separated</code></summary><p class="path">src/GlobalProof/FrobFamilyBounds.lean</p><pre>GlobalProof.FF.TameBounds.separated {R : Type} [CommRing R] [IsDomain R] [IsDiscreteValuationRing R] {n e p s : ℕ}
+  {π : R} [CharZero R] [Fact (Nat.Prime p)] (hn : 2 ≤ n) (f : ℤ_[p] →+* R) (he : 0 &lt; e)
+  (hp : (IsDiscreteValuationRing.addVal R) (f ↑p) = ↑e) (hπ : Irreducible π) (hs : 4 * e ≤ s) (hd : e ∣ s) (Q : ℤ_[p])
+  (hQ : ↑s &lt; (IsDiscreteValuationRing.addVal R) (f Q - f (GlobalProof.FF.FrobFamily.baseNorm p s e))) :
+  GlobalProof.FF.TameBounds.Separated s (GlobalProof.FF.FrobFamily.entry (GlobalProof.FF.FrobFamily.imageRoot f Q))</pre></details></div></article>
+<article class="entry" id="r8.2"><div><h3>Lemma 8.2</h3><a href="GlobalFieldLifting.pdf#page=29">p. 29</a><small> · TeX 2282</small></div><div><details id="GlobalProof.FF.TameBounds.lemma_8_2_geometric"><summary><code>GlobalProof.FF.TameBounds.lemma_8_2_geometric</code></summary><p class="path">src/GlobalProof/FrobFamilyLemma82.lean</p><pre>GlobalProof.FF.TameBounds.lemma_8_2_geometric {K : Type} [Field K] {p e s m w h r l b c : ℕ} [Fact (Nat.Prime p)]
+  {R Γ₀ D L : Type} [Group Γ₀] [CommGroup D] [Fintype L] [CommRing R] [IsDomain R] [IsDiscreteValuationRing R] {π : R}
+  {M : GlobalProof.FF.Frame K} {S : Finset (GlobalProof.FinPrime K)} [Finite (IsLocalRing.ResidueField R)]
+  [CharP (IsLocalRing.ResidueField R) p] [IsAdicComplete (IsLocalRing.maximalIdeal R) R] {n : ℕ} [CharZero R]
+  {ρ : Gal(AlgebraicClosure K/K) →* GL (Fin n) (IsLocalRing.ResidueField R)} {β : Gal(AlgebraicClosure K/K) →* Γ₀}
+  {ε : Gal(AlgebraicClosure K/K) →* D} {d : D →* Rˣ} {Q : ℤ_[p]ˣ} {W : NewProof.Trunc.Base M.sites β ρ ε p r h}
+  {branches : L → GlobalProof.FF.Branch K} {k : Type} [Field k] [Finite k] [CharP k p] [TopologicalSpace k]
+  [DiscreteTopology k] (hn : 2 ≤ n) (f : ℤ_[p] →+* R) (B : NewProof.Bootstrap.Parameters R π p r h)
+  (A : NewProof.Trunc.State W Unit branches h) (Z : NewProof.Bootstrap.Parameters.Marking A)
+  (cross : GlobalProof.FF.Cross K p) (ch : GlobalProof.FF.FrobeniusClasses K) (ar : GlobalProof.FF.DualityInput M ⋯ p)
+  (req : W.init.Nonempty) (incl : W.init ⊆ S) (sd : M.sites.Supported S (B.determinant d A)) (hp : Irreducible π)
+  (ek : k ≃+* IsLocalRing.ResidueField R) (hb : NewProof.Diagonal.LevelBounds k ⟨0, ⋯⟩ b c w) (hw : 2 ≤ w)
+  (hbc : b + c ≤ w - 1) (hh : 3 * w ≤ h) (hm : h ≤ m) (hpow : w = p ^ l)
+  (q : NewProof.Number.Norm ρ (B.determinant d A) Q s e) (div : e ∣ s)
+  (P : (GlobalProof.FF.places K).group S →* GL (Fin n) (NewProof.Graded.trunc (IsLocalRing.maximalIdeal R) m))
+  (lc : IsLocallyConstant ⇑P)
+  (hr :
+    ∀ (g : Gal(AlgebraicClosure K/K)),
+      (Matrix.GeneralLinearGroup.map (NewProof.Graded.res (IsLocalRing.maximalIdeal R) ⋯))
+          (P (((GlobalProof.FF.places K).proj S) g)) =
+        ρ g)
+  (hd :
+    ∀ (g : Gal(AlgebraicClosure K/K)),
+      Matrix.GeneralLinearGroup.det (P (((GlobalProof.FF.places K).proj S) g)) =
+        (Units.map ↑(NewProof.Graded.proj (IsLocalRing.maximalIdeal R) m)) ((B.determinant d A) g))
+  (marks : B.AtMarks A Z ⋯ (P.comp ((GlobalProof.FF.places K).proj S))) (basis : Fin n → GL (Fin n) R)
+  (targets :
+    NewProof.Mixed.ChosenTargets basis M.sites S (P.comp ((GlobalProof.FF.places K).proj S)) (B.determinant d A)
+      Z.diagonal B.zeta)
+  (avoid : Finset (GlobalProof.FinPrime K)) :
+  ∃ S&#x27;,
+    ∃ (inc : S ⊆ S&#x27;),
+      ∃ C,
+        have A&#x27; := C.comp ((GlobalProof.FF.places K).proj S&#x27;);
+        have δ := B.determinant d A;
+        IsLocallyConstant ⇑C ∧
+          NewProof.Mixed.Agree ⋯ ⋯ (P.comp ((GlobalProof.FF.places K).forget inc)) C ∧
+            (∀ (g : Gal(AlgebraicClosure K/K)),
+                (Matrix.GeneralLinearGroup.map (NewProof.Graded.res (IsLocalRing.maximalIdeal R) ⋯)) (A&#x27; g) = ρ g) ∧
+              (∀ (g : Gal(AlgebraicClosure K/K)),
+                  Matrix.GeneralLinearGroup.det (A&#x27; g) =
+                    (Units.map ↑(NewProof.Graded.proj (IsLocalRing.maximalIdeal R) (m + 1))) (δ g)) ∧
+                (∀ (x : ↥S),
+                    ∃ V,
+                      NewProof.Mixed.LocalLift (M.sites.decomp (targets.atPrime x)) A&#x27; δ V ∧
+                        NewProof.Mixed.OldChangeIn basis M.sites (targets.atPrime x) (IsLocalRing.maximalIdeal R)
+                          (m - w + 1) Z.diagonal B.zeta (targets.rep x) V) ∧
+                  ∀ q&#x27; ∈ S&#x27;,
+                    q&#x27; ∉ S →
+                      q&#x27; ∉ avoid ∧
+                        ∃ b_1,
+                          M.sites.prime b_1 = q&#x27; ∧
+                            M.sites.Split (ρ.ker ⊓ δ.ker) b_1 ∧
+                              ∃ T,
+                                NewProof.Mixed.NewAt M.sites b_1 T A&#x27; δ (m - w + 1) m s ⋯ (f ↑Q)
+                                  (GlobalProof.FF.FrobFamily.t n f)</pre></details><details id="GlobalProof.FF.TameBounds.lemma_8_2_number"><summary><code>GlobalProof.FF.TameBounds.lemma_8_2_number</code></summary><p class="path">src/GlobalProof/FrobFamilyNumber.lean</p><pre>GlobalProof.FF.TameBounds.lemma_8_2_number {K Ω : Type} [Field K] [NumberField K] [Field Ω] [Algebra K Ω]
+  [IsAlgClosure K Ω] {p e s m w h r l b c : ℕ} [Fact (Nat.Prime p)] {R Γ₀ D L : Type} [Group Γ₀] [CommGroup D]
+  [Fintype L] [CommRing R] [IsDomain R] [IsDiscreteValuationRing R] {π : R} {M : NewProof.Local.Orientation K}
+  {S : Finset (NewProof.Local.Place K)} [Finite (IsLocalRing.ResidueField R)] [CharP (IsLocalRing.ResidueField R) p]
+  [IsAdicComplete (IsLocalRing.maximalIdeal R) R] {n : ℕ} [CharZero R]
+  {ρ : Gal(Ω/K) →* GL (Fin n) (IsLocalRing.ResidueField R)} {β : Gal(Ω/K) →* Γ₀} {ε : Gal(Ω/K) →* D} {d : D →* Rˣ}
+  {Q : ℤ_[p]ˣ} {W : NewProof.Trunc.Base (M.sites Ω) β ρ ε p r h} {branches : L → NewProof.Local.Branch K Ω} {k : Type}
+  [Field k] [Finite k] [CharP k p] [TopologicalSpace k] [DiscreteTopology k]
+  (u : (v : NewProof.Local.FinPlace K) → NewProof.Local.FinEmbedding Ω v)
+  (v : (x : NumberField.InfinitePlace K) → NewProof.Local.InfEmbedding Ω x) (hn : 2 ≤ n) (f : ℤ_[p] →+* R)
+  (B : NewProof.Bootstrap.Parameters R π p r h) (A : NewProof.Trunc.State W Unit branches h)
+  (Z : NewProof.Bootstrap.Parameters.Marking A) (pres : M.Presentations p) (ar : NewProof.Temporary.LowData M Ω p)
+  (req : NewProof.Local.ContainsRequired p W.init) (incl : W.init ⊆ S)
+  (sd : (M.sites Ω).Supported S (B.determinant d A)) (hp : Irreducible π) (ek : k ≃+* IsLocalRing.ResidueField R)
+  (hb : NewProof.Diagonal.LevelBounds k ⟨0, ⋯⟩ b c w) (hw : 2 ≤ w) (hbc : b + c ≤ w - 1) (hh : 3 * w ≤ h) (hm : h ≤ m)
+  (hpow : w = p ^ l) (q : NewProof.Number.Norm ρ (B.determinant d A) Q s e) (div : e ∣ s)
+  (P : (NewProof.Selmer.Number.places u v).group S →* GL (Fin n) (NewProof.Graded.trunc (IsLocalRing.maximalIdeal R) m))
+  (lc : IsLocallyConstant ⇑P)
+  (hr :
+    ∀ (g : Gal(Ω/K)),
+      (Matrix.GeneralLinearGroup.map (NewProof.Graded.res (IsLocalRing.maximalIdeal R) ⋯))
+          (P (((NewProof.Selmer.Number.places u v).proj S) g)) =
+        ρ g)
+  (hd :
+    ∀ (g : Gal(Ω/K)),
+      Matrix.GeneralLinearGroup.det (P (((NewProof.Selmer.Number.places u v).proj S) g)) =
+        (Units.map ↑(NewProof.Graded.proj (IsLocalRing.maximalIdeal R) m)) ((B.determinant d A) g))
+  (marks : B.AtMarks A Z ⋯ (P.comp ((NewProof.Selmer.Number.places u v).proj S))) (basis : Fin n → GL (Fin n) R)
+  (targets :
+    NewProof.Mixed.ChosenTargets basis (M.sites Ω) S (P.comp ((NewProof.Selmer.Number.places u v).proj S))
+      (B.determinant d A) Z.diagonal B.zeta)
+  (avoid : Finset (NewProof.Local.Place K)) :
+  ∃ S&#x27;,
+    ∃ (inc : S ⊆ S&#x27;),
+      ∃ C,
+        have A&#x27; := C.comp ((NewProof.Selmer.Number.places u v).proj S&#x27;);
+        have δ := B.determinant d A;
+        IsLocallyConstant ⇑C ∧
+          NewProof.Mixed.Agree ⋯ ⋯ (P.comp ((NewProof.Selmer.Number.places u v).forget inc)) C ∧
+            (∀ (g : Gal(Ω/K)),
+                (Matrix.GeneralLinearGroup.map (NewProof.Graded.res (IsLocalRing.maximalIdeal R) ⋯)) (A&#x27; g) = ρ g) ∧
+              (∀ (g : Gal(Ω/K)),
+                  Matrix.GeneralLinearGroup.det (A&#x27; g) =
+                    (Units.map ↑(NewProof.Graded.proj (IsLocalRing.maximalIdeal R) (m + 1))) (δ g)) ∧
+                (∀ (x : ↥S),
+                    ∃ V,
+                      NewProof.Mixed.LocalLift ((M.sites Ω).decomp (targets.atPrime x)) A&#x27; δ V ∧
+                        NewProof.Mixed.OldChangeIn basis (M.sites Ω) (targets.atPrime x) (IsLocalRing.maximalIdeal R)
+                          (m - w + 1) Z.diagonal B.zeta (targets.rep x) V) ∧
+                  ∀ q&#x27; ∈ S&#x27;,
+                    q&#x27; ∉ S →
+                      q&#x27; ∉ avoid ∧
+                        ∃ b_1,
+                          (M.sites Ω).prime b_1 = q&#x27; ∧
+                            (M.sites Ω).Split (ρ.ker ⊓ δ.ker) b_1 ∧
+                              ∃ T,
+                                NewProof.Mixed.NewAt (M.sites Ω) b_1 T A&#x27; δ (m - w + 1) m s ⋯ (f ↑Q)
+                                  (GlobalProof.FF.FrobFamily.t n f)</pre></details></div></article>
+<article class="entry" id="r9.1"><div><h3>Lemma 9.1</h3><a href="GlobalFieldLifting.pdf#page=32">p. 32</a><small> · TeX 2490</small></div><div><details id="NewProof.Local.lemma_9_1"><summary><code>NewProof.Local.lemma_9_1</code></summary><p class="path">src/NewProof/LocalGivenBall.lean</p><pre>NewProof.Local.lemma_9_1 {R E ι β u : Type} [CommRing R] [TopologicalSpace R] [IsTopologicalRing R] [Fintype ι]
+  [DecidableEq ι] [NontriviallyNormedField E] {π : R} {j : R →+* E}
+  [IsAdicComplete (LiftingAudit.principalAdicIdeal π) R] [IsDomain R] [IsDiscreteValuationRing R] [Fintype β]
+  [Fintype u] [IsUltrametricDist E] [CompleteSpace E] [ProperSpace E] {G : Type} [Group G] [TopologicalSpace G]
+  [IsTopologicalGroup G] {gen : β → G} (h : NewProof.Local.IntegralBall j π)
+  (had : IsAdic (LiftingAudit.principalAdicIdeal π)) (hd : (Subgroup.closure (Set.range gen)).topologicalClosure = ⊤)
+  (σ : (u → E) → G →* GL ι R) (w : ℕ)
+  (ha : AnalyticAt E (fun x =&gt; NewProof.Local.entriesOf j (NewProof.Local.values gen (σ x))) 0)
+  (hi : Function.Injective ⇑(fderiv E (fun x =&gt; NewProof.Local.entriesOf j (NewProof.Local.values gen (σ x))) 0))
+  (hr :
+    ∀ᶠ (x : u → E) in nhds 0,
+      Continuous ⇑(σ x) ∧
+        (∀ (g : G), Matrix.GeneralLinearGroup.det ((σ x) g) = Matrix.GeneralLinearGroup.det ((σ 0) g)) ∧
+          NewProof.Local.Conjugations j (⇑(σ x) ∘ gen)
+            (fderiv E (fun y =&gt; NewProof.Local.entriesOf j (NewProof.Local.values gen (σ y))) x)) :
+  ∃ d, w ≤ d ∧ ∃ s &gt; 0, ∃ U, U.members = σ &#x27;&#x27; Metric.closedBall 0 s</pre></details><details id="NewProof.Local.lemma_9_1_uniform"><summary><code>NewProof.Local.lemma_9_1_uniform</code></summary><p class="path">src/NewProof/LocalGivenBall.lean</p><pre>NewProof.Local.lemma_9_1_uniform {R E ι β u : Type} [CommRing R] [TopologicalSpace R] [IsTopologicalRing R] [Fintype ι]
+  [DecidableEq ι] [NontriviallyNormedField E] {π : R} {j : R →+* E}
+  [IsAdicComplete (LiftingAudit.principalAdicIdeal π) R] [IsDomain R] [IsDiscreteValuationRing R] [Fintype β]
+  [Fintype u] [IsUltrametricDist E] [CompleteSpace E] {X : Type} [NormedAddCommGroup X] [NormedSpace E X]
+  [ProperSpace X] (h : NewProof.Local.IntegralBall j π) (had : IsAdic (LiftingAudit.principalAdicIdeal π))
+  (e : (u → E) →ₗᵢ[E] X) {F : X → NewProof.Local.Coords β ι → E} {S : Set X} (hS : IsCompact S)
+  (ha : ∀ p ∈ S, AnalyticAt E F p) (hi : ∀ p ∈ S, Function.Injective ⇑(NewProof.Local.along F e p)) (w : ℕ) {m : ℝ}
+  (hm : 0 &lt; m) :
+  ∃ d,
+    w ≤ d ∧
+      ∀ p ∈ S,
+        ∀ {G : Type} [inst : Group G] [inst_1 : TopologicalSpace G] [inst_2 : IsTopologicalGroup G] {gen : β → G}
+          (σ : (u → E) → G →* GL ι R),
+          (Subgroup.closure (Set.range gen)).topologicalClosure = ⊤ →
+            (∀ (x : u → E),
+                ‖x‖ ≤ m →
+                  NewProof.Local.ParamAt j gen (σ 0) (F ∘ NewProof.Local.slice e p)
+                    (NewProof.Local.along F e ∘ NewProof.Local.slice e p) x (σ x)) →
+              ∃ s &gt; 0, s ≤ m ∧ ∃ U, U.members = σ &#x27;&#x27; Metric.closedBall 0 s</pre></details></div></article>
+<article class="entry" id="r9.2"><div><h3>Lemma 9.2</h3><a href="GlobalFieldLifting.pdf#page=32">p. 32</a><small> · TeX 2554</small></div><div><details id="GlobalProof.FF.lemma_9_2_curve"><summary><code>GlobalProof.FF.lemma_9_2_curve</code></summary><p class="path">src/GlobalProof/InertiaFamily.lean</p><pre>GlobalProof.FF.lemma_9_2_curve {K R ι : Type} [Field K] [CommRing R] [IsDomain R] [IsDiscreteValuationRing R]
+  [CharZero R] [TopologicalSpace R] [IsTopologicalRing R] [T2Space R] [Finite (IsLocalRing.ResidueField R)]
+  [IsAdicComplete (IsLocalRing.maximalIdeal R) R] [Fintype ι] [DecidableEq ι] [Nonempty ι] {π : R} (F : Type) [Field F]
+  [Finite F] [Algebra (RatFunc F) K] [FunctionField F K] (a : GlobalProof.FF.Point K) (hp : Irreducible π)
+  (hi : IsAdic (IsLocalRing.maximalIdeal R)) (w : ℕ)
+  (A :
+    ↥(GroundTheory.LocalField.inertiaGroup (GlobalProof.FF.actualModel F a).F (GlobalProof.FF.actualModel F a).E) →
+      GL ι R) :
+  ∃ d,
+    w ≤ d ∧
+      ∀
+        (σ :
+          ((GlobalProof.FF.actualModel F a).E ≃ₐ[(GlobalProof.FF.actualModel F a).F]
+              (GlobalProof.FF.actualModel F a).E) →*
+            GL ι R),
+        Continuous ⇑σ →
+          (∃ U,
+              ∀
+                (i :
+                  ↥(GroundTheory.LocalField.inertiaGroup (GlobalProof.FF.actualModel F a).F
+                      (GlobalProof.FF.actualModel F a).E)),
+                σ ↑i = U * A i * U⁻¹) →
+            Nonempty (NewProof.Local.Family π w d (Fintype.card ι ^ 2 - 1) σ)</pre></details><details id="GlobalProof.FF.lemma_9_2_decomposition"><summary><code>GlobalProof.FF.lemma_9_2_decomposition</code></summary><p class="path">src/GlobalProof/InertiaFamily.lean</p><pre>GlobalProof.FF.lemma_9_2_decomposition {K R ι : Type} [Field K] [CommRing R] [IsDomain R] [IsDiscreteValuationRing R]
+  [CharZero R] [TopologicalSpace R] [IsTopologicalRing R] [T2Space R] [Finite (IsLocalRing.ResidueField R)]
+  [IsAdicComplete (IsLocalRing.maximalIdeal R) R] [Fintype ι] [DecidableEq ι] [Nonempty ι] {π : R}
+  (M : GlobalProof.FF.Frame K) (a : GlobalProof.FF.Point K) (hp : Irreducible π)
+  (hi : IsAdic (IsLocalRing.maximalIdeal R)) (w : ℕ) (A : ↥(GlobalProof.FF.I a) → GL ι R) :
+  ∃ d,
+    w ≤ d ∧
+      ∀ (σ : ↥(GlobalProof.FF.D a) →* GL ι R),
+        Continuous ⇑σ →
+          (∃ U, ∀ (i : ↥(GlobalProof.FF.I a)), σ ↑i = U * A i * U⁻¹) →
+            Nonempty (NewProof.Local.Family π w d (Fintype.card ι ^ 2 - 1) σ)</pre></details><details id="GlobalProof.FF.originals_uniform"><summary><code>GlobalProof.FF.originals_uniform</code></summary><p class="path">src/GlobalProof/Families.lean</p><pre>GlobalProof.FF.originals_uniform {K : Type} [Field K] {h : ℕ} {ι R : Type} [Fintype ι] [DecidableEq ι] [CommRing R]
+  [IsDomain R] [IsDiscreteValuationRing R] [TopologicalSpace R] [IsTopologicalRing R] {π : R}
+  {M : GlobalProof.FF.Frame K} [CharZero R] [T2Space R] [Finite (IsLocalRing.ResidueField R)]
+  [IsAdicComplete (IsLocalRing.maximalIdeal R) R] [Nonempty ι] {S₀ : Finset (GlobalProof.FinPrime K)}
+  {P₀ : Gal(AlgebraicClosure K/K) →* GL ι (NewProof.Graded.trunc (IsLocalRing.maximalIdeal R) h)}
+  {δ : Gal(AlgebraicClosure K/K) →* Rˣ} {mark : ι → GlobalProof.FF.Branch K} {z : Rˣ}
+  (Y : NewProof.Mixed.Selection M.sites S₀ P₀ δ mark z fun x x_1 =&gt; True) (hp : Irreducible π)
+  (hi : IsAdic (IsLocalRing.maximalIdeal R)) (w : ℕ) :
+  ∃ u,
+    ∀ (b : GlobalProof.FF.Branch K) (σ : ↥(M.sites.decomp b) →* GL ι R),
+      NewProof.Mixed.InitialClass M.sites S₀ P₀ δ mark z (fun x x_1 =&gt; True) Y b σ →
+        ∃ d ≤ u, Nonempty (NewProof.Local.Family π w d (Fintype.card ι ^ 2 - 1) σ)</pre></details><details id="GlobalProof.FF.marked_uniform"><summary><code>GlobalProof.FF.marked_uniform</code></summary><p class="path">src/GlobalProof/Families.lean</p><pre>GlobalProof.FF.marked_uniform {K : Type} [Field K] {p h : ℕ} {ι R : Type} [Fintype ι] [DecidableEq ι] [CommRing R]
+  [IsDomain R] [IsDiscreteValuationRing R] [TopologicalSpace R] [IsTopologicalRing R] {π : R}
+  {Sa : Finset (GlobalProof.FinPrime K)} {M : GlobalProof.FF.Frame K} [CharZero R] [T2Space R]
+  [Finite (IsLocalRing.ResidueField R)] [IsAdicComplete (IsLocalRing.maximalIdeal R) R] [Nonempty ι]
+  {S₀ : Finset (GlobalProof.FinPrime K)}
+  {P₀ : Gal(AlgebraicClosure K/K) →* GL ι (NewProof.Graded.trunc (IsLocalRing.maximalIdeal R) h)}
+  {δ : Gal(AlgebraicClosure K/K) →* Rˣ} {mark : ι → GlobalProof.FF.Branch K} {z : Rˣ} [Fact (Nat.Prime p)]
+  [CharP (IsLocalRing.ResidueField R) p] [Module (ZMod p) (R ⧸ IsLocalRing.maximalIdeal R)]
+  {ρ : Gal(AlgebraicClosure K/K) →* GL ι (IsLocalRing.ResidueField R)} {hh : 2 ≤ h}
+  (Z : NewProof.Mixed.Anchor M.sites Sa S₀ p π hh ρ δ P₀ mark z fun x x_1 =&gt; True) (c : GlobalProof.FF.Cross K p)
+  (hp : Irreducible π) (hi : IsAdic (IsLocalRing.maximalIdeal R)) (w : ℕ) :
+  ∃ u,
+    ∀ (l : ι) (σ : ↥(M.sites.decomp (mark l)) →* GL ι R),
+      Continuous ⇑σ →
+        (∀ (g : ↥(M.sites.decomp (mark l))), (Matrix.GeneralLinearGroup.map (IsLocalRing.residue R)) (σ g) = ρ ↑g) →
+          NewProof.Mixed.DiagonalTarget M.sites (mark l) (IsLocalRing.maximalIdeal R) l z σ →
+            ∃ d ≤ u, Nonempty (NewProof.Local.Family π w d (Fintype.card ι ^ 2 - 1) σ)</pre></details><details id="NewProof.Local.lemma_9_2_away"><summary><code>NewProof.Local.lemma_9_2_away</code></summary><p class="path">src/NewProof/LocalPlaceFamily.lean</p><pre>NewProof.Local.lemma_9_2_away {K R ι : Type} [Field K] [NumberField K] [CommRing R] [IsDomain R]
+  [IsDiscreteValuationRing R] [TopologicalSpace R] [Fintype ι] [DecidableEq ι] {π : R} [CharZero R]
+  [IsTopologicalRing R] [Nonempty ι] [T2Space R] [Finite (IsLocalRing.ResidueField R)]
+  [IsAdicComplete (IsLocalRing.maximalIdeal R) R] (v : NewProof.Local.FinPlace K) (hp : Irreducible π)
+  (hi : IsAdic (IsLocalRing.maximalIdeal R)) (w : ℕ) (A : ↥(NewProof.Local.finInertia v) → GL ι R) :
+  ∃ d,
+    w ≤ d ∧
+      ∀ (σ : NewProof.Local.FinGroup v →* GL ι R),
+        Continuous ⇑σ →
+          (∃ U, ∀ (i : ↥(NewProof.Local.finInertia v)), σ ↑i = U * A i * U⁻¹) →
+            Nonempty (NewProof.Local.Family π w d (Fintype.card ι ^ 2 - 1) σ)</pre></details><details id="NewProof.Local.lemma_9_2_real"><summary><code>NewProof.Local.lemma_9_2_real</code></summary><p class="path">src/NewProof/LocalPlaceFamily.lean</p><pre>NewProof.Local.lemma_9_2_real {K R ι : Type} [Field K] [NumberField K] [CommRing R] [IsDomain R]
+  [IsDiscreteValuationRing R] [TopologicalSpace R] [Fintype ι] [DecidableEq ι] {π : R} [CharZero R]
+  [IsTopologicalRing R] (v : NumberField.InfinitePlace K) (hv : v.IsReal) (E : Type) [Field E] [Algebra R E]
+  [IsFractionRing R E] [CharZero E] (hp : Irreducible π) (w : ℕ) (hw : 0 &lt; w)
+  (σ : NewProof.Local.InfGroup v →* GL ι R) :
+  ∃ c b s,
+    c ≠ 1 ∧
+      (∀ (g : NewProof.Local.InfGroup v), g = 1 ∨ g = c) ∧
+        (∀ (i : ι),
+            (↑((Matrix.GeneralLinearGroup.map (algebraMap R E)) (σ c))).mulVecLin (b i) =
+              (if s i = true then 1 else -1) • b i) ∧
+          ∃ d,
+            w ≤ d ∧
+              ∀ (C : GL ι R),
+                Nonempty
+                  (NewProof.Local.Family π w d
+                    (2 * Fintype.card { i // s i = true } * Fintype.card { i // s i = false })
+                    ((MulEquiv.toMonoidHom (MulAut.conj C)).comp σ))</pre></details><details id="NewProof.Local.lemma_9_2_complex"><summary><code>NewProof.Local.lemma_9_2_complex</code></summary><p class="path">src/NewProof/LocalPlaceFamily.lean</p><pre>NewProof.Local.lemma_9_2_complex {K R ι : Type} [Field K] [NumberField K] [CommRing R] [IsDomain R]
+  [IsDiscreteValuationRing R] [TopologicalSpace R] [Fintype ι] [DecidableEq ι] {π : R} (v : NumberField.InfinitePlace K)
+  (hv : v.IsComplex) (hp : Irreducible π) (w : ℕ) (σ : NewProof.Local.InfGroup v →* GL ι R) (C : GL ι R) :
+  Nonempty (NewProof.Local.Family π w w 0 ((MulEquiv.toMonoidHom (MulAut.conj C)).comp σ))</pre></details></div></article>
+<article class="entry" id="r9.3"><div><h3>Lemma 9.3</h3><a href="GlobalFieldLifting.pdf#page=34">p. 34</a><small> · TeX 2668</small></div><div><details id="GlobalProof.FF.TameBounds.lemma_9_3_given"><summary><code>GlobalProof.FF.TameBounds.lemma_9_3_given</code></summary><p class="path">src/GlobalProof/FrobFamilyApplication.lean</p><pre>GlobalProof.FF.TameBounds.lemma_9_3_given {I G R : Type} [Fintype I] [DecidableEq I] [Group G] [TopologicalSpace G]
+  [CommRing R] [TopologicalSpace R] {π y : R} {p q w s : ℕ} {i j : I} {x : I → Rˣ} {φ τ : G} {P : Subgroup G}
+  [IsDomain R] [IsDiscreteValuationRing R] [IsTopologicalGroup G] [IsTopologicalRing R]
+  [Finite (IsLocalRing.ResidueField R)] [IsAdicComplete (LiftingAudit.principalAdicIdeal π) R] [P.Normal]
+  (u : NewProof.Local.PrimaryTame P φ τ p q) (hπ : Irreducible π) (hi : IsAdic (LiftingAudit.principalAdicIdeal π))
+  (hp : ↑p ∈ IsLocalRing.maximalIdeal R) (hw : 0 &lt; w) (hs : w ≤ s) (h : i ≠ j) (hd : ∏ k, x k = 1)
+  (hr : ↑(x i) = ↑q * ↑(x j)) (hx : GlobalProof.FF.TameBounds.Separated s x) (hy : y ∈ IsLocalRing.maximalIdeal R)
+  (σ : G →* GL I R) (hc : Continuous ⇑σ) (hk : P ≤ σ.ker) (hf : σ φ = NewProof.AuxTame.X x)
+  (ht : σ τ = NewProof.AuxTame.Y h y) :
+  NewProof.Local.TameOutput P φ τ π w (s + GlobalProof.FF.TameBounds.maxGap R (Fintype.card I)) h x y σ</pre></details><details id="GlobalProof.FF.TameBounds.lemma_9_3_curve"><summary><code>GlobalProof.FF.TameBounds.lemma_9_3_curve</code></summary><p class="path">src/GlobalProof/FrobFamilyApplication.lean</p><pre>GlobalProof.FF.TameBounds.lemma_9_3_curve {I R : Type} [Fintype I] [DecidableEq I] [CommRing R] [TopologicalSpace R]
+  {π y : R} {p w s : ℕ} {i j : I} {x : I → Rˣ} [IsDomain R] [IsDiscreteValuationRing R] [IsTopologicalRing R]
+  [Finite (IsLocalRing.ResidueField R)] [IsAdicComplete (LiftingAudit.principalAdicIdeal π) R] {K : Type} [Field K]
+  (M : GlobalProof.FF.Frame K) (b : GlobalProof.FF.Branch K) (hπ : Irreducible π)
+  (hi : IsAdic (LiftingAudit.principalAdicIdeal π)) (hp : ↑p ∈ IsLocalRing.maximalIdeal R) (hw : 0 &lt; w) (hs : w ≤ s)
+  (h : i ≠ j) (hd : ∏ k, x k = 1) (hr : ↑(x i) = ↑(GlobalProof.FF.norm b.1.v) * ↑(x j))
+  (hx : GlobalProof.FF.TameBounds.Separated s x) (hy : y ∈ IsLocalRing.maximalIdeal R) :
+  ∃ σ,
+    NewProof.Local.TameOutput (NewProof.Selmer.Primary.kernel (M.tame b.1) p) (M.shiftFrob b.1 b.2) (M.τ b.1) π w
+      (s + GlobalProof.FF.TameBounds.maxGap R (Fintype.card I)) h x y σ</pre></details><details id="GlobalProof.FF.TameBounds.lemma_9_3_number"><summary><code>GlobalProof.FF.TameBounds.lemma_9_3_number</code></summary><p class="path">src/GlobalProof/FrobFamilyApplication.lean</p><pre>GlobalProof.FF.TameBounds.lemma_9_3_number {I R : Type} [Fintype I] [DecidableEq I] [CommRing R] [TopologicalSpace R]
+  {π : R} [IsDomain R] [IsDiscreteValuationRing R] [IsTopologicalRing R] [Finite (IsLocalRing.ResidueField R)]
+  [IsAdicComplete (LiftingAudit.principalAdicIdeal π) R] (K : Type) [Field K] [NumberField K] (p : ℕ)
+  [Fact (Nat.Prime p)] (hπ : Irreducible π) (hi : IsAdic (LiftingAudit.principalAdicIdeal π))
+  (hp : ↑p ∈ IsLocalRing.maximalIdeal R) :
+  ∃ M D,
+    ∀ (v : NewProof.Local.FinPlace K) (hv : ¬NewProof.Local.Above p v)
+      (a : NewProof.Local.FinEmbedding (AlgebraicClosure K) v) (z : ℤ) (w s : ℕ),
+      0 &lt; w →
+        w ≤ s →
+          ∀ {i j : I} (h : i ≠ j) (x : I → Rˣ) (y : R),
+            ∏ k, x k = 1 →
+              ↑(x i) = ↑(NewProof.Local.placeNorm (Sum.inl v)) * ↑(x j) →
+                GlobalProof.FF.TameBounds.Separated s x →
+                  y ∈ IsLocalRing.maximalIdeal R →
+                    ∃ σ₀,
+                      NewProof.Local.TameOutput (NewProof.Selmer.Primary.kernel (D v hv (NewProof.Local.origin v a)) p)
+                        (M.frob v a z) (M.tame v a) π w (s + GlobalProof.FF.TameBounds.maxGap R (Fintype.card I)) h x y
+                        σ₀</pre></details></div></article>
+<article class="entry" id="r9.4"><div><h3>Proposition 9.4</h3><a href="GlobalFieldLifting.pdf#page=35">p. 35</a><small> · TeX 2723</small></div><div><details id="GlobalProof.FF.proposition_9_4_at_completions"><summary><code>GlobalProof.FF.proposition_9_4_at_completions</code></summary><p class="path">src/GlobalProof/ProgressionCurve.lean</p><pre>GlobalProof.FF.proposition_9_4_at_completions {K k : Type} [Field K] [Field k] [Finite k] {p n : ℕ} [Fact (Nat.Prime p)]
+  [CharP k p] {ρ : Gal(AlgebraicClosure K/K) →* GL (Fin n) k} [TopologicalSpace k] [DiscreteTopology k] (F : Type)
+  [Field F] [Finite F] [Algebra (RatFunc F) K] [FunctionField F K] (hne : ringChar K ≠ p)
+  (cheb : GlobalProof.FF.Rosen913A K) (du : GlobalProof.FF.DualityAtCompletions F hne) (hn : 2 ≤ n)
+  (hc : Continuous ⇑ρ) :
+  ∃ L,
+    ∃ (x : Finite ↥L),
+      ∃ E x_1,
+        ∃ (_ : CharZero E),
+          ∃ x_3,
+            ∃ (x_4 : Module.Finite (LiftingAudit.wittBaseField p ↥L) E),
+              ∃ r z V δ,
+                3 ≤ r + 1 ∧
+                  IsPrimitiveRoot V.ζ (p ^ (r + 1)) ∧
+                    ↑V.π = V.ζ - 1 ∧
+                      LiftingCharZero.PadicFixedDeterminant.ultrametricIntegralRing433
+                            (LiftingAudit.WittFiniteSpectralCarrier433 p (↥L) E) =
+                          (WittVector p ↥L)[V.ζ].toSubring ∧
+                        Continuous ⇑δ ∧
+                          Finite ↥δ.range ∧
+                            (∀ (g : Gal(AlgebraicClosure K/K)),
+                                (Units.map
+                                      ↑(IsLocalRing.residue
+                                          ↥(LiftingCharZero.PadicFixedDeterminant.ultrametricIntegralRing433
+                                              (LiftingAudit.WittFiniteSpectralCarrier433 p (↥L) E))))
+                                    (δ g) =
+                                  Matrix.GeneralLinearGroup.det ((V.residual (algebraMap k ↥L) ρ) g)) ∧
+                              GlobalProof.FF.ApproximationsAtCompletions F p V.π (V.residual (algebraMap k ↥L) ρ) δ</pre></details><details id="GlobalProof.FF.at_completions_iff"><summary><code>GlobalProof.FF.at_completions_iff</code></summary><p class="path">src/GlobalProof/ExactPrimes.lean</p><pre>GlobalProof.FF.at_completions_iff {K : Type} [Field K] (F : Type) [Field F] [Finite F] [Algebra (RatFunc F) K]
+  [FunctionField F K] {p n : ℕ} [Fact (Nat.Prime p)] {R : Type} [CommRing R] [IsDomain R] [IsDiscreteValuationRing R]
+  [TopologicalSpace R] {π : R} {ρ : Gal(AlgebraicClosure K/K) →* GL (Fin n) (IsLocalRing.ResidueField R)}
+  {χ : Gal(AlgebraicClosure K/K) →* Rˣ} [IsTopologicalRing R] (M : GlobalProof.FF.Frame K) (hp : Irreducible π)
+  (hi : IsAdic (IsLocalRing.maximalIdeal R)) :
+  GlobalProof.FF.FiniteApproximations p M π ρ χ ↔ GlobalProof.FF.ApproximationsAtCompletions F p π ρ χ</pre></details><details id="GlobalProof.FF.proposition_9_4_exact_interval"><summary><code>GlobalProof.FF.proposition_9_4_exact_interval</code></summary><p class="path">src/GlobalProof/ProgressionSeed.lean</p><pre>GlobalProof.FF.proposition_9_4_exact_interval {K : Type} [Field K] {p n : ℕ} [Fact (Nat.Prime p)] {k : Type} [Field k]
+  [Finite k] [CharP k p] {M : GlobalProof.FF.Frame K} {ρ : Gal(AlgebraicClosure K/K) →* GL (Fin n) k}
+  [TopologicalSpace k] [DiscreteTopology k] (F₀ : Type) [Field F₀] [Finite F₀] [Algebra (RatFunc F₀) K]
+  [FunctionField F₀ K] (hne : ringChar K ≠ p) (ch : GlobalProof.FF.Rosen913A K)
+  (ar : GlobalProof.FF.Scalar.Arithmetic M p) (hn : 2 ≤ n) (hc : Continuous ⇑ρ) :
+  ∃ L,
+    ∃ (x : Finite ↥L),
+      ∃ E x_1,
+        ∃ (_ : CharZero E),
+          ∃ x_3,
+            ∃ (x_4 : Module.Finite (LiftingAudit.wittBaseField p ↥L) E),
+              ∃ r z V δ,
+                n ^ 2 &lt; Nat.card ↥L ∧
+                  3 ≤ r + 1 ∧
+                    IsPrimitiveRoot V.ζ (p ^ (r + 1)) ∧
+                      ↑V.π = V.ζ - 1 ∧
+                        LiftingCharZero.PadicFixedDeterminant.ultrametricIntegralRing433
+                              (LiftingAudit.WittFiniteSpectralCarrier433 p (↥L) E) =
+                            (WittVector p ↥L)[V.ζ].toSubring ∧
+                          Continuous ⇑δ ∧
+                            Finite ↥δ.range ∧
+                              (∀ (g : Gal(AlgebraicClosure K/K)),
+                                  (Units.map
+                                        ↑(IsLocalRing.residue
+                                            ↥(LiftingCharZero.PadicFixedDeterminant.ultrametricIntegralRing433
+                                                (LiftingAudit.WittFiniteSpectralCarrier433 p (↥L) E))))
+                                      (δ g) =
+                                    Matrix.GeneralLinearGroup.det ((V.residual (algebraMap k ↥L) ρ) g)) ∧
+                                GlobalProof.FF.FiniteApproximations p M V.π (V.residual (algebraMap k ↥L) ρ) δ</pre></details><details id="NewProof.Number.proposition_9_4_exact_interval"><summary><code>NewProof.Number.proposition_9_4_exact_interval</code></summary><p class="path">src/GlobalProof/ProgressionNumber.lean</p><pre>NewProof.Number.proposition_9_4_exact_interval {K : Type} [Field K] [NumberField K] {p n : ℕ} [Fact (Nat.Prime p)]
+  {k : Type} [Field k] [Finite k] [CharP k p] [TopologicalSpace k] [DiscreteTopology k]
+  {ρ : Gal(AlgebraicClosure K/K) →* GL (Fin n) k} (hn : 2 ≤ n) (hc : Continuous ⇑ρ) (bip : NewProof.Framed.BIP)
+  (pt : NewProof.Temporary.ArithmeticTheorems K (AlgebraicClosure K) p) :
+  ∃ L,
+    ∃ (x : Finite ↥L),
+      ∃ E x_1,
+        ∃ (_ : CharZero E),
+          ∃ x_3,
+            ∃ (x_4 : Module.Finite (LiftingAudit.wittBaseField p ↥L) E),
+              ∃ r z V δ,
+                n ^ 2 &lt; Nat.card ↥L ∧
+                  3 ≤ r + 1 ∧
+                    IsPrimitiveRoot V.ζ (p ^ (r + 1)) ∧
+                      ↑V.π = V.ζ - 1 ∧
+                        LiftingCharZero.PadicFixedDeterminant.ultrametricIntegralRing433
+                              (LiftingAudit.WittFiniteSpectralCarrier433 p (↥L) E) =
+                            (WittVector p ↥L)[V.ζ].toSubring ∧
+                          Continuous ⇑δ ∧
+                            Finite ↥δ.range ∧
+                              (∀ (g : Gal(AlgebraicClosure K/K)),
+                                  (Units.map
+                                        ↑(IsLocalRing.residue
+                                            ↥(LiftingCharZero.PadicFixedDeterminant.ultrametricIntegralRing433
+                                                (LiftingAudit.WittFiniteSpectralCarrier433 p (↥L) E))))
+                                      (δ g) =
+                                    Matrix.GeneralLinearGroup.det ((V.residual (algebraMap k ↥L) ρ) g)) ∧
+                                ∀
+                                  (j :
+                                    (v : NewProof.Local.FinPlace K) →
+                                      NewProof.Local.FinEmbedding (AlgebraicClosure K) v)
+                                  (t :
+                                    (w : NumberField.InfinitePlace K) →
+                                      NewProof.Local.InfEmbedding (AlgebraicClosure K) w)
+                                  (M : NewProof.Local.Orientation K),
+                                  NewProof.Number.FiniteApproximations j t p M V.π (V.residual (algebraMap k ↥L) ρ) δ</pre></details><details id="GlobalProof.FF.proposition_9_4_exact"><summary><code>GlobalProof.FF.proposition_9_4_exact</code></summary><p class="path">src/GlobalProof/Exact.lean</p><pre>GlobalProof.FF.proposition_9_4_exact {K : Type} [Field K] {p n : ℕ} [Fact (Nat.Prime p)] {k : Type} [Field k] [Finite k]
+  [CharP k p] {M : GlobalProof.FF.Frame K} {ρ : Gal(AlgebraicClosure K/K) →* GL (Fin n) k} [TopologicalSpace k]
+  [DiscreteTopology k] (F₀ : Type) [Field F₀] [Finite F₀] [Algebra (RatFunc F₀) K] [FunctionField F₀ K]
+  (hne : ringChar K ≠ p) (ch : GlobalProof.FF.Rosen913A K) (ar : GlobalProof.FF.Scalar.Arithmetic M p) (hn : 2 ≤ n)
+  (hc : Continuous ⇑ρ) :
+  ∃ L,
+    ∃ (x : Finite ↥L),
+      ∃ E x_1,
+        ∃ (_ : CharZero E),
+          ∃ x_3,
+            ∃ (x_4 : Module.Finite (LiftingAudit.wittBaseField p ↥L) E),
+              ∃ r z V δ,
+                n ^ 2 &lt; Nat.card ↥L ∧
+                  3 ≤ r + 1 ∧
+                    IsPrimitiveRoot V.ζ (p ^ (r + 1)) ∧
+                      ↑V.π = V.ζ - 1 ∧
+                        LiftingCharZero.PadicFixedDeterminant.ultrametricIntegralRing433
+                              (LiftingAudit.WittFiniteSpectralCarrier433 p (↥L) E) =
+                            (WittVector p ↥L)[V.ζ].toSubring ∧
+                          Continuous ⇑δ ∧
+                            Finite ↥δ.range ∧
+                              (∀ (g : Gal(AlgebraicClosure K/K)),
+                                  (Units.map
+                                        ↑(IsLocalRing.residue
+                                            ↥(LiftingCharZero.PadicFixedDeterminant.ultrametricIntegralRing433
+                                                (LiftingAudit.WittFiniteSpectralCarrier433 p (↥L) E))))
+                                      (δ g) =
+                                    Matrix.GeneralLinearGroup.det ((V.residual (algebraMap k ↥L) ρ) g)) ∧
+                                GlobalProof.FF.FiniteApproximations p M V.π (V.residual (algebraMap k ↥L) ρ) δ</pre></details><details id="GlobalProof.FF.uniform_iff"><summary><code>GlobalProof.FF.uniform_iff</code></summary><p class="path">src/GlobalProof/UniformQuotient.lean</p><pre>GlobalProof.FF.uniform_iff {K : Type} [Field K] {M : GlobalProof.FF.Frame K} {p n : ℕ} [Fact (Nat.Prime p)] {R : Type}
+  [CommRing R] [IsDomain R] [IsDiscreteValuationRing R] [TopologicalSpace R] {π : R}
+  {ρ : Gal(AlgebraicClosure K/K) →* GL (Fin n) (IsLocalRing.ResidueField R)} {χ : Gal(AlgebraicClosure K/K) →* Rˣ} :
+  GlobalProof.FF.Uniform p M π ρ χ ↔ GlobalProof.FF.FiniteApproximations p M π ρ χ</pre></details><details id="NewProof.Number.proposition_9_4_exact"><summary><code>NewProof.Number.proposition_9_4_exact</code></summary><p class="path">src/NewProof/ExactPropositions.lean</p><pre>NewProof.Number.proposition_9_4_exact {K : Type} [Field K] [NumberField K] {p n : ℕ} [Fact (Nat.Prime p)] {k : Type}
+  [Field k] [Finite k] [CharP k p] [TopologicalSpace k] [DiscreteTopology k]
+  {ρ : Gal(AlgebraicClosure K/K) →* GL (Fin n) k} (hn : 2 ≤ n) (hc : Continuous ⇑ρ) (bip : NewProof.Framed.BIP)
+  (pt : NewProof.Temporary.ArithmeticTheorems K (AlgebraicClosure K) p) :
+  ∃ L,
+    ∃ (x : Finite ↥L),
+      ∃ E x_1,
+        ∃ (_ : CharZero E),
+          ∃ x_3,
+            ∃ (x_4 : Module.Finite (LiftingAudit.wittBaseField p ↥L) E),
+              ∃ r z V δ,
+                n ^ 2 &lt; Nat.card ↥L ∧
+                  3 ≤ r + 1 ∧
+                    IsPrimitiveRoot V.ζ (p ^ (r + 1)) ∧
+                      ↑V.π = V.ζ - 1 ∧
+                        LiftingCharZero.PadicFixedDeterminant.ultrametricIntegralRing433
+                              (LiftingAudit.WittFiniteSpectralCarrier433 p (↥L) E) =
+                            (WittVector p ↥L)[V.ζ].toSubring ∧
+                          Continuous ⇑δ ∧
+                            Finite ↥δ.range ∧
+                              (∀ (g : Gal(AlgebraicClosure K/K)),
+                                  (Units.map
+                                        ↑(IsLocalRing.residue
+                                            ↥(LiftingCharZero.PadicFixedDeterminant.ultrametricIntegralRing433
+                                                (LiftingAudit.WittFiniteSpectralCarrier433 p (↥L) E))))
+                                      (δ g) =
+                                    Matrix.GeneralLinearGroup.det ((V.residual (algebraMap k ↥L) ρ) g)) ∧
+                                ∀
+                                  (j :
+                                    (v : NewProof.Local.FinPlace K) →
+                                      NewProof.Local.FinEmbedding (AlgebraicClosure K) v)
+                                  (t :
+                                    (w : NumberField.InfinitePlace K) →
+                                      NewProof.Local.InfEmbedding (AlgebraicClosure K) w)
+                                  (M : NewProof.Local.Orientation K),
+                                  NewProof.Number.FiniteApproximations j t p M V.π (V.residual (algebraMap k ↥L) ρ) δ</pre></details></div></article>
+<article class="entry" id="r10.1"><div><h3>Proposition 10.1</h3><a href="GlobalFieldLifting.pdf#page=35">p. 35</a><small> · TeX 2779</small></div><div><details id="GlobalProof.FF.proposition_10_1_at_completions"><summary><code>GlobalProof.FF.proposition_10_1_at_completions</code></summary><p class="path">src/GlobalProof/ProgressionCurve.lean</p><pre>GlobalProof.FF.proposition_10_1_at_completions {K : Type} [Field K] {p n : ℕ} [Fact (Nat.Prime p)] (F : Type) [Field F]
+  [Finite F] [Algebra (RatFunc F) K] [FunctionField F K] (hne : ringChar K ≠ p) (cheb : GlobalProof.FF.Rosen913A K)
+  (du : GlobalProof.FF.DualityAtCompletions F hne) {L E : Type} [Field L] [Finite L] [CharP L p] [Field E] [CharZero E]
+  [Algebra (LiftingAudit.wittBaseField p L) E] [Module.Finite (LiftingAudit.wittBaseField p L) E] {r : ℕ}
+  {z : AlgebraicClosure (LiftingAudit.wittBaseField p L)} (V : NewProof.Tower.Layer p r L z E) (hn : 2 ≤ n)
+  {A :
+    Gal(AlgebraicClosure K/K) →*
+      GL (Fin n)
+        (IsLocalRing.ResidueField
+          ↥(LiftingCharZero.PadicFixedDeterminant.ultrametricIntegralRing433
+              (LiftingAudit.WittFiniteSpectralCarrier433 p L E)))}
+  {δ :
+    Gal(AlgebraicClosure K/K) →*
+      (↥(LiftingCharZero.PadicFixedDeterminant.ultrametricIntegralRing433
+            (LiftingAudit.WittFiniteSpectralCarrier433 p L E)))ˣ} :
+  GlobalProof.FF.ApproximationsAtCompletions F p V.π A δ →
+    ∃ S U,
+      S.Nonempty ∧
+        (∀ v ∉ S, GlobalProof.Unramified A v) ∧
+          (∀ v ∉ S, GlobalProof.Unramified δ v) ∧
+            Continuous ⇑U ∧
+              (∀ (g : Gal(AlgebraicClosure K/K)),
+                  Matrix.GeneralLinearGroup.det (U (((GlobalProof.FF.places K).proj S) g)) = δ g) ∧
+                ∀ (g : Gal(AlgebraicClosure K/K)),
+                  (Matrix.GeneralLinearGroup.map
+                        (IsLocalRing.residue
+                          ↥(LiftingCharZero.PadicFixedDeterminant.ultrametricIntegralRing433
+                              (LiftingAudit.WittFiniteSpectralCarrier433 p L E))))
+                      (U (((GlobalProof.FF.places K).proj S) g)) =
+                    A g</pre></details><details id="NewProof.Number.proposition_10_1_exact_interval"><summary><code>NewProof.Number.proposition_10_1_exact_interval</code></summary><p class="path">src/GlobalProof/ProgressionNumber.lean</p><pre>NewProof.Number.proposition_10_1_exact_interval {K : Type} [Field K] [NumberField K] {p n : ℕ} [Fact (Nat.Prime p)]
+  {M : NewProof.Local.Orientation K}
+  (u : (v : NewProof.Local.FinPlace K) → NewProof.Local.FinEmbedding (AlgebraicClosure K) v)
+  (l : (w : NumberField.InfinitePlace K) → NewProof.Local.InfEmbedding (AlgebraicClosure K) w) {L E : Type} [Field L]
+  [Finite L] [CharP L p] [Field E] [CharZero E] [Algebra (LiftingAudit.wittBaseField p L) E]
+  [Module.Finite (LiftingAudit.wittBaseField p L) E] {r : ℕ} {z : AlgebraicClosure (LiftingAudit.wittBaseField p L)}
+  (V : NewProof.Tower.Layer p r L z E) (hn : 2 ≤ n) (laws : NewProof.Number.SelmerCompact u l p)
+  {A :
+    Gal(AlgebraicClosure K/K) →*
+      GL (Fin n)
+        (IsLocalRing.ResidueField
+          ↥(LiftingCharZero.PadicFixedDeterminant.ultrametricIntegralRing433
+              (LiftingAudit.WittFiniteSpectralCarrier433 p L E)))}
+  {δ :
+    Gal(AlgebraicClosure K/K) →*
+      (↥(LiftingCharZero.PadicFixedDeterminant.ultrametricIntegralRing433
+            (LiftingAudit.WittFiniteSpectralCarrier433 p L E)))ˣ} :
+  NewProof.Number.FiniteApproximations u l p M V.π A δ → NewProof.Number.FixedLift u l p M A δ</pre></details><details id="GlobalProof.FF.proposition_10_1_interval_exact"><summary><code>GlobalProof.FF.proposition_10_1_interval_exact</code></summary><p class="path">src/GlobalProof/IntervalCurve.lean</p><pre>GlobalProof.FF.proposition_10_1_interval_exact {K : Type} [Field K] {p n : ℕ} [Fact (Nat.Prime p)]
+  {M : GlobalProof.FF.Frame K} (F₀ : Type) [Field F₀] [Finite F₀] [Algebra (RatFunc F₀) K] [FunctionField F₀ K]
+  (hne : ringChar K ≠ p) (ch : GlobalProof.FF.Rosen913A K) (ar : GlobalProof.FF.Scalar.Arithmetic M p) {L E : Type}
+  [Field L] [Finite L] [CharP L p] [Field E] [CharZero E] [Algebra (LiftingAudit.wittBaseField p L) E]
+  [Module.Finite (LiftingAudit.wittBaseField p L) E] {r : ℕ} {z : AlgebraicClosure (LiftingAudit.wittBaseField p L)}
+  (V : NewProof.Tower.Layer p r L z E) (hn : 2 ≤ n)
+  {A :
+    Gal(AlgebraicClosure K/K) →*
+      GL (Fin n)
+        (IsLocalRing.ResidueField
+          ↥(LiftingCharZero.PadicFixedDeterminant.ultrametricIntegralRing433
+              (LiftingAudit.WittFiniteSpectralCarrier433 p L E)))}
+  {δ :
+    Gal(AlgebraicClosure K/K) →*
+      (↥(LiftingCharZero.PadicFixedDeterminant.ultrametricIntegralRing433
+            (LiftingAudit.WittFiniteSpectralCarrier433 p L E)))ˣ} :
+  GlobalProof.FF.FiniteApproximations p M V.π A δ → GlobalProof.FF.OnQuotient M A δ</pre></details><details id="NewProof.Number.proposition_10_1_interval_standard"><summary><code>NewProof.Number.proposition_10_1_interval_standard</code></summary><p class="path">src/GlobalProof/IntervalNumber.lean</p><pre>NewProof.Number.proposition_10_1_interval_standard {K : Type} [Field K] [NumberField K] {p n : ℕ} [Fact (Nat.Prime p)]
+  {M : NewProof.Local.Orientation K}
+  (u : (v : NewProof.Local.FinPlace K) → NewProof.Local.FinEmbedding (AlgebraicClosure K) v)
+  (l : (w : NumberField.InfinitePlace K) → NewProof.Local.InfEmbedding (AlgebraicClosure K) w) {L E : Type} [Field L]
+  [Finite L] [CharP L p] [Field E] [CharZero E] [Algebra (LiftingAudit.wittBaseField p L) E]
+  [Module.Finite (LiftingAudit.wittBaseField p L) E] {r : ℕ} {z : AlgebraicClosure (LiftingAudit.wittBaseField p L)}
+  (V : NewProof.Tower.Layer p r L z E) (hn : 2 ≤ n) (laws : NewProof.Number.SelmerCompact u l p)
+  {A :
+    Gal(AlgebraicClosure K/K) →*
+      GL (Fin n)
+        (IsLocalRing.ResidueField
+          ↥(LiftingCharZero.PadicFixedDeterminant.ultrametricIntegralRing433
+              (LiftingAudit.WittFiniteSpectralCarrier433 p L E)))}
+  {δ :
+    Gal(AlgebraicClosure K/K) →*
+      (↥(LiftingCharZero.PadicFixedDeterminant.ultrametricIntegralRing433
+            (LiftingAudit.WittFiniteSpectralCarrier433 p L E)))ˣ} :
+  NewProof.Number.Uniform u l p M V.π A δ → NewProof.Number.FixedLift u l p M A δ</pre></details><details id="GlobalProof.FF.proposition_10_1_exact"><summary><code>GlobalProof.FF.proposition_10_1_exact</code></summary><p class="path">src/GlobalProof/Exact.lean</p><pre>GlobalProof.FF.proposition_10_1_exact {K : Type} [Field K] {p n : ℕ} [Fact (Nat.Prime p)] {M : GlobalProof.FF.Frame K}
+  (F₀ : Type) [Field F₀] [Finite F₀] [Algebra (RatFunc F₀) K] [FunctionField F₀ K] (hne : ringChar K ≠ p)
+  (ch : GlobalProof.FF.Rosen913A K) (ar : GlobalProof.FF.Scalar.Arithmetic M p) {L E : Type} [Field L] [Finite L]
+  [CharP L p] [Field E] [CharZero E] [Algebra (LiftingAudit.wittBaseField p L) E]
+  [Module.Finite (LiftingAudit.wittBaseField p L) E] {r : ℕ} {z : AlgebraicClosure (LiftingAudit.wittBaseField p L)}
+  (V : NewProof.Tower.Layer p r L z E) (hn : 2 ≤ n) (big : n ^ 2 &lt; Nat.card L)
+  {A :
+    Gal(AlgebraicClosure K/K) →*
+      GL (Fin n)
+        (IsLocalRing.ResidueField
+          ↥(LiftingCharZero.PadicFixedDeterminant.ultrametricIntegralRing433
+              (LiftingAudit.WittFiniteSpectralCarrier433 p L E)))}
+  {δ :
+    Gal(AlgebraicClosure K/K) →*
+      (↥(LiftingCharZero.PadicFixedDeterminant.ultrametricIntegralRing433
+            (LiftingAudit.WittFiniteSpectralCarrier433 p L E)))ˣ} :
+  GlobalProof.FF.FiniteApproximations p M V.π A δ → GlobalProof.FF.OnQuotient M A δ</pre></details><details id="GlobalProof.FF.fixed_lift_iff"><summary><code>GlobalProof.FF.fixed_lift_iff</code></summary><p class="path">src/GlobalProof/QuotientResults.lean</p><pre>GlobalProof.FF.fixed_lift_iff {K : Type} [Field K] {M : GlobalProof.FF.Frame K} {n : ℕ} {R : Type} [CommRing R]
+  [IsDomain R] [IsDiscreteValuationRing R] [TopologicalSpace R]
+  {ρ : Gal(AlgebraicClosure K/K) →* GL (Fin n) (IsLocalRing.ResidueField R)} {χ : Gal(AlgebraicClosure K/K) →* Rˣ}
+  [T2Space R] :
+  GlobalProof.FF.FixedLift M ρ χ ↔
+    ∃ S U,
+      S.Nonempty ∧
+        M.sites.Supported S ρ ∧
+          M.sites.Supported S χ ∧
+            Continuous ⇑U ∧
+              (∀ (g : Gal(AlgebraicClosure K/K)),
+                  Matrix.GeneralLinearGroup.det (U (((GlobalProof.FF.places K).proj S) g)) = χ g) ∧
+                ∀ (g : Gal(AlgebraicClosure K/K)),
+                  (Matrix.GeneralLinearGroup.map (IsLocalRing.residue R)) (U (((GlobalProof.FF.places K).proj S) g)) =
+                    ρ g</pre></details><details id="NewProof.Number.proposition_10_1_exact"><summary><code>NewProof.Number.proposition_10_1_exact</code></summary><p class="path">src/NewProof/ExactPropositions.lean</p><pre>NewProof.Number.proposition_10_1_exact {K : Type} [Field K] [NumberField K] {p n : ℕ} [Fact (Nat.Prime p)]
+  {M : NewProof.Local.Orientation K}
+  (u : (v : NewProof.Local.FinPlace K) → NewProof.Local.FinEmbedding (AlgebraicClosure K) v)
+  (l : (w : NumberField.InfinitePlace K) → NewProof.Local.InfEmbedding (AlgebraicClosure K) w) {L E : Type} [Field L]
+  [Finite L] [CharP L p] [Field E] [CharZero E] [Algebra (LiftingAudit.wittBaseField p L) E]
+  [Module.Finite (LiftingAudit.wittBaseField p L) E] {r : ℕ} {z : AlgebraicClosure (LiftingAudit.wittBaseField p L)}
+  (V : NewProof.Tower.Layer p r L z E) (hn : 2 ≤ n) (big : n ^ 2 &lt; Nat.card L)
+  (laws : NewProof.Number.SelmerCompact u l p)
+  {A :
+    Gal(AlgebraicClosure K/K) →*
+      GL (Fin n)
+        (IsLocalRing.ResidueField
+          ↥(LiftingCharZero.PadicFixedDeterminant.ultrametricIntegralRing433
+              (LiftingAudit.WittFiniteSpectralCarrier433 p L E)))}
+  {δ :
+    Gal(AlgebraicClosure K/K) →*
+      (↥(LiftingCharZero.PadicFixedDeterminant.ultrametricIntegralRing433
+            (LiftingAudit.WittFiniteSpectralCarrier433 p L E)))ˣ} :
+  NewProof.Number.FiniteApproximations u l p M V.π A δ → NewProof.Number.FixedLift u l p M A δ</pre></details></div></article>
+<article class="entry" id="r10.2"><div><h3>Lemma 10.2</h3><a href="GlobalFieldLifting.pdf#page=36">p. 36</a><small> · TeX 2849</small></div><div><details id="NewProof.Selmer.Triples.lemma_10_2"><summary><code>NewProof.Selmer.Triples.lemma_10_2</code></summary><p class="path">src/NewProof/SelmerUniform.lean</p><pre>NewProof.Selmer.Triples.lemma_10_2 {R E D n : Type} [CommRing R] [IsDomain R] [IsDiscreteValuationRing R] [Group D]
+  [Fintype n] [DecidableEq n] {p : ℕ} [Fact (Nat.Prime p)] {π : R} [Algebra ℤ_[p] R] (δ : D →* Rˣ)
+  (J : Subgroup (GL n (IsLocalRing.ResidueField R) × D × ℤ_[p]ˣ)) (i : n) [TopologicalSpace R] [TopologicalSpace D]
+  [IsTopologicalRing R] [Field E] [CharZero E] [Algebra R E] [IsFractionRing R E] [T2Space R] [CompactSpace R]
+  [CharZero R] [TopologicalSpace E] [IsTopologicalRing E] [T2Space E] [DiscreteTopology D] [Finite D]
+  [Finite (IsLocalRing.ResidueField R)] [CharP (IsLocalRing.ResidueField R) p] [Algebra.IsAlgebraic ℤ_[p] R]
+  (hπ : Irreducible π) (ha : IsAdic (Ideal.span {π})) (hinj : Function.Injective ⇑(algebraMap ℤ_[p] R))
+  (hp : Continuous ⇑(algebraMap ℤ_[p] R)) (hE : Continuous ⇑(algebraMap R E)) {G : Type} [Group G] [TopologicalSpace G]
+  [CompactSpace G] (P : G →* GL n (IsLocalRing.ResidueField R)) (d : G →* D) (u : G →* ℤ_[p]ˣ)
+  (hP : IsLocallyConstant ⇑P) (hd : Continuous ⇑d) (hu : Continuous ⇑u) (eq : J = (P.prod (d.prod u)).range) :
+  ∃ b,
+    NewProof.Selmer.CompactBound (NewProof.Selmer.Triples.primal δ J i) π b ∧
+      NewProof.Selmer.CompactBound (NewProof.Selmer.Triples.dual δ J i) π b</pre></details></div></article>
+<article class="entry" id="r10.3"><div><h3>Lemma 10.3</h3><a href="GlobalFieldLifting.pdf#page=37">p. 37</a><small> · TeX 2889</small></div><div><details id="NewProof.Selmer.lemma_10_3"><summary><code>NewProof.Selmer.lemma_10_3</code></summary><p class="path">src/NewProof/SelmerFrame.lean</p><pre>NewProof.Selmer.lemma_10_3 {R : Type} [CommRing R] {I : Type} [Fintype I] [DecidableEq I] [IsDomain R] [CharZero R]
+  [TopologicalSpace R] [IsTopologicalRing R] [T2Space R] [CompactSpace R] {π : R} {a c : I} (hac : a ≠ c) (hπ : π ≠ 0)
+  (hAdic : IsAdic (Ideal.span {π})) :
+  ∃ frames B,
+    ∀ (x : ↥(LiftingAudit.ElementaryDualRootDetection.traceZero I R))
+      (ℓ : ↥(LiftingAudit.ElementaryDualRootDetection.traceZero I R) →ₗ[R] R),
+      (¬∃ y, π • y = x) →
+        (¬∃ q, π • q = ℓ) →
+          ∃ g ∈ frames,
+            emultiplicity π
+                  (LiftingAudit.conjugateMatrix g
+                        (if Fintype.card I = 2 then Matrix.single a a 1
+                        else Matrix.single a a 1 - Matrix.single c c 1) *
+                      ↑x).trace ≤
+                ↑B ∧
+              emultiplicity π (ℓ (LiftingAudit.ElementaryRootJointTests.conjugateRoot hac g)) ≤ ↑B</pre></details></div></article>
+<article class="entry" id="r10.4"><div><h3>Lemma 10.4</h3><a href="GlobalFieldLifting.pdf#page=37">p. 37</a><small> · TeX 2963</small></div><div><details id="NewProof.Selmer.System.LocalConditions.lemma_10_4"><summary><code>NewProof.Selmer.System.LocalConditions.lemma_10_4</code></summary><p class="path">src/NewProof/SelmerActual.lean</p><pre>NewProof.Selmer.System.LocalConditions.lemma_10_4 {R G V : Type} [CommRing R] [Group G] [TopologicalSpace G] {π : R}
+  {W : ℕ} {L : V → Type} [(v : V) → Group (L v)] [(v : V) → TopologicalSpace (L v)] {D : NewProof.Selmer.System G π W}
+  {loc : (v : V) → L v →* G} {hloc : ∀ (v : V), Continuous ⇑(loc v)} (Z : D.LocalConditions loc hloc)
+  (E : NewProof.Selmer.System G π W) {Q : Type} [AddCommGroup Q]
+  (t : (i : ℕ) → (v : V) → NewProof.Selmer.Pairing R (D.atPlace loc hloc i v).H1 (E.atPlace loc hloc i v).H1 Q)
+  (adj :
+    ∀ (i k : ℕ),
+      0 &lt; i →
+        i &lt; k →
+          k ≤ 2 * W - 1 →
+            ∀ (v : V) (x : (D.atPlace loc hloc k v).H1) (y : ((E.coeff i).restrict (loc v) ⋯).H1),
+              ((t k v).pair x) ((E.incAt loc hloc i k v).h1 y) = ((t i v).pair ((D.redAt loc hloc k i v).h1 x)) y)
+  [IsLocalRing R] (gen : IsLocalRing.maximalIdeal R = Ideal.span {π}) (kill : ∀ (x : ↑(D.coeff W).M), π ^ W • x = 0)
+  (kill&#x27; : ∀ (y : ↑(E.coeff W).M), π ^ W • y = 0) :
+  D.lastDimension gen kill (Z.primal W) =
+      NewProof.Selmer.len R ↥(Z.primal W) - NewProof.Selmer.len R ↥(Z.primal (W - 1)) ∧
+    E.lastDimension gen kill&#x27; (Z.dual E t W) =
+      NewProof.Selmer.len R ↥(Z.dual E t W) - NewProof.Selmer.len R ↥(Z.dual E t (W - 1))</pre></details></div></article>
+<article class="entry" id="r10.5"><div><h3>Lemma 10.5</h3><a href="GlobalFieldLifting.pdf#page=39">p. 39</a><small> · TeX 3110</small></div><div><details id="NewProof.Selmer.Triples.Setup.Source.lemma_10_5"><summary><code>NewProof.Selmer.Triples.Setup.Source.lemma_10_5</code></summary><p class="path">src/NewProof/SelmerSelect.lean</p><pre>NewProof.Selmer.Triples.Setup.Source.lemma_10_5 {R n D : Type} [CommRing R] [Fintype n] [DecidableEq n] [IsDomain R]
+  [IsDiscreteValuationRing R] {p : ℕ} [Fact (Nat.Prime p)] [Algebra ℤ_[p] R] [Group D] [TopologicalSpace R]
+  [IsTopologicalRing R] [TopologicalSpace D] [DiscreteTopology D] {δ : D →* Rˣ}
+  {J : Subgroup (GL n (IsLocalRing.ResidueField R) × D × ℤ_[p]ˣ)} {π : R} {i c : n}
+  {A : NewProof.Selmer.Triples.Setup δ J π i c} {G Place : Type} [Group G] [TopologicalSpace G] (P : A.Source G)
+  {H : Place → Type} [(v : Place) → Group (H v)] (S : Finset Place) (loc : (v : Place) → H v →* G)
+  (F : P.Frobenius S loc) (X : Submodule R (P.T A.W).H1) (Y : Submodule R (P.Y A.W).H1) [Finite D]
+  [Finite (IsLocalRing.ResidueField R)] [CharP (IsLocalRing.ResidueField R) p] [Finite (P.T A.W).H1]
+  [Finite (P.Y A.W).H1] (κ : ℕ)
+  (balance :
+    NewProof.Selmer.len R ↥(NewProof.Selmer.layer π (A.W - 1) X) =
+      NewProof.Selmer.len R ↥(NewProof.Selmer.layer π (A.W - 1) Y) + κ)
+  (live : NewProof.Selmer.layer π (A.W - 1) Y ≠ ⊥) : Nonempty (P.Selection S loc F X Y)</pre></details><details id="NewProof.Selmer.Triples.IntervalSetup.Source.lemma_10_5"><summary><code>NewProof.Selmer.Triples.IntervalSetup.Source.lemma_10_5</code></summary><p class="path">src/GlobalProof/IntervalSource.lean</p><pre>NewProof.Selmer.Triples.IntervalSetup.Source.lemma_10_5 {R n D : Type} [CommRing R] [Fintype n] [DecidableEq n]
+  [IsDomain R] [IsDiscreteValuationRing R] {p : ℕ} [Fact (Nat.Prime p)] [Algebra ℤ_[p] R] [Group D] [TopologicalSpace R]
+  [IsTopologicalRing R] [TopologicalSpace D] [DiscreteTopology D] {δ : D →* Rˣ}
+  {J : Subgroup (GL n (IsLocalRing.ResidueField R) × D × ℤ_[p]ˣ)} {π : R} {i c : n}
+  {A : NewProof.Selmer.Triples.IntervalSetup δ J π i c} {G Place : Type} [Group G] [TopologicalSpace G] (P : A.Source G)
+  {H : Place → Type} [(v : Place) → Group (H v)] (S : Finset Place) (loc : (v : Place) → H v →* G)
+  (F : P.Frobenius S loc) (X : Submodule R (P.T A.W).H1) (Y : Submodule R (P.Y A.W).H1) [Finite D]
+  [Finite (IsLocalRing.ResidueField R)] [CharP (IsLocalRing.ResidueField R) p] [Finite (P.T A.W).H1]
+  [Finite (P.Y A.W).H1] (κ : ℕ)
+  (balance :
+    NewProof.Selmer.len R ↥(NewProof.Selmer.layer π (A.W - 1) X) =
+      NewProof.Selmer.len R ↥(NewProof.Selmer.layer π (A.W - 1) Y) + κ)
+  (live : NewProof.Selmer.layer π (A.W - 1) Y ≠ ⊥) : Nonempty (P.Selection S loc F X Y)</pre></details></div></article>
+<article class="entry" id="r10.6"><div><h3>Lemma 10.6</h3><a href="GlobalFieldLifting.pdf#page=41">p. 41</a><small> · TeX 3222</small></div><div><details id="NewProof.Selmer.Triples.Setup.Patch.Enlargement.lemma_10_6"><summary><code>NewProof.Selmer.Triples.Setup.Patch.Enlargement.lemma_10_6</code></summary><p class="path">src/NewProof/SelmerAdded.lean</p><pre>NewProof.Selmer.Triples.Setup.Patch.Enlargement.lemma_10_6 {R n D : Type} [CommRing R] [Fintype n] [DecidableEq n]
+  [IsDomain R] [IsDiscreteValuationRing R] {p : ℕ} [Fact (Nat.Prime p)] [Algebra ℤ_[p] R] [Group D] [TopologicalSpace R]
+  [IsTopologicalRing R] [TopologicalSpace D] [DiscreteTopology D] {δ : D →* Rˣ}
+  {J : Subgroup (GL n (IsLocalRing.ResidueField R) × D × ℤ_[p]ˣ)} {π : R} {i c : n}
+  {A : NewProof.Selmer.Triples.Setup δ J π i c} {G : Type} [Group G] [TopologicalSpace G] {Place : Type}
+  [DecidableEq Place] {L : Place → Type} [(v : Place) → Group (L v)] [(v : Place) → TopologicalSpace (L v)]
+  [Finite (IsLocalRing.ResidueField R)] {H : Type} [Group H] [TopologicalSpace H] [IsTopologicalGroup H]
+  {M : A.Patch G L} {N : A.Patch H L} {s : M.Selected} (U : NewProof.Selmer.Triples.Setup.Patch.Enlargement s N)
+  [CharP (IsLocalRing.ResidueField R) p] (B : U.AtAdded) (retain : U.Retains) (recip : N.Reciprocity) :
+  NewProof.Selmer.PrimeExtension π A.W A.C (NewProof.Selmer.TLayer n R π A.W) NewProof.Selmer.RationalCircle M.X M.Y
+      N.Y ∧
+    NewProof.Selmer.len R ↥N.Y ≤
+        NewProof.Selmer.len R ↥M.Y -
+          (A.W - NewProof.Selmer.Triples.Setup.Source.Selection.u s -
+            NewProof.Selmer.Triples.Setup.Source.Selection.w s) ∧
+      NewProof.Selmer.len R ↥M.Y -
+            (A.W - NewProof.Selmer.Triples.Setup.Source.Selection.u s -
+              NewProof.Selmer.Triples.Setup.Source.Selection.w s) &lt;
+          NewProof.Selmer.len R ↥M.Y ∧
+        NewProof.Selmer.len R ↥N.Y +
+            (A.W - NewProof.Selmer.Triples.Setup.Source.Selection.u s -
+              NewProof.Selmer.Triples.Setup.Source.Selection.w s) ≤
+          NewProof.Selmer.len R ↥M.Y</pre></details><details id="NewProof.Selmer.Triples.IntervalSetup.Patch.Enlargement.lemma_10_6"><summary><code>NewProof.Selmer.Triples.IntervalSetup.Patch.Enlargement.lemma_10_6</code></summary><p class="path">src/GlobalProof/IntervalPatch.lean</p><pre>NewProof.Selmer.Triples.IntervalSetup.Patch.Enlargement.lemma_10_6 {R n D : Type} [CommRing R] [Fintype n]
+  [DecidableEq n] [IsDomain R] [IsDiscreteValuationRing R] {p : ℕ} [Fact (Nat.Prime p)] [Algebra ℤ_[p] R] [Group D]
+  [TopologicalSpace R] [IsTopologicalRing R] [TopologicalSpace D] [DiscreteTopology D] {δ : D →* Rˣ}
+  {J : Subgroup (GL n (IsLocalRing.ResidueField R) × D × ℤ_[p]ˣ)} {π : R} {i c : n}
+  {A : NewProof.Selmer.Triples.IntervalSetup δ J π i c} {G : Type} [Group G] [TopologicalSpace G] {Place : Type}
+  [DecidableEq Place] {L : Place → Type} [(v : Place) → Group (L v)] [(v : Place) → TopologicalSpace (L v)]
+  [Finite (IsLocalRing.ResidueField R)] {H : Type} [Group H] [TopologicalSpace H] [IsTopologicalGroup H]
+  {M : A.Patch G L} {N : A.Patch H L} {s : M.Selected} (U : NewProof.Selmer.Triples.IntervalSetup.Patch.Enlargement s N)
+  [CharP (IsLocalRing.ResidueField R) p] (B : U.AtAdded) (retain : U.Retains) (recip : N.Reciprocity) :
+  NewProof.Selmer.PrimeExtension π A.W A.C (NewProof.Selmer.TLayer n R π A.W) NewProof.Selmer.RationalCircle M.X M.Y
+      N.Y ∧
+    NewProof.Selmer.len R ↥N.Y ≤
+        NewProof.Selmer.len R ↥M.Y -
+          (A.W - NewProof.Selmer.Triples.IntervalSetup.Source.Selection.u s -
+            NewProof.Selmer.Triples.IntervalSetup.Source.Selection.w s) ∧
+      NewProof.Selmer.len R ↥M.Y -
+            (A.W - NewProof.Selmer.Triples.IntervalSetup.Source.Selection.u s -
+              NewProof.Selmer.Triples.IntervalSetup.Source.Selection.w s) &lt;
+          NewProof.Selmer.len R ↥M.Y ∧
+        NewProof.Selmer.len R ↥N.Y +
+            (A.W - NewProof.Selmer.Triples.IntervalSetup.Source.Selection.u s -
+              NewProof.Selmer.Triples.IntervalSetup.Source.Selection.w s) ≤
+          NewProof.Selmer.len R ↥M.Y</pre></details></div></article>
+</section></main>
+<footer><a href="#top">Back to top</a><a href="https://yufanluo-math.github.io/">Yufan Luo</a><span>Lean 4.33.1</span></footer>
+</body></html>

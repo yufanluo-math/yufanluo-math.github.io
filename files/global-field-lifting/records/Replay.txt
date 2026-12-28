@@ -1,0 +1,20 @@
+ROOT LiftingClaim.proved : LiftingClaim.functionFieldLifting
+AXIOM propext (matched Init)
+AXIOM Classical.choice (matched Init)
+AXIOM Quot.sound (matched Init)
+CLOSURE 99170 declarations, 3 axioms
+START trust level 0, empty environment, no imports
+REPLAY 7111 / 99170, through module Init.Grind.AC
+REPLAY 14116 / 99170, through module Mathlib.Algebra.GroupWithZero.Hom
+REPLAY 21155 / 99170, through module Mathlib.Data.List.Nodup
+REPLAY 28166 / 99170, through module Mathlib.Data.Vector.Defs
+REPLAY 35175 / 99170, through module Mathlib.LinearAlgebra.Finsupp.Pi
+REPLAY 42198 / 99170, through module Mathlib.RingTheory.Localization.Basic
+REPLAY 49198 / 99170, through module Mathlib.CategoryTheory.Limits.Shapes.Images
+REPLAY 56200 / 99170, through module Mathlib.Topology.DenseEmbedding
+REPLAY 63261 / 99170, through module Mathlib.Algebra.Homology.Embedding.Connect
+REPLAY 70281 / 99170, through module Mathlib.Topology.Instances.Rat
+REPLAY 77291 / 99170, through module Mathlib.NumberTheory.Cyclotomic.Basic
+REPLAY 99169 / 99170, through module ManuscriptProof
+REPLAY 99170 / 99170, through module ProveClaim
+PASS LiftingClaim.proved from empty environment, 99170 declarations, 3 axioms, 0 imports

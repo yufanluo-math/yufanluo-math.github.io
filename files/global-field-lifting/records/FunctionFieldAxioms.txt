@@ -1,0 +1,2 @@
+LiftingClaim.proved : functionFieldLifting
+'LiftingClaim.proved' depends on axioms: [propext, Classical.choice, Quot.sound]

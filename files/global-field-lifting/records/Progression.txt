@@ -1,0 +1,55 @@
+import GlobalProof.ProgressionCurve
+import GlobalProof.ProgressionNumber
+import GlobalProof.OneSupport
+
+/-!
+# Theorem 1.1 using the geometric progression of the revised manuscript
+
+Both proofs in characteristic different from p use the displayed
+matrices in the finite approximations and in the fixed-support step.
+Equal characteristic uses the last sentence of Böckle, Theorem 1.7.
+-/
+-- Shared elaboration budget for the sections assembled in this module.
+set_option maxHeartbeats 5600000
+set_option synthInstance.maxHeartbeats 260000
+
+noncomputable section
+namespace GlobalProof
+open Matrix FF
+open scoped MatrixGroups
+set_option maxRecDepth 13000
+
+theorem theorem_1_1_progression (K k : Type) [Field K] [Field k] [Finite k]
+    [TopologicalSpace k] [DiscreteTopology k] (p : ℕ) [Fact p.Prime] [CharP k p]
+    (global : IsGlobal K) (lit : Literature K p) (n : ℕ) (hn : 1 ≤ n)
+    (ρ : Field.absoluteGaloisGroup K →* GL (Fin n) k) (hc : Continuous ρ) :
+    Conclusion p ρ := by
+  rcases global with nf | ⟨F,ff,fin,alg,ffk⟩
+  · let : NumberField K := nf
+    obtain ⟨bip,ar⟩ := lit.number
+    exact number_1_1_progression bip ar hc
+  · by_cases h : ringChar K = p
+    · exact equal_characteristic F (lit.equal F h) hn hc
+    · obtain ⟨cheb,du⟩ := lit.curve F h
+      exact curve_1_1_progression F h cheb du hc
+
+theorem theorem_1_1_progression_on_quotient (K k : Type) [Field K] [Field k] [Finite k]
+    [TopologicalSpace k] [DiscreteTopology k] (p : ℕ) [Fact p.Prime] [CharP k p]
+    (global : IsGlobal K) (lit : Literature K p) (n : ℕ) (hn : 1 ≤ n)
+    (ρ : Field.absoluteGaloisGroup K →* GL (Fin n) k) (hc : Continuous ρ) :
+    QuotientConclusion p ρ :=
+  on_one_quotient (theorem_1_1_progression K k p global lit n hn ρ hc)
+
+theorem FF.curve_1_1_progression_on_quotient {K k : Type} [Field K] [Field k] [Finite k]
+    [TopologicalSpace k] [DiscreteTopology k] {p n : ℕ} [Fact p.Prime] [CharP k p]
+    (F : Type) [Field F] [Finite F] [Algebra (RatFunc F) K] [FunctionField F K]
+    (hne : ringChar K ≠ p) (cheb : Rosen913A K) (du : DualityAtCompletions F hne)
+    {ρ : Field.absoluteGaloisGroup K →* GL (Fin n) k} (hc : Continuous ρ) :
+    QuotientConclusion p ρ :=
+  on_one_quotient (curve_1_1_progression F hne cheb du hc)
+
+#print axioms theorem_1_1_progression
+#print axioms theorem_1_1_progression_on_quotient
+#print axioms FF.curve_1_1_progression_on_quotient
+end GlobalProof
+end

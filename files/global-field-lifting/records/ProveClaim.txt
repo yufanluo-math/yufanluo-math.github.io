@@ -1,0 +1,21 @@
+import Claim
+import Unconditional.CurveMain
+
+/-! The proposition was elaborated in Claim.lean, using Mathlib alone. -/
+namespace LiftingClaim
+set_option autoImplicit false
+set_option maxRecDepth 11000
+set_option maxHeartbeats 5600000
+set_option synthInstance.maxHeartbeats 430000
+set_option Elab.async false
+
+theorem proved : functionFieldLifting := by
+  intro K _ hK k _ _ p _ _ hne n
+  let : TopologicalSpace k := ⊥
+  let : DiscreteTopology k := ⟨rfl⟩
+  intro ρ₀ cont
+  exact GlobalProof.FF.theorem_1_1_cross_characteristic hK hne cont
+
+#check proved
+#print axioms proved
+end LiftingClaim

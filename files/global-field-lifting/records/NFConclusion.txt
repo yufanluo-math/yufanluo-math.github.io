@@ -1,0 +1,87 @@
+import NFCanonical
+import NFAbsolute
+import NFResidueTensor
+
+/-! On the absolute Galois group with its Krull topology, transfer the
+lift to the actual ring of integers and identify its residual action. -/
+
+noncomputable section
+namespace NumberFieldLifting
+open Matrix IsLocalRing IsDedekindDomain NumberField NumberFieldConclusion
+open scoped MatrixGroups Padic TensorProduct
+set_option autoImplicit false
+set_option Elab.async false
+set_option maxHeartbeats 4500000
+set_option synthInstance.maxHeartbeats 400000
+set_option maxRecDepth 5000
+
+variable (K k : Type) [Field K] [NumberField K] [Field k] [Finite k]
+    [TopologicalSpace k] [DiscreteTopology k] (n : ℕ)
+    (bar : Field.absoluteGaloisGroup K →* GL (Fin n) k)
+local notation "p₀" => ringChar k
+local instance : Fact (ringChar k).Prime := ⟨CharP.prime_ringChar k⟩
+local notation "W₀" => WittVector (p₀) k
+local notation "E₀" => FractionRing (W₀)
+
+/-- A continuous lift over the ring of integers of a finite extension
+of W(k)[1/p]. Reduction gives both the original matrix entries and an
+equivariant isomorphism after extension of scalars. A single finite set
+of primes works for all prolongations. -/
+def HasLift : Prop :=
+  ∃ (E : Type) (_ : Field E) (_ : CharZero E) (_ : Algebra (E₀) E)
+    (_ : Algebra ℚ_[p₀] (E₀)) (_ : Algebra ℚ_[p₀] E) (_ : Algebra ℤ_[p₀] E),
+    IsLocalization.Away ((p₀) : W₀) (E₀) ∧
+    Module.Finite ℚ_[p₀] (E₀) ∧ Module.Finite (E₀) E ∧ Module.Finite ℚ_[p₀] E ∧
+    IsScalarTower ℚ_[p₀] (E₀) E ∧ IsScalarTower ℤ_[p₀] ℚ_[p₀] E ∧
+    let R := ↥(integralClosure ℤ_[p₀] E)
+    ∃ (_ : IsDiscreteValuationRing R),
+      letI : TopologicalSpace R := (maximalIdeal R).adicTopology
+      IsAdicComplete (maximalIdeal R) R ∧ Module.Finite ℤ_[p₀] R ∧
+      Finite (ResidueField R) ∧ CharP (ResidueField R) (p₀) ∧
+      ∃ (j : W₀ →+* R) (i : k →+* ResidueField R)
+        (ρ : Field.absoluteGaloisGroup K →* GL (Fin n) R),
+        Function.Injective j ∧ Function.Injective i ∧
+        (∀ x : W₀, algebraMap R E (j x) = algebraMap (E₀) E (algebraMap (W₀) (E₀) x)) ∧
+        (∀ x : W₀, residue R (j x) = i (WittVector.constantCoeff x)) ∧
+        Continuous ρ ∧
+        (∀ g, ∀ a b : Fin n, residue R ((ρ g).val a b) = i ((bar g).val a b)) ∧
+        (letI : Algebra k (ResidueField R) := i.toAlgebra
+         ∃ e : (ResidueField R ⊗[k] (Fin n → k)) ≃ₗ[ResidueField R] (Fin n → ResidueField R),
+           (∀ t x a, e (t ⊗ₜ[k] x) a = i (x a) * t) ∧
+           ∀ g z, e ((Matrix.toLin' (bar g).val).baseChange (ResidueField R) z) =
+             Matrix.toLin' (GeneralLinearGroup.map (residue R) (ρ g)).val (e z)) ∧
+        ∃ S : Set (HeightOneSpectrum (𝓞 K)), S.Finite ∧
+          ∀ v ∉ S, ∀ w : ValuationSubring (AlgebraicClosure K),
+            w.comap (algebraMap K (AlgebraicClosure K)) = (v.valuation K).valuationSubring →
+            ∀ g : w.decompositionSubgroup K, g ∈ w.inertiaSubgroup K → ρ g.val = 1
+
+/-- Express the same residual representation on the separable closure. -/
+def onSeparable : Gal(SeparableClosure K/K) →* GL (Fin n) k :=
+  bar.comp (absoluteEquivSeparable K).symm.toMulEquiv.toMonoidHom
+
+omit [TopologicalSpace k] [DiscreteTopology k] in
+theorem ofSeparableLift
+    (h : CanonicalIntegersLift K k n (onSeparable K k n bar)) : HasLift K k n bar := by
+  obtain ⟨E, field, zero, base, rat, scal, ints, away, baseFin, fin, ratFin, t₁, t₂,
+    dvr, complete, finiteRing, finiteRes, charRes, j, i, σ, inj, incl, comp, res,
+    cont, red, S, finiteS, outside⟩ := h
+  let R := ↥(integralClosure ℤ_[p₀] E)
+  let : TopologicalSpace R := (maximalIdeal R).adicTopology
+  let e := absoluteEquivSeparable K
+  let ρ := σ.comp e.toMulEquiv.toMonoidHom
+  have reduction (g : Field.absoluteGaloisGroup K) (a b : Fin n) :
+      residue R ((ρ g).val a b) = i ((bar g).val a b) := by
+    have h' := red (e g) a b
+    change _ = i ((bar (e.symm (e g))).val a b) at h'
+    rw [e.symm_apply_apply] at h'
+    exact h'
+  refine ⟨E, field, zero, base, rat, scal, ints, away, baseFin, fin, ratFin, t₁, t₂,
+    dvr, complete, finiteRing, finiteRes, charRes, j, i, ρ, inj, incl, comp, res,
+    cont.comp e.continuous, reduction, residueTensorEquiv i (residue R) bar ρ reduction,
+    S, finiteS, ?_⟩
+  intro v hv
+  exact (absoluteEquivSeparable_unramified K σ (v.valuation K).valuationSubring).mpr (outside v hv)
+
+#print axioms ofSeparableLift
+end NumberFieldLifting
+end

@@ -1,0 +1,43 @@
+import NFStatement
+import NFAllCharts
+import NFGlobal
+
+/-! Finite-ramification lifting over number fields. -/
+noncomputable section
+namespace NumberFieldLifting
+open Matrix NumberFieldConclusion
+open scoped MatrixGroups
+set_option autoImplicit false
+set_option Elab.async false
+set_option maxHeartbeats 4500000
+set_option maxRecDepth 5000
+
+variable (K k : Type) [Field K] [NumberField K] [Field k] [Finite k]
+    [TopologicalSpace k] [DiscreteTopology k] (n : ℕ)
+    (bar : Field.absoluteGaloisGroup K →* GL (Fin n) k)
+local instance : Fact (ringChar k).Prime := ⟨CharP.prime_ringChar k⟩
+
+/-- Every continuous finite-field representation of the absolute Galois
+group of a number field has a characteristic-zero lift with finite ramification. -/
+theorem theorem_1_1 (cont : Continuous bar) : HasLift K k n bar := by
+  apply ofSeparableLift K k n bar
+  apply toCanonicalIntegers
+  apply actualRamificationSetFinite
+  exact LiftingAudit.mainNumberFiveSecondLiteralMain433 K k (ringChar k) n
+    (onSeparable K k n bar) (cont.comp (absoluteEquivSeparable K).symm.continuous)
+    (NFRelation.chartsAt (ringChar k) n)
+
+#check theorem_1_1
+#print axioms theorem_1_1
+
+/-- In particular, the set of primes at which *some* prolongation
+has nontrivial inertia action is finite. All finite primes have prolongations. -/
+theorem finiteRamification (cont : Continuous bar) :
+    FiniteRamificationLift K k n bar :=
+  read_statement K k n bar (theorem_1_1 K k n bar cont)
+
+#check finiteRamification
+#print axioms finiteRamification
+
+end NumberFieldLifting
+end

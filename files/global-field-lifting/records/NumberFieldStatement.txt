@@ -1,0 +1,283 @@
+import ManuscriptProof
+
+/-! Independent reading check on the exported kernel declarations.
+The hypothesis list includes all external mathematics. The conclusion
+is phrased entirely in terms of the library. -/
+noncomputable section
+namespace IndependentStatement
+set_option autoImplicit false
+open Matrix IsLocalRing IsDedekindDomain NumberField
+open scoped MatrixGroups Padic TensorProduct
+set_option maxHeartbeats 5500000
+set_option synthInstance.maxHeartbeats 450000
+set_option maxRecDepth 6500
+set_option Elab.async false
+
+variable (K k : Type) [Field K] [NumberField K] [Field k] [Finite k]
+    [TopologicalSpace k] [DiscreteTopology k] (n : ℕ)
+    (ρ₀ : Field.absoluteGaloisGroup K →* GL (Fin n) k)
+local notation "p₀" => ringChar k
+local instance : Fact (ringChar k).Prime := ⟨CharP.prime_ringChar k⟩
+local notation "W₀" => WittVector (p₀) k
+local notation "E₀" => FractionRing (W₀)
+
+
+
+/-- The manuscript statement in terms of fields, matrices, tensor products
+and inertia groups. -/
+theorem fullStatement (bip : NewProof.Framed.BIP) (ar : NewProof.Number.StandardArithmetic K (p₀))
+    (cont : Continuous ρ₀) :
+
+  ∃ (E : Type) (_ : Field E) (_ : CharZero E) (_ : Algebra (E₀) E)
+    (_ : Algebra ℚ_[p₀] (E₀)) (_ : Algebra ℚ_[p₀] E) (_ : Algebra ℤ_[p₀] E),
+    IsLocalization.Away ((p₀) : W₀) (E₀) ∧
+    Module.Finite ℚ_[p₀] (E₀) ∧ Module.Finite (E₀) E ∧ Module.Finite ℚ_[p₀] E ∧
+    IsScalarTower ℚ_[p₀] (E₀) E ∧ IsScalarTower ℤ_[p₀] ℚ_[p₀] E ∧
+    let R := ↥(integralClosure ℤ_[p₀] E)
+    ∃ (_ : IsDiscreteValuationRing R),
+      letI : TopologicalSpace R := (maximalIdeal R).adicTopology
+      IsAdicComplete (maximalIdeal R) R ∧ Module.Finite ℤ_[p₀] R ∧
+      Finite (ResidueField R) ∧ CharP (ResidueField R) (p₀) ∧
+      ∃ (j : W₀ →+* R) (i : k →+* ResidueField R)
+        (ρ : Field.absoluteGaloisGroup K →* GL (Fin n) R),
+        Function.Injective j ∧ Function.Injective i ∧
+        (∀ x : W₀, algebraMap R E (j x) = algebraMap (E₀) E (algebraMap (W₀) (E₀) x)) ∧
+        (∀ x : W₀, residue R (j x) = i (WittVector.constantCoeff x)) ∧
+        Continuous ρ ∧
+        (∀ g, ∀ a b : Fin n, residue R ((ρ g).val a b) = i ((ρ₀ g).val a b)) ∧
+        (letI : Algebra k (ResidueField R) := i.toAlgebra
+         ∃ e : (ResidueField R ⊗[k] (Fin n → k)) ≃ₗ[ResidueField R] (Fin n → ResidueField R),
+           (∀ t x a, e (t ⊗ₜ[k] x) a = i (x a) * t) ∧
+           ∀ g z, e ((Matrix.toLin' (ρ₀ g).val).baseChange (ResidueField R) z) =
+             Matrix.toLin' (GeneralLinearGroup.map (residue R) (ρ g)).val (e z)) ∧
+        ∃ S : Set (HeightOneSpectrum (𝓞 K)), S.Finite ∧
+          ∀ v ∉ S, ∀ w : ValuationSubring (AlgebraicClosure K),
+            w.comap (algebraMap K (AlgebraicClosure K)) = (v.valuation K).valuationSubring →
+            ∀ g : w.decompositionSubgroup K, g ∈ w.inertiaSubgroup K → ρ g.val = 1 :=
+  NewProof.theorem_1_1 K k n ρ₀ bip ar cont
+
+/-- An independent formulation counts the actual set of ramified primes.
+It also requires existence of a prolongation over each finite prime. -/
+theorem numberFieldLifting (bip : NewProof.Framed.BIP) (ar : NewProof.Number.StandardArithmetic K (p₀))
+    (cont : Continuous ρ₀) :
+    ∃ (E : Type) (_ : Field E) (_ : CharZero E)
+      (_ : Algebra ℚ_[p₀] E) (_ : Algebra ℤ_[p₀] E),
+      FiniteDimensional ℚ_[p₀] E ∧ IsScalarTower ℤ_[p₀] ℚ_[p₀] E ∧
+      let R := ↥(integralClosure ℤ_[p₀] E)
+      ∃ (_ : IsDiscreteValuationRing R),
+        letI : TopologicalSpace R := (maximalIdeal R).adicTopology
+        CharZero R ∧ IsAdicComplete (maximalIdeal R) R ∧ Module.Finite ℤ_[p₀] R ∧
+        Finite (ResidueField R) ∧ CharP (ResidueField R) (p₀) ∧
+        ∃ (i : k →+* ResidueField R)
+          (ρ : Field.absoluteGaloisGroup K →* GL (Fin n) R),
+          Function.Injective i ∧ Continuous ρ ∧
+          (∀ g, ∀ a b : Fin n, residue R ((ρ g).val a b) = i ((ρ₀ g).val a b)) ∧
+          (∀ v : HeightOneSpectrum (𝓞 K), ∃ w : ValuationSubring (AlgebraicClosure K),
+            w.comap (algebraMap K (AlgebraicClosure K)) = (v.valuation K).valuationSubring) ∧
+          {v : HeightOneSpectrum (𝓞 K) | ∃ w : ValuationSubring (AlgebraicClosure K),
+            w.comap (algebraMap K (AlgebraicClosure K)) = (v.valuation K).valuationSubring ∧
+            ∃ g : w.decompositionSubgroup K, g ∈ w.inertiaSubgroup K ∧ ρ g.val ≠ 1}.Finite :=
+  NewProof.finite_ramification K k n ρ₀ bip ar cont
+
+#check fullStatement
+#check numberFieldLifting
+#print axioms fullStatement
+#print axioms numberFieldLifting
+end IndependentStatement
+end
+
+#print axioms NewProof.theorem_1_1
+#print axioms NewProof.finite_ramification
+#print axioms NewProof.Number.SingleArithmetic.unified
+#print axioms NewProof.Number.single_laws
+#print axioms NewProof.Selmer.Unified.SingleCohomology.all
+#print axioms NewProof.Selmer.Unified.SingleOrders.all
+#print axioms NewProof.Number.theorem_1_1
+#print axioms NewProof.Number.finiteRamification
+#print axioms NewProof.Number.exists_prolongation
+#print axioms NewProof.Cyclotomic.lemma_2_1
+#print axioms NewProof.Window.Family.Problem.lemma_2_2
+#print axioms NewProof.Window.Family.Problem.pairs_zero
+#print axioms NewProof.Window.Integral.integral_comparison
+#print axioms NewProof.Framed.transverse
+#print axioms NewProof.Framed.finiteSplitting
+#print axioms NewProof.Framed.matsumura212
+#print axioms NewProof.Number.proposition_4_1
+#print axioms NewProof.Inertia.lemma_5_1
+#print axioms NewProof.Moving.lemma_5_2
+#print axioms NewProof.Moving.lemma_5_3
+#print axioms NewProof.Graded.comm_closure
+#print axioms NewProof.Graded.self_comm_closure
+#print axioms NewProof.Graded.normalized_closed
+#print axioms NewProof.Trunc.proposition_6_2
+#print axioms NewProof.Number.proposition_6_2
+#print axioms NewProof.Graded.marked_heights
+#print axioms NewProof.Bootstrap.Parameters.lemma_6_3
+#print axioms NewProof.Diagonal.rational_equal
+#print axioms NewProof.Diagonal.rational_mixed
+#print axioms NewProof.Diagonal.invariants_at_depth
+#print axioms NewProof.Diagonal.uniform_tested_bound
+#print axioms NewProof.Diagonal.uniform_fixed_and_length
+#print axioms NewProof.Diagonal.diagonal_integral
+#print axioms NewProof.Diagonal.diagonal_detection
+#print axioms NewProof.Diagonal.diagonal_finite
+#print axioms NewProof.Graded.regular_frobenius
+#print axioms NewProof.Mixed.mixed_step
+#print axioms NewProof.Local.analytic_ball
+#print axioms NewProof.Local.uniform_analytic_ball
+#print axioms NewProof.Local.real_family
+#print axioms NewProof.Local.padic_family
+#print axioms NewProof.Local.spectral_family
+#print axioms NewProof.Local.Orientation.away_family
+#print axioms NewProof.Local.Orientation.marked_family
+#print axioms NewProof.AuxTame.tame_family
+#print axioms NewProof.Number.proposition_9_4
+#print axioms NewProof.Number.proposition_10_1
+#print axioms NewProof.Selmer.Triples.lemma_10_2
+#print axioms NewProof.Selmer.lemma_10_3
+#print axioms NewProof.Selmer.System.LocalConditions.lemma_10_4
+#print axioms NewProof.Selmer.Triples.Setup.Source.lemma_10_5
+#print axioms NewProof.Selmer.Triples.Setup.Patch.Enlargement.lemma_10_6
+#print axioms NewProof.Temporary.PT.archimedean_trace
+#print axioms NewProof.Temporary.ArithmeticTheorems.cohomological
+#print axioms NewProof.Number.selmer_input
+#print axioms NewProof.Diagonal.matrix_perfect
+#print axioms NewProof.Diagonal.encode_eq_iff
+#print axioms NewProof.Diagonal.encode_surjective
+#print axioms NewProof.Diagonal.fixed_frobenius_pairing
+#print axioms NewProof.Local.normalized_orientation
+#print axioms NewProof.Local.Orientation.chebotarev
+#print axioms NewProof.Residual.matrix_perfect
+#print axioms NewProof.Residual.ker_encode
+#print axioms NewProof.Residual.traceEquiv_apply
+#print axioms NewProof.Residual.traceEquiv_twist
+#print axioms NewProof.Selmer.Standard.Compact.nine_term
+#print axioms NewProof.Number.selmer_compact_input
+#print axioms NewProof.SectionFive.lemma_5_1
+#print axioms NewProof.SectionFive.lemma_5_2
+#print axioms NewProof.SectionFive.lemma_5_3
+#print axioms NewProof.Bootstrap.Parameters.lemma_6_3_at_inertia
+#print axioms NewProof.Number.lemma_8_2
+#print axioms NewProof.SectionFive.obstruction_independent
+#print axioms NewProof.SectionTwo.local_trace
+#print axioms NewProof.SectionTwo.orthogonal_iff
+#print axioms NewProof.SectionTwo.mem_dualSelmer
+#print axioms NewProof.SectionTwo.correction_formula
+#print axioms NewProof.SectionTwo.change_representatives
+#print axioms NewProof.SectionTwo.correct
+#print axioms NewProof.SectionTwo.correct_quotient
+#print axioms NewProof.SectionTwo.number_correction
+#print axioms NewProof.Number.selmer_canonical_input
+#print axioms NewProof.SectionSeven.lemma_7_1_fixed
+#print axioms NewProof.SectionSeven.lemma_7_1_mixed
+#print axioms NewProof.SectionSeven.lemma_7_1_equal
+#print axioms NewProof.SectionSeven.lemma_7_2_i
+#print axioms NewProof.SectionSeven.lemma_7_2_ii
+#print axioms NewProof.SectionSeven.tested_iff
+#print axioms NewProof.SectionSeven.tested_congr
+#print axioms NewProof.SectionSeven.lemma_7_3
+#print axioms NewProof.SectionSeven.class_pairing
+#print axioms NewProof.SectionSeven.proposition_7_4
+#print axioms NewProof.Number.lemma_8_1
+#print axioms NewProof.Number.norm_choices
+#print axioms NewProof.Number.lemma_8_2_quotient
+#print axioms NewProof.Temporary.ArithmeticTheorems.at_given
+#print axioms NewProof.Local.lemma_9_1
+#print axioms NewProof.Local.lemma_9_1_uniform
+#print axioms NewProof.Local.given_point_family
+#print axioms NewProof.Local.Family.conditions
+#print axioms NewProof.Local.lemma_9_2_complex
+#print axioms NewProof.Local.lemma_9_2_real
+#print axioms NewProof.Local.lemma_9_2_away
+#print axioms NewProof.Local.PrimaryTame.given
+#print axioms NewProof.Local.Orientation.lemma_9_3
+#print axioms NewProof.Local.lemma_9_3
+#print axioms NewProof.SectionTwo.arbitrary_section
+#print axioms NewProof.Framed.rank_coordinates
+#print axioms NewProof.Framed.unique_nearby
+#print axioms NewProof.Framed.determine_lift
+#print axioms NewProof.Framed.theorem_3_1
+#print axioms NewProof.SectionSeven.integral_trace
+#print axioms NewProof.SectionSeven.reductionEquiv_mk
+#print axioms NewProof.SectionSeven.reductionEquiv_conjugate
+#print axioms NewProof.SectionSeven.traceMap_mk
+#print axioms NewProof.SectionSeven.perfectTrace_twist
+#print axioms NewProof.SectionSeven.perfectTrace_transpose
+#print axioms NewProof.Number.lemma_8_2_given
+#print axioms NewProof.Number.rank_one
+#print axioms NewProof.Graded.lemma_6_1
+#print axioms NewProof.Number.proposition_6_2_given
+#print axioms NewProof.Number.proposition_6_2_exact
+#print axioms NewProof.Number.Uniform.any_embeddings
+#print axioms NewProof.Number.Uniform.reorient
+#print axioms NewProof.Number.proposition_9_4_standard
+#print axioms NewProof.Number.proposition_10_1_standard
+#print axioms NewProof.Number.via_propositions
+#print axioms NewProof.Number.canonical_reduction
+#print axioms NewProof.Number.theorem_1_1_canonical
+#print axioms NewProof.Number.lemma_8_2_at_marks
+#print axioms NewProof.Graded.lemma_6_1_complete
+#print axioms NewProof.Window.Integral.lemma_2_2
+#print axioms NewProof.Window.Family.mul_vanishes
+#print axioms NewProof.Number.unified_compact
+#print axioms NewProof.Number.theorem_1_1_unified
+#print axioms NewProof.Number.unified_input
+#print axioms NewProof.Number.unified_laws
+#print axioms NewProof.Selmer.Unified.trace_identity
+#print axioms NewProof.Selmer.Unified.PT_surjective
+#print axioms NewProof.Selmer.Unified.quotient_laws
+#print axioms NewProof.Selmer.Unified.toTemporary
+#print axioms NewProof.Window.Family.killed_by_powers
+#print axioms NewProof.Window.Family.finite_trace
+#print axioms NewProof.Window.Integral.cartier_comparison
+#print axioms NewProof.Number.quotient_cyclo_lc
+#print axioms NewProof.Number.lemma_2_2
+#print axioms NewProof.Number.proposition_6_2_arbitrary_given
+#print axioms NewProof.Number.proposition_6_2_arbitrary
+#print axioms NewProof.Local.Lattice.canonical
+#print axioms NewProof.Local.Lattice.sign_rank
+#print axioms NewProof.Local.Family.sign_rank
+#print axioms NewProof.Number.rank_formula
+#print axioms NewProof.Number.Approximation.at_prime
+#print axioms NewProof.Number.AtHeight.explicit
+#print axioms NewProof.Number.Uniform.explicit
+#print axioms NewProof.Number.RankFormula.numerical
+#print axioms NewProof.Number.restriction_to_prime
+#print axioms NewProof.Number.exact_charts
+#print axioms NewProof.Number.ExactHeight.toAtHeight
+#print axioms NewProof.Number.FiniteApproximations.uniform
+#print axioms NewProof.Number.finite_iff_uniform
+#print axioms NewProof.Number.proposition_9_4_exact
+#print axioms NewProof.Number.proposition_10_1_exact
+#print axioms NewProof.Number.by_exact_propositions
+#print axioms NewProof.Number.PrescribedVariables.anchor
+#print axioms NewProof.Number.PrescribedVariables.specialization
+#print axioms NewProof.Number.lemma_6_3_arbitrary
+#print axioms NewProof.Number.lemma_8_2_for_list
+#print axioms NewProof.Number.lemma_8_2_arbitrary
+#print axioms NewProof.Selmer.Triples.Setup.Source.Global.balance
+#print axioms NewProof.Selmer.Triples.Setup.Patch.select
+#print axioms NewProof.Selmer.Triples.Setup.freeze
+#print axioms NewProof.Selmer.descent_to_integral
+#print axioms NewProof.Selmer.Triples.Setup.FixedSeed.Cohomology.can_enlarge
+#print axioms NewProof.Selmer.Support.successor
+#print axioms NewProof.Selmer.Support.fixed_result
+#print axioms NewProof.Selmer.Triples.number_field_precision
+#print axioms NewProof.Selmer.Triples.Precision.choose_height
+#print axioms NewProof.Selmer.Number.quotient_lift
+#print axioms NewProof.Coefficients.compatible
+#print axioms NewProof.Coefficients.lift_frame
+#print axioms NewProof.Coefficients.mod_square
+#print axioms NewProof.Coefficients.remark_1_2
+#print axioms NewProof.Number.StandardArithmetic.single
+#print axioms NewProof.Number.standard_input
+#print axioms NewProof.Number.standard_laws
+#print axioms NewProof.Selmer.Unified.StandardTheorems.single
+#print axioms NewProof.Selmer.Unified.FixedReciprocity.all
+#print axioms NewProof.Selmer.Unified.localize_eq
+#print axioms NewProof.Selmer.Unified.CommonAt.transfer
+#print axioms NewProof.Selmer.Unified.GlobalAt.transfer
+#print axioms NewProof.Selmer.Unified.fromRemaining
+#print axioms NewProof.Selmer.Unified.Presentation.lim_ordinary
+#print axioms NewProof.Selmer.Unified.Presentation.high_ordinary
+

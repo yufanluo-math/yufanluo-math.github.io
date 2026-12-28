@@ -1,0 +1,49 @@
+import GlobalProof.CurveArithmetic
+import GlobalProof.EndNumber
+import GlobalProof.Equal
+
+/-!
+# Theorem 1.1 of GlobalFieldLifting-Revised
+
+An explicit global field dichotomy and three separate lists of literature
+inputs. The conclusion is common to the three cases and uses the actual
+absolute Galois group, the ring of integers and a single finite support.
+-/
+noncomputable section
+namespace GlobalProof
+open Matrix FF
+open scoped MatrixGroups
+set_option maxRecDepth 10000
+set_option maxHeartbeats 5200000
+set_option synthInstance.maxHeartbeats 210000
+
+def IsGlobal (K : Type) [Field K] : Prop :=
+  NumberField K ∨ ∃ (F : Type) (_ : Field F) (_ : Finite F) (_ : Algebra (RatFunc F) K),
+    FunctionField F K
+
+/-- Explicit branch-dependent literature statements. In particular, no
+framed deformation theorem at a prime over p occurs in the curve case. -/
+structure Literature (K : Type) [Field K] (p : ℕ) [Fact p.Prime] : Prop where
+  number : ∀ [NumberField K], NewProof.Framed.BIP ∧ NewProof.Number.StandardArithmetic K p
+  equal : ∀ (F : Type) [Field F] [Finite F] [Algebra (RatFunc F) K] [FunctionField F K],
+    ringChar K = p → Boeckle17 K p
+  curve : ∀ (F : Type) [Field F] [Finite F] [Algebra (RatFunc F) K] [FunctionField F K],
+    ∀ h : ringChar K ≠ p, Rosen913A K ∧ DualityAtCompletions F h
+
+theorem theorem_1_1 (K k : Type) [Field K] [Field k] [Finite k]
+    [TopologicalSpace k] [DiscreteTopology k] (p : ℕ) [Fact p.Prime] [CharP k p]
+    (global : IsGlobal K) (lit : Literature K p) (n : ℕ) (hn : 1 ≤ n)
+    (ρ : Field.absoluteGaloisGroup K →* GL (Fin n) k) (hc : Continuous ρ) :
+    Conclusion p ρ := by
+  rcases global with nf | ⟨F,ff,fin,alg,ffk⟩
+  · let : NumberField K := nf
+    obtain ⟨bip,ar⟩ := lit.number
+    exact number_field bip ar hc
+  · by_cases h : ringChar K = p
+    · exact equal_characteristic F (lit.equal F h) hn hc
+    · obtain ⟨cheb,du⟩ := lit.curve F h
+      exact curve_1_1 F h cheb du hc
+
+#print axioms theorem_1_1
+end GlobalProof
+end
