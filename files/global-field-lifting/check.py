@@ -52,6 +52,24 @@ for archive, count in expected.items():
                 for d in obj('lake-manifest.json')['packages']),archive)
     if archive=='NumberFields.tar.xz':
         recorded('Statement.log','NumberFieldLifting.theorem_1_1')
+        recorded('evidence/nf-prove.log','NumberClaim.proved')
+        r=obj('evidence/empty.json')
+        require(r['root']=='NumberClaim.proved' and r['statement']=='NumberClaim.target'
+                and set(r['axioms'])==allowed and r['status']=='PASS'
+                and r['imports']==r['trust_level']==0,archive)
+        require(set(r['sources'])=={'NumberClaim.lean','ProveNumber.lean','NumberEmpty.lean'},archive)
+        require(set(r['logs'])=={'nf-claim.log','nf-prove.log','nf-empty.log'},archive)
+        for fn,h in r['sources'].items():
+            require(digest(read(fn))==h,fn)
+        for fn,h in r['logs'].items():
+            require(digest(read('evidence/'+fn))==h,fn)
+        require('from_empty.py' in obj('FILES.sha256.json'),archive)
+        total=r['all_reachable_declarations']
+        require(read('evidence/nf-empty.log').decode().rstrip().endswith(
+            f'PASS NumberClaim.proved from empty environment, {total} declarations, 3 axioms, 0 imports'),archive)
+        for src,link in [('NumberClaim.lean','NumberClaim.txt'),('ProveNumber.lean','ProveNumber.txt'),
+                         ('NumberEmpty.lean','NumberEmpty.txt'),('evidence/nf-empty.log','NFReplay.txt')]:
+            require(read(src)==(base/'records'/link).read_bytes(),link)
     if archive=='FunctionFields.tar.xz':
         recorded('evidence/ProveClaim.log','LiftingClaim.proved')
         r=obj('evidence/empty.json')

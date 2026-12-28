@@ -1,0 +1,106 @@
+import Lean.CoreM
+import Lean.Replay
+import Lean.Util.FoldConsts
+
+/-!
+Replay the exact, closed mathematical theorem in a new Lean kernel environment.
+The input environment is used solely as a store of declaration data. The output
+environment has no imports. No precomputed axiom cache is used in this traversal.
+-/
+open Lean
+namespace CleanKernel
+
+def root : Name := `NumberClaim.proved
+def spec : Name := `NumberClaim.target
+def allowed : List Name := [`propext, `Classical.choice, `Quot.sound]
+def emit (s : String) : IO Unit := do
+  IO.println s
+  (← IO.getStdout).flush
+
+structure Closure where
+  indices : Std.HashMap Name Nat := {}
+  rows : Array (Nat × Nat × Name) := #[]
+  axioms : NameSet := {}
+  deriving Inhabited
+
+/-- First and last module index needed for a declaration. Sorting by the
+first and tracking the running maximum of the second gives replay batches
+closed under references, including constructors and mutual inductives. -/
+partial def visit (env : Environment) (n : Name) : StateRefT Closure IO Nat := do
+  if let some i := (← get).indices[n]? then return i
+  let some d := env.toKernelEnv.find? n | throw <| IO.userError s!"unknown constant {n}"
+  let some idx := env.getModuleIdxFor? n | throw <| IO.userError s!"unknown module for {n}"
+  let i := idx.toNat
+  if d.isUnsafe || d.isPartial || n == `sorryAx then
+    throw <| IO.userError s!"unsafe, partial or placeholder: {n}"
+  if d.isAxiom then
+    unless allowed.contains n do throw <| IO.userError s!"additional axiom: {n}"
+    modify fun c => { c with axioms := c.axioms.insert n }
+  modify fun c => { c with indices := c.indices.insert n i }
+  let mut hi := i
+  if let .inductInfo info := d then
+    for k in info.all do hi := max hi (← visit env k)
+  for k in d.getUsedConstantsAsSet do hi := max hi (← visit env k)
+  modify fun c => {c with rows := c.rows.push (i,hi,n)}
+  return i
+
+def same (old new : Environment) (n : Name) : IO Unit := do
+  let some a := old.toKernelEnv.find? n | throw <| IO.userError s!"no original for {n}"
+  let some b := new.toKernelEnv.find? n | throw <| IO.userError s!"not replayed {n}"
+  unless a.name == b.name && a.levelParams == b.levelParams && a.type == b.type &&
+      a.value? true == b.value? true && a.isAxiom == b.isAxiom do
+    throw <| IO.userError s!"different declaration: {n}"
+
+def run (env : Environment) (verify : Bool) : IO Unit := do
+  let some a := env.toKernelEnv.find? root | throw <| IO.userError "missing closed theorem"
+  unless a.isTheorem && a.levelParams.isEmpty && a.type == mkConst spec do
+    throw <| IO.userError "unexpected type of the theorem"
+  emit s!"ROOT {root} : {spec}"
+  let (_,c) ← (visit env root).run {}
+  unless c.indices.size == c.rows.size && c.indices.contains spec &&
+      c.indices.contains `NumberFieldLifting.theorem_1_1 do
+    throw <| IO.userError "incomplete closure"
+  let init ← importModules #[{module := `Init}] {} 0
+  for ax in allowed do
+    unless c.axioms.contains ax do throw <| IO.userError s!"missing axiom: {ax}"
+    same init env ax
+    emit s!"AXIOM {ax} (matched Init)"
+  emit s!"CLOSURE {c.rows.size} declarations, {c.axioms.toList.length} axioms"
+  if !verify then return
+  let empty ← mkEmptyEnvironment 0
+  unless empty.header.moduleNames.isEmpty && empty.header.imports.isEmpty do
+    throw <| IO.userError "expected empty environment"
+  let mut e := empty
+  emit "START trust level 0, empty environment, no imports"
+  let sorted := c.rows.qsort fun a b => a.1 < b.1
+  let mut batch : Std.HashMap Name ConstantInfo := {}
+  let mut hi := 0
+  let mut count := 0
+  for pos in [:sorted.size] do
+    let (i,need,n) := sorted[pos]!
+    if (empty.toKernelEnv.find? n).isSome then throw <| IO.userError s!"pre-existing {n}"
+    let some ci := env.toKernelEnv.find? n | throw <| IO.userError s!"lost {n}"
+    hi := max hi need
+    batch := batch.insert n ci
+    let last := pos+1 == sorted.size
+    if last || (batch.size >= 7000 && i >= hi && sorted[pos+1]!.1 > i) then
+      e ← e.replay batch
+      count := count + batch.size
+      batch := {}
+      emit s!"REPLAY {count} / {sorted.size}, through module {env.header.moduleNames[i]!}"
+  unless count == c.indices.size && batch.isEmpty do
+    throw <| IO.userError "replay count mismatch"
+  for (_,_,n) in sorted do same env e n
+  unless e.header.moduleNames.isEmpty && e.header.imports.isEmpty do
+    throw <| IO.userError "unexpected import"
+  emit s!"PASS {root} from empty environment, {count} declarations, 3 axioms, 0 imports"
+
+end CleanKernel
+
+def main (args : List String) : IO UInt32 := do
+  unless args == ["replay"] || args == ["scan"] do
+    throw <| IO.userError "expected scan or replay"
+  initSearchPath (← findSysroot)
+  let env ← importModules #[{module := `ProveNumber}] {} 0
+  CleanKernel.run env (args == ["replay"])
+  return 0

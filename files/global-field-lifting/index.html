@@ -43,9 +43,9 @@ nav a:first-child{width:100%}header{padding:1.5em 0}.entry h3{display:inline-blo
 <div class="split">
 <div><h3>Number fields</h3>
 <code>NumberFieldLifting.theorem_1_1</code>
-<p>The predicate <code>HasLift</code> specifies the coefficient extension, integral representation, reduction and finite ramification.</p>
+<p>The <a href="records/NumberClaim.txt">independent statement</a> imports only Mathlib. The recorded kernel replay starts from an empty environment and checks 156,878 declarations.</p>
 <a href="NumberFields.tar.xz" download>Download the number field proof</a>
-<div class="record"><a href="records/NFConclusion.txt">Conclusion</a><a href="records/NFMain.txt">Proof</a><a href="records/NumberFieldAxioms.txt">Lean output</a></div></div>
+<div class="record"><a href="records/NFConclusion.txt">Conclusion</a><a href="records/NFMain.txt">Proof</a><a href="records/NumberFieldAxioms.txt">Lean output</a><a href="records/NFReplay.txt">Replay log</a></div></div>
 <div><h3>Global function fields, char <i>K</i> ≠ <i>p</i></h3>
 <code>LiftingClaim.proved</code>
 <p>The statement imports only Mathlib. The recorded kernel replay starts from an empty environment and checks 99,170 declarations.</p>
@@ -63,7 +63,10 @@ nav a:first-child{width:100%}header{padding:1.5em 0}.entry h3{display:inline-blo
 <p>The first command checks the source inventory only. The remaining commands fetch the dependencies and run the project’s proof checks. A full build can take substantial time, memory and disk space.</p>
 <details class="instructions"><summary>Number fields</summary><pre>python3 -I verify_source.py --inventory-only
 lake exe cache get
-lake env python3 verify_source.py --jobs 1</pre></details><details class="instructions"><summary>Function fields in characteristic different from p</summary><pre>python3 -I verify.py --inventory-only
+lake env python3 verify_source.py --jobs 1
+lake env python3 from_empty.py</pre>
+<p>After the source verification succeeds, the last command compiles <a href="records/NumberClaim.txt"><code>NumberClaim.lean</code></a> with Mathlib alone. <a href="records/ProveNumber.txt"><code>ProveNumber.lean</code></a> then derives the statement from <code>NumberFieldLifting.theorem_1_1</code>. Finally, <a href="records/NumberEmpty.txt"><code>NumberEmpty.lean</code></a> replays the proof and its dependencies in an empty Lean kernel environment at trust level zero.</p>
+</details><details class="instructions"><summary>Function fields in characteristic different from p</summary><pre>python3 -I verify.py --inventory-only
 lake exe cache get
 lake env python3 verify.py --jobs 1 --group-starts
 lake env python3 from_empty.py</pre></details><details class="instructions"><summary>Paper project</summary><pre>python3 -I verify.py --inventory-only

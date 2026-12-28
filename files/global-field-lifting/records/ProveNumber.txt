@@ -1,0 +1,20 @@
+import NumberClaim
+import NumberFieldDirect
+
+namespace NumberClaim
+set_option autoImplicit false
+set_option Elab.async false
+set_option maxHeartbeats 5200000
+set_option maxRecDepth 10000
+theorem proved : target := by
+  intro K k _ _ _ _ n
+  let : TopologicalSpace k := ⊥
+  let : DiscreteTopology k := ⟨rfl⟩
+  intro bar cont
+  exact NumberFieldLifting.theorem_1_1 K k n bar cont
+
+#check NumberFieldLifting.theorem_1_1
+#print axioms NumberFieldLifting.theorem_1_1
+#check proved
+#print axioms proved
+end NumberClaim

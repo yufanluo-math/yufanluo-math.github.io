@@ -1,0 +1,25 @@
+ROOT NumberClaim.proved : NumberClaim.target
+AXIOM propext (matched Init)
+AXIOM Classical.choice (matched Init)
+AXIOM Quot.sound (matched Init)
+CLOSURE 156878 declarations, 3 axioms
+START trust level 0, empty environment, no imports
+REPLAY 7212 / 156878, through module Init.Grind.Ring.CommSolver
+REPLAY 14212 / 156878, through module Mathlib.Algebra.Group.Hom.Basic
+REPLAY 21229 / 156878, through module Mathlib.Tactic.FieldSimp.Lemmas
+REPLAY 28254 / 156878, through module Mathlib.Algebra.Group.Action.Pointwise.Set.Basic
+REPLAY 35314 / 156878, through module Mathlib.Algebra.Algebra.Hom
+REPLAY 42322 / 156878, through module Mathlib.Tactic.Module
+REPLAY 49325 / 156878, through module Mathlib.Algebra.Polynomial.Degree.Support
+REPLAY 56367 / 156878, through module Mathlib.CategoryTheory.Limits.Shapes.FiniteLimits
+REPLAY 63389 / 156878, through module Mathlib.Topology.ContinuousOn
+REPLAY 70416 / 156878, through module Mathlib.GroupTheory.Sylow
+REPLAY 77417 / 156878, through module Mathlib.LinearAlgebra.Dimension.OrzechProperty
+REPLAY 84420 / 156878, through module Mathlib.Topology.Order.MonotoneConvergence
+REPLAY 91465 / 156878, through module Mathlib.Analysis.SpecificLimits.Normed
+REPLAY 98539 / 156878, through module Mathlib.Analysis.BoxIntegral.UnitPartition
+REPLAY 105580 / 156878, through module Mathlib.NumberTheory.Padics.PadicNumbers
+REPLAY 112661 / 156878, through module Mathlib.NumberTheory.NumberField.Completion.InfinitePlace
+REPLAY 156877 / 156878, through module NumberFieldDirect
+REPLAY 156878 / 156878, through module ProveNumber
+PASS NumberClaim.proved from empty environment, 156878 declarations, 3 axioms, 0 imports
