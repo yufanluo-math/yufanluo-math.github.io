@@ -1,0 +1,9 @@
+def LocalClaim.target : Prop :=
+∀ (K : Type) [inst : Field K] [inst_1 : TopologicalSpace K] [IsTopologicalDivisionRing K] [T2Space K]
+  [LocallyCompactSpace K],
+  ¬DiscreteTopology K →
+    ∀ (p : ℕ) [inst_5 : Fact (Nat.Prime p)] (k : Type) [inst_6 : Field k] [Finite k] [CharP k p] (n : ℕ),
+      1 ≤ n →
+        ∀ (r : Gal(AlgebraicClosure K/K) →* (Matrix (Fin n) (Fin n) k)ˣ),
+          Continuous ⇑r →
+            ∃ R, Continuous ⇑R ∧ ∀ (g : Gal(AlgebraicClosure K/K)), WittVector.constantCoeff.mapMatrix ↑(R g) = ↑(r g)

@@ -1,0 +1,29 @@
+{
+  "all_reachable_declarations": 99334,
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "imports": 0,
+  "lean": "Lean (version 4.36.0-rc1, arm64-apple-darwin24.6.0, commit c9afcddf514a6772bd4d649f7cfc04eff0b9f15e, Release)",
+  "logs": {
+    "local-claim.log": "630bf109aaa9d63fe747d7ed72dc4b1e8e463f5906954142ddd7f7a053183af9",
+    "local-empty.log": "2518ef36a959a099671d8f983e1361fc8611394790eacaf6bf1152401845b709",
+    "local-prove.log": "1262f0e48760f21bf90d3318d27c89b40f2df4018b1caef45ce08a19a6905131"
+  },
+  "mathlib": "5b040b83e23fa9897cf3e3be7ba34775eda1093d",
+  "root": "LocalClaim.proved",
+  "source_inventory": "e60d96faea8c89f5e2caac89babae376e8a77493a3dc1c8a53bcbcfb8e851271",
+  "sources": {
+    "LocalClaim.lean": "39e077772222c92583a442512f9c0621949c3fe2bf37e60ca87f255f1ddd8766",
+    "LocalEmpty.lean": "d72263f7f4296100c8e933781d4f786e92a0685cdcf8b3622d8f0cd142775a06",
+    "ProveLocal.lean": "bbea4a0007540e37ea262dd6ae7754a974d22e5701fcce21ea9439deec410322"
+  },
+  "statement": "LocalClaim.target",
+  "status": "PASS",
+  "theorem": "FullManuscript.Verified.theorem_1_1",
+  "trust_level": 0,
+  "verified_main_object": "a92a767279fd798bdb7343e1ec39080ae6217841ceae8a92433b3bba5bd0ced1",
+  "verified_main_source": "27fce0c96252359f0fa49fb2850dbdf443656704e0660989078799366a129db3"
+}

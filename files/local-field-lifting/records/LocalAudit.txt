@@ -1,0 +1,94 @@
+LocalLift.Schmid.schmidExistence.{u} (p : ℕ) [Fact (Nat.Prime p)] : FullS2.SchmidExistence p
+FullManuscript.Verified.proposition_2_1.{u} (p : ℕ) [Fact (Nat.Prime p)] (k : Type u) [Field k] [Finite k] [CharP k p] :
+  FiniteSimpleInputBridge.FiniteSolvableSimpleInput WittVector.constantCoeff ↑p
+LocalLift.Classification.topological_trichotomy.{u} {K : Type u} [Field K] [TopologicalSpace K]
+  [IsTopologicalDivisionRing K] [T2Space K] [LocallyCompactSpace K] (hd : ¬DiscreteTopology K) :
+  Classification.CompatibleNonarchimedean K ∨
+    (∃ e, Continuous ⇑e ∧ Continuous ⇑e.symm) ∨ ∃ e, Continuous ⇑e ∧ Continuous ⇑e.symm
+FullManuscript.Verified.localFieldClassification.{u} : FullManuscript.Main.LocalFieldClassification
+FullManuscript.Verified.theorem_1_1 : Arithmetic.AllLocalFieldsWittLiftingStatement
+FullManuscript.Verified.matrix_lift (K : Type) [Field K] [TopologicalSpace K] [IsTopologicalDivisionRing K] [T2Space K]
+  [LocallyCompactSpace K] (hK : ¬DiscreteTopology K) (p : ℕ) [Fact (Nat.Prime p)] (k : Type) [Field k] [Finite k]
+  [CharP k p] (n : ℕ) (hn : 1 ≤ n) (ρbar : Field.absoluteGaloisGroup K →* Arithmetic.MatrixGroup k n) :
+  Continuous ⇑ρbar →
+    ∃ ρ, Continuous ⇑ρ ∧ ∀ (g : Field.absoluteGaloisGroup K), WittVector.constantCoeff.mapMatrix ↑(ρ g) = ↑(ρbar g)
+FullManuscript.Verified.matrix_lift_entries (K : Type) [Field K] [TopologicalSpace K] [IsTopologicalDivisionRing K]
+  [T2Space K] [LocallyCompactSpace K] (hK : ¬DiscreteTopology K) (p : ℕ) [Fact (Nat.Prime p)] (k : Type) [Field k]
+  [Finite k] [CharP k p] (n : ℕ) (hn : 1 ≤ n) (ρbar : Field.absoluteGaloisGroup K →* (Matrix (Fin n) (Fin n) k)ˣ) :
+  Continuous ⇑ρbar →
+    ∃ ρ, Continuous ⇑ρ ∧ ∀ (g : Field.absoluteGaloisGroup K) (i j : Fin n), (↑(ρ g) i j).coeff 0 = ↑(ρbar g) i j
+def LocalLift.FullS2.SchmidExistence.{v} : (p : ℕ) → [Fact (Nat.Prime p)] → Prop :=
+fun p [Fact (Nat.Prime p)] =>
+  ∀ (e : Type v) [inst_1 : Field e] [Finite e] [CharP e p] (H : Type v) [inst_4 : Group H] [Finite H]
+    [Group.IsSolvable H] (V : Type v) [inst_7 : AddCommGroup V] [inst_8 : Module e V] [FiniteDimensional e V]
+    (σ : Representation e H V),
+    IsSimpleModule (MonoidAlgebra e H) σ.asModule → Nonempty (AlgebraicLatticeLift.Lift WittVector.constantCoeff (↑p) σ)
+structure LocalLift.AlgebraicLatticeLift.Lift.{u, v, w, z} {R : Type u} {k : Type v} {G : Type z} [CommRing R] [Field k]
+  [Monoid G] (π : R →+* k) (ϖ : R) {V : Type w} [AddCommGroup V] [Module k V] (σ : Representation k G V) :
+  Type (max (max (u + 1) (w + 1)) z)
+number of parameters: 12
+fields:
+  LocalLift.AlgebraicLatticeLift.Lift.Carrier : Type (max u w)
+  LocalLift.AlgebraicLatticeLift.Lift.carrierGroup : AddCommGroup self.Carrier
+  LocalLift.AlgebraicLatticeLift.Lift.carrierModule : Module R self.Carrier
+  LocalLift.AlgebraicLatticeLift.Lift.carrierFree : Module.Free R self.Carrier
+  LocalLift.AlgebraicLatticeLift.Lift.carrierFinite : Module.Finite R self.Carrier
+  LocalLift.AlgebraicLatticeLift.Lift.action : Representation R G self.Carrier
+  LocalLift.AlgebraicLatticeLift.Lift.reduction : Blocks.Reduction π self.action σ
+  LocalLift.AlgebraicLatticeLift.Lift.kernel : ∀ (x : self.Carrier), self.reduction.map x = 0 ↔ ∃ y, ϖ • y = x
+  LocalLift.AlgebraicLatticeLift.Lift.rank_eq : Module.finrank R self.Carrier = Module.finrank k V
+constructor:
+  LocalLift.AlgebraicLatticeLift.Lift.mk.{u, v, w, z} {R : Type u} {k : Type v} {G : Type z} [CommRing R] [Field k]
+    [Monoid G] {π : R →+* k} {ϖ : R} {V : Type w} [AddCommGroup V] [Module k V] {σ : Representation k G V}
+    (Carrier : Type (max u w)) [carrierGroup : AddCommGroup Carrier] [carrierModule : Module R Carrier]
+    [carrierFree : Module.Free R Carrier] [carrierFinite : Module.Finite R Carrier]
+    (action : Representation R G Carrier) (reduction : Blocks.Reduction π action σ)
+    (kernel : ∀ (x : Carrier), reduction.map x = 0 ↔ ∃ y, ϖ • y = x)
+    (rank_eq : Module.finrank R Carrier = Module.finrank k V) : AlgebraicLatticeLift.Lift π ϖ σ
+def LocalLift.FiniteSimpleInputBridge.FiniteSolvableSimpleInput.{u, v, w} : {R : Type u} →
+  {k : Type v} → [inst : CommRing R] → [inst_1 : Field k] → (R →+* k) → R → Prop :=
+fun {R} {k} [CommRing R] [Field k] π ϖ =>
+  ∀ (H : Type w) [inst_2 : Group H] [Finite H] [Group.IsSolvable H] (W : Type w) [inst_5 : AddCommGroup W]
+    [inst_6 : Module k W] [FiniteDimensional k W] (σ : Representation k H W),
+    IsSimpleModule (MonoidAlgebra k H) σ.asModule → ∃ L, AlgebraicLatticeLift.EndomorphismsLift L
+def FullManuscript.Main.LocalFieldClassification.{u} : Prop :=
+∀ (K : Type u) [inst : Field K] [inst_1 : TopologicalSpace K] [IsTopologicalDivisionRing K] [T2Space K]
+  [LocallyCompactSpace K],
+  ¬DiscreteTopology K → LocalFieldHypotheses.Nonarchimedean K ∨ Nonempty (K ≃+* ℝ) ∨ Nonempty (K ≃+* ℂ)
+def LocalLift.LocalFieldHypotheses.Nonarchimedean.{u_1} : (K : Type u_1) → [Field K] → Prop :=
+fun K [Field K] => ∃ v, CompleteSpace K ∧ Finite (Valued.ResidueField K) ∧ Function.Surjective ⇑Valued.v
+def LocalLift.Classification.CompatibleNonarchimedean.{u_1} : (F : Type u_1) →
+  [Field F] → [t : TopologicalSpace F] → Prop :=
+fun F [Field F] [t : TopologicalSpace F] =>
+  ∃ v, v.toTopologicalSpace = t ∧ CompleteSpace F ∧ Finite (Valued.ResidueField F) ∧ Function.Surjective ⇑Valued.v
+def LocalLift.Arithmetic.AllLocalFieldsWittLiftingStatement.{u, v} : Prop :=
+∀ (K : Type u) [inst : Field K] [inst_1 : TopologicalSpace K] [IsTopologicalDivisionRing K] [T2Space K]
+  [LocallyCompactSpace K],
+  ¬DiscreteTopology K →
+    ∀ (p : ℕ) [inst_5 : Fact (Nat.Prime p)] (k : Type v) [inst_6 : Field k] [Finite k] [CharP k p] (n : ℕ),
+      1 ≤ n →
+        ∀ (ρbar : Field.absoluteGaloisGroup K →* Arithmetic.MatrixGroup k n),
+          Continuous ⇑ρbar → Arithmetic.HasWittLift ρbar
+def LocalLift.Arithmetic.HasWittLift.{u, v} : {p : ℕ} →
+  [Fact (Nat.Prime p)] →
+    {k : Type v} →
+      [inst : CommRing k] →
+        {K : Type u} →
+          [inst_1 : Field K] → {n : ℕ} → (Field.absoluteGaloisGroup K →* Arithmetic.MatrixGroup k n) → Prop :=
+fun {p} [Fact (Nat.Prime p)] {k} [CommRing k] {K} [Field K] {n} ρbar =>
+  ∃ ρ, Continuous ⇑ρ ∧ ∀ (g : Field.absoluteGaloisGroup K), WittVector.constantCoeff.mapMatrix ↑(ρ g) = ↑(ρbar g)
+@[reducible] def LocalLift.Arithmetic.MatrixGroup.{u_1} : (R : Type u_1) → [CommRing R] → ℕ → Type u_1 :=
+fun R [CommRing R] n => (Matrix (Fin n) (Fin n) R)ˣ
+def LocalLift.Arithmetic.wittTopology.{v} : (p : ℕ) →
+  [Fact (Nat.Prime p)] → (k : Type v) → [CommRing k] → TopologicalSpace (WittVector p k) :=
+fun p [Fact (Nat.Prime p)] k [CommRing k] => (Ideal.span {↑p}).adicTopology
+def Field.absoluteGaloisGroup.{u_1} : (K : Type u_1) → [Field K] → Type u_1 :=
+fun K [Field K] => Gal(AlgebraicClosure K/K)
+'LocalLift.Schmid.schmidExistence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FullManuscript.Verified.proposition_2_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalLift.Classification.topological_trichotomy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FullManuscript.Verified.localFieldClassification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FullManuscript.Verified.theorem_1_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FullManuscript.Verified.matrix_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FullManuscript.Verified.matrix_lift_entries' depends on axioms: [propext, Classical.choice, Quot.sound]
+Schmid, local field classification and Theorem 1.1 roots=7 visited=99335 axioms=[Quot.sound, Classical.choice, propext]

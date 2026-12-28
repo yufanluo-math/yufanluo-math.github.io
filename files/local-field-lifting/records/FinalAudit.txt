@@ -1,0 +1,53 @@
+import KernelDependencyAudit
+import VerifiedMain
+
+/-! Type checks against the original unmodified predicates. The dependency
+traversal below checks declaration bodies independently of #print axioms. -/
+open LocalLift FullManuscript.Verified
+
+example (p : ℕ) [Fact p.Prime] : FullS2.SchmidExistence.{0} p :=
+  Schmid.schmidExistence p
+
+example : FullManuscript.Main.LocalFieldClassification.{0} :=
+  localFieldClassification
+
+example : Arithmetic.AllLocalFieldsWittLiftingStatement.{0,0} :=
+  theorem_1_1
+
+#check Schmid.schmidExistence
+#check proposition_2_1
+#check Classification.topological_trichotomy
+#check localFieldClassification
+#check theorem_1_1
+#check matrix_lift
+#check matrix_lift_entries
+#print FullS2.SchmidExistence
+#print AlgebraicLatticeLift.Lift
+#print FiniteSimpleInputBridge.FiniteSolvableSimpleInput
+#print FullManuscript.Main.LocalFieldClassification
+#print LocalFieldHypotheses.Nonarchimedean
+#print Classification.CompatibleNonarchimedean
+#print Arithmetic.AllLocalFieldsWittLiftingStatement
+#print Arithmetic.HasWittLift
+#print Arithmetic.MatrixGroup
+#print Arithmetic.wittTopology
+#print Field.absoluteGaloisGroup
+#print axioms Schmid.schmidExistence
+#print axioms proposition_2_1
+#print axioms Classification.topological_trichotomy
+#print axioms localFieldClassification
+#print axioms theorem_1_1
+#print axioms matrix_lift
+#print axioms matrix_lift_entries
+
+open Lean Elab Command in
+run_cmd do
+  ManuscriptAudit.check #[
+    `LocalLift.Schmid.schmidExistence,
+    `FullManuscript.Verified.proposition_2_1,
+    `LocalLift.Classification.topological_trichotomy,
+    `FullManuscript.Verified.localFieldClassification,
+    `FullManuscript.Verified.theorem_1_1,
+    `FullManuscript.Verified.matrix_lift,
+    `FullManuscript.Verified.matrix_lift_entries
+  ] "Schmid, local field classification and Theorem 1.1"

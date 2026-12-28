@@ -1,0 +1,38 @@
+import NewMainTheorem
+import SchmidExistence
+
+/-! Theorem 1.1 with the topological classification as sole input.
+The older two-input theorem and all arithmetic constructions are unchanged. -/
+namespace FullManuscript.Verified
+open LocalLift
+universe u
+
+/-- Proposition 2.1 includes surjectivity on equivariant endomorphisms. -/
+theorem proposition_2_1 (p : ℕ) [Fact p.Prime] (k : Type u) [Field k] [Finite k] [CharP k p] :
+    FiniteSimpleInputBridge.FiniteSolvableSimpleInput.{u,u,u}
+      (WittVector.constantCoeff : WittVector p k →+* k) (p : WittVector p k) :=
+  FullS2.proposition21 (Schmid.schmidExistence p)
+
+theorem theorem_1_1_of_classification (classification : Main.LocalFieldClassification.{0}) :
+    Arithmetic.AllLocalFieldsWittLiftingStatement.{0,0} :=
+  Current.theorem_1_1 classification (fun p _ => Schmid.schmidExistence p)
+
+/-- The statement with the entire target displayed and exact entrywise reduction. -/
+theorem matrix_lift_of_classification (classification : Main.LocalFieldClassification.{0})
+    (K : Type) [Field K] [TopologicalSpace K] [IsTopologicalDivisionRing K] [T2Space K]
+    [LocallyCompactSpace K] (hK : ¬ DiscreteTopology K)
+    (p : ℕ) [Fact p.Prime] (k : Type) [Field k] [Finite k] [CharP k p]
+    (n : ℕ) (hn : 1 ≤ n) :
+    letI : TopologicalSpace k := ⊥
+    letI : TopologicalSpace (WittVector p k) := Arithmetic.wittTopology p k
+    ∀ ρbar : Field.absoluteGaloisGroup K →* Arithmetic.MatrixGroup k n, Continuous ρbar →
+      ∃ ρ : Field.absoluteGaloisGroup K →* Arithmetic.MatrixGroup (WittVector p k) n,
+        Continuous ρ ∧ ∀ g, WittVector.constantCoeff.mapMatrix (ρ g).val = (ρbar g).val :=
+  theorem_1_1_of_classification classification K hK p k n hn
+
+#print axioms proposition_2_1
+#print axioms theorem_1_1_of_classification
+#print axioms matrix_lift_of_classification
+#check theorem_1_1_of_classification
+#check matrix_lift_of_classification
+end FullManuscript.Verified

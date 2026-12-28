@@ -1,0 +1,12 @@
+Topic	Lean declaration	Source file	Line	Related statement
+Theorem 1.1	FullManuscript.Verified.theorem_1_1	VerifiedMain.lean	18	https://arxiv.org/html/2610.38581v1#S1.Thmtheorem1
+Theorem 1.1	LocalClaim.target	LocalClaim.lean	20	https://arxiv.org/html/2610.38581v1#S1.Thmtheorem1
+Theorem 1.1	LocalClaim.proved	ProveLocal.lean	8	https://arxiv.org/html/2610.38581v1#S1.Thmtheorem1
+Theorem 1.1	FullManuscript.Verified.matrix_lift	VerifiedMain.lean	22	https://arxiv.org/html/2610.38581v1#S1.Thmtheorem1
+Theorem 1.1	FullManuscript.Verified.matrix_lift_entries	VerifiedMain.lean	35	https://arxiv.org/html/2610.38581v1#S1.Thmtheorem1
+Proposition 2.1	FullManuscript.Verified.proposition_2_1	SchmidVerifiedMain.lean	11	https://arxiv.org/html/2610.38581v1#S2.Thmtheorem1
+Witt lattice	LocalLift.Schmid.schmidExistence	SchmidExistence.lean	78	https://arxiv.org/html/2610.38581v1#S2.Thmtheorem1
+Local fields	LocalLift.Classification.topological_trichotomy	LocalFieldTrichotomy.lean	18	https://arxiv.org/html/2610.38581v1#S1.Thmtheorem1
+Local fields	FullManuscript.Verified.localFieldClassification	VerifiedMain.lean	13	https://arxiv.org/html/2610.38581v1#S1.Thmtheorem1
+Reduction	LocalLift.WittCoefficients.residue_kernel	WittCoefficients.lean	27	https://arxiv.org/html/2610.38581v1#S1.Thmtheorem1
+Reduction	LocalLift.WittCoefficients.residueEquiv	WittCoefficients.lean	34	https://arxiv.org/html/2610.38581v1#S1.Thmtheorem1

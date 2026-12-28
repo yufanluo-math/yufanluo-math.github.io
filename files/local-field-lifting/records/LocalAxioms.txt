@@ -1,0 +1,7 @@
+theorem LocalClaim.proved : target :=
+FullManuscript.Verified.theorem_1_1
+theorem FullManuscript.Verified.theorem_1_1 : LocalLift.Arithmetic.AllLocalFieldsWittLiftingStatement :=
+FullManuscript.Verified.theorem_1_1_of_classification FullManuscript.Verified.localFieldClassification
+'LocalClaim.proved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FullManuscript.Verified.theorem_1_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalLift.WittCoefficients.residue_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]

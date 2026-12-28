@@ -1,0 +1,84 @@
+import SchmidCore
+import SchmidFullInertia
+import SchmidProper
+import SchmidNormalPSubgroup
+import FiniteImageSimplicity
+import FullS2
+
+/-! The existence input in §2, with all its original quantifiers.
+Induct simultaneously for all finite solvable groups on the dimension
+of the residual representation over the given finite field. -/
+noncomputable section
+namespace LocalLift.Schmid
+open SchmidIntertwiner
+set_option backward.isDefEq.respectTransparency false
+set_option maxHeartbeats 1000000
+universe u
+variable (p : ℕ) [Fact p.Prime] {k : Type u} [Field k] [Finite k] [CharP k p]
+  {G V : Type u} [Group G] [Finite G] [Group.IsSolvable G]
+  [AddCommGroup V] [Module k V] [FiniteDimensional k V]
+  (τ : Representation k G V)
+
+theorem faithful_step (hs : IsSimpleModule (MonoidAlgebra k G) τ.asModule)
+    (hfaith : Function.Injective τ) (ih : Smaller p k (Module.finrank k V)) :
+    Lifts p τ := by
+  have hp0 : ∀ P : Subgroup G, P.Normal → IsPGroup p P → P = ⊥ := by
+    intro P hP h
+    apply bot_unique
+    intro g hg
+    change g = 1
+    apply hfaith
+    rw [map_one]
+    exact LinearMap.ext (SchmidNormalPSubgroup.acts_trivially τ hs P h ⟨g,hg⟩)
+  obtain ⟨N,hN,hn,hc⟩ := exists_good_normal p hp0
+  let : Nontrivial τ.asModule := IsSimpleModule.nontrivial (MonoidAlgebra k G) τ.asModule
+  let : Nontrivial V := τ.asModuleEquiv.symm.toEquiv.nontrivial
+  obtain ⟨U,hu,_,σ,hσ,he⟩ := exists_constituent (τ.comp N.subtype) ⊤ top_ne_bot
+    (fun _ _ _ => Submodule.mem_top)
+  let f : ModuleMultiplicity N σ τ :=
+    SimpleBlocks.toModuleHom σ (τ.comp N.subtype) U.subtype he
+  have hf : f ≠ 0 := by
+    obtain ⟨x,hx⟩ := exists_ne (0 : U)
+    intro hz
+    exact hx (Subtype.ext (DFunLike.congr_fun hz (σ.asModuleEquiv.symm x)))
+  by_cases hi : inertia N σ.asGroupHom = ⊤
+  · exact full_inertia N σ τ p hs hfaith hn hc hi f hf ih
+  · exact proper_inertia N σ τ p hs hi f hf ih
+
+omit [Finite G] in
+theorem step (hs : IsSimpleModule (MonoidAlgebra k G) τ.asModule)
+    (ih : Smaller p k (Module.finrank k V)) :
+    Lifts p τ := by
+  let : Group.IsSolvable (FiniteResidualImage.Image τ) :=
+    Group.isSolvable_of_surjective (FiniteResidualImage.projection_surjective τ)
+  have hi : Function.Injective (FiniteResidualImage.representation τ) := by
+    intro a b h
+    exact Subtype.ext (Units.ext h)
+  have h := faithful_step p (FiniteResidualImage.representation τ)
+    ((FiniteImageSimplicity.isSimpleModule_iff τ).mp hs) hi ih
+  have he : (FiniteResidualImage.representation τ).comp (FiniteResidualImage.projection τ) = τ :=
+    MonoidHom.ext (FiniteResidualImage.representation_projection τ)
+  rw [← he]
+  exact lifts_comp h _
+
+theorem smaller (k : Type u) [Field k] [Finite k] [CharP k p] (d : ℕ) :
+    Smaller p k d := by
+  induction d with
+  | zero =>
+    intro H _ _ _ X _ _ _ ρ hlt
+    exact (Nat.not_lt_zero _ hlt).elim
+  | succ d ih =>
+    intro H _ _ _ X _ _ _ ρ hlt hs
+    rcases (Nat.le_of_lt_succ hlt).lt_or_eq with h | h
+    · exact ih H X ρ h hs
+    · exact step p ρ hs (h.symm ▸ ih)
+
+/-- Existence of a free Witt lattice of the prescribed rank and exact
+reduction for every simple representation of a finite solvable group. -/
+theorem schmidExistence : FullS2.SchmidExistence.{u} p := by
+  intro e _ _ _ H _ _ _ X _ _ _ ρ hs
+  exact smaller p e (Module.finrank e X + 1) H X ρ (Nat.lt_succ_self _) hs
+
+#print axioms schmidExistence
+#check schmidExistence
+end LocalLift.Schmid

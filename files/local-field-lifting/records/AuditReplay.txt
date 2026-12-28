@@ -1,0 +1,18 @@
+module VerifiedMain, roots [FullManuscript.Verified.theorem_1_1, FullManuscript.Verified.matrix_lift_entries, FullManuscript.Verified.matrix_lift, FullManuscript.Verified.localFieldClassification, LocalLift.Classification.topological_trichotomy, LocalLift.Schmid.schmidExistence, FullManuscript.Verified.proposition_2_1]
+Lean 4.36.0-rc1
+closure 99335, axioms #[Quot.sound, Classical.choice, propext]
+INIT MATCH propext
+INIT MATCH Classical.choice
+INIT MATCH Quot.sound
+INIT MATCH Quot
+INIT MATCH Quot.mk
+INIT MATCH Quot.lift
+INIT MATCH Quot.ind
+KERNEL PASS FullManuscript.Verified.theorem_1_1
+KERNEL PASS FullManuscript.Verified.matrix_lift_entries
+KERNEL PASS FullManuscript.Verified.matrix_lift
+KERNEL PASS FullManuscript.Verified.localFieldClassification
+KERNEL PASS LocalLift.Classification.topological_trichotomy
+KERNEL PASS LocalLift.Schmid.schmidExistence
+KERNEL PASS FullManuscript.Verified.proposition_2_1
+PASS rooted replay from an empty kernel environment

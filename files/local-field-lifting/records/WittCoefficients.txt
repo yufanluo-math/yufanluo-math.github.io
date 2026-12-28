@@ -1,0 +1,99 @@
+import Mathlib.RingTheory.WittVector.Complete
+import Mathlib.RingTheory.WittVector.DiscreteValuationRing
+import Mathlib.RingTheory.Ideal.Quotient.Operations
+import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
+
+/-!
+Concrete coefficient rings: all occurrences of WittVector are mathlib's
+actual Witt-vector construction. These results identify reduction and the
+finite coefficient quotients; they do not assert the Galois lifting theorem.
+-/
+
+noncomputable section
+namespace LocalLift.WittCoefficients
+
+variable {p : ℕ} [Fact p.Prime]
+variable {k : Type*} [CommRing k]
+
+theorem residue_surjective :
+    Function.Surjective (WittVector.constantCoeff : WittVector p k →+* k) := by
+  intro a
+  exact ⟨WittVector.mk p (fun _ => a), rfl⟩
+
+section Perfect
+
+variable [CharP k p] [PerfectRing k p]
+
+theorem residue_kernel :
+    RingHom.ker (WittVector.constantCoeff : WittVector p k →+* k) =
+      Ideal.span {(p : WittVector p k)} := by
+  ext x
+  exact (WittVector.mem_span_p_iff_coeff_zero_eq_zero x).symm
+
+/-- The actual coefficient quotient W(k)/p is isomorphic to k. -/
+noncomputable def residueEquiv :
+    WittVector p k ⧸ Ideal.span {(p : WittVector p k)} ≃+* k :=
+  (Ideal.quotEquivOfEq residue_kernel.symm).trans
+    (RingHom.quotientKerEquivOfSurjective residue_surjective)
+
+theorem truncation_kernel (n : ℕ) :
+    RingHom.ker (WittVector.truncate n : WittVector p k →+* _) =
+      Ideal.span {(p : WittVector p k) ^ n} := by
+  ext x
+  rw [WittVector.mem_ker_truncate,
+    WittVector.mem_span_p_pow_iff_le_coeff_eq_zero]
+
+/-- The actual quotient W(k)/p^n is the truncated Witt ring. -/
+noncomputable def quotientEquivTruncated (n : ℕ) :
+    WittVector p k ⧸ Ideal.span {(p : WittVector p k) ^ n} ≃+*
+      TruncatedWittVector p n k :=
+  (Ideal.quotEquivOfEq (truncation_kernel n).symm).trans
+    (RingHom.quotientKerEquivOfSurjective (WittVector.truncate_surjective p n k))
+
+theorem p_torsion_free (x : WittVector p k) (hx : x * p = 0) : x = 0 :=
+  WittVector.eq_zero_of_p_mul_eq_zero x hx
+
+theorem p_adically_complete :
+    IsAdicComplete (Ideal.span {(p : WittVector p k)}) (WittVector p k) :=
+  inferInstance
+
+end Perfect
+
+section Matrices
+
+variable {F : Type*} [Field F] [CharP F p]
+variable {ι : Type*} [Fintype ι] [DecidableEq ι]
+
+/-- A matrix over the actual Witt ring is invertible if its residue is. -/
+theorem matrix_isUnit_of_residue
+    (M : Matrix ι ι (WittVector p F))
+    (hM : IsUnit ((WittVector.constantCoeff : WittVector p F →+* F).mapMatrix M)) :
+    IsUnit M := by
+  apply (Matrix.isUnit_iff_isUnit_det M).mpr
+  apply WittVector.isUnit_of_coeff_zero_ne_zero
+  have hdet := (Matrix.isUnit_iff_isUnit_det _).mp hM
+  rw [← RingHom.map_det] at hdet
+  exact hdet.ne_zero
+
+/-- An invertible residual matrix has an invertible lift of the same size.
+This is a matrix assertion only, with no group representation law assumed. -/
+theorem exists_matrix_lift (m : Matrix ι ι F) (hm : IsUnit m) :
+    ∃ M : Matrix ι ι (WittVector p F), IsUnit M ∧
+      (WittVector.constantCoeff : WittVector p F →+* F).mapMatrix M = m := by
+  let M : Matrix ι ι (WittVector p F) := fun i j => WittVector.mk p (fun _ => m i j)
+  have hred : (WittVector.constantCoeff : WittVector p F →+* F).mapMatrix M = m := rfl
+  exact ⟨M, matrix_isUnit_of_residue M (hred.symm ▸ hm), hred⟩
+
+end Matrices
+
+#print axioms residue_surjective
+#print axioms residue_kernel
+#print axioms residueEquiv
+#print axioms truncation_kernel
+#print axioms quotientEquivTruncated
+#print axioms p_torsion_free
+#print axioms p_adically_complete
+#print axioms matrix_isUnit_of_residue
+#print axioms exists_matrix_lift
+
+end LocalLift.WittCoefficients

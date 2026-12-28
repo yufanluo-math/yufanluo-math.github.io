@@ -1,0 +1,50 @@
+import VerifiedMain
+
+/-!
+A separate consumer of Theorem 1.1. All mathematical objects in the two
+target types below come from mathlib. The proof of the first example is
+the old arithmetic target instantiated by the new closed theorem.
+-/
+
+open FullManuscript.Verified
+
+example : ∀ (K : Type) [Field K] [TopologicalSpace K] [IsTopologicalDivisionRing K]
+    [T2Space K] [LocallyCompactSpace K], ¬ DiscreteTopology K →
+    ∀ (p : ℕ) [Fact p.Prime] (k : Type) [Field k] [Finite k] [CharP k p],
+      letI : TopologicalSpace k := ⊥
+      letI : TopologicalSpace (WittVector p k) :=
+        (Ideal.span {(p : WittVector p k)}).adicTopology
+      ∀ (n : ℕ), 1 ≤ n →
+      ∀ r : Gal(AlgebraicClosure K/K) →* (Matrix (Fin n) (Fin n) k)ˣ, Continuous r →
+      ∃ R : Gal(AlgebraicClosure K/K) →* (Matrix (Fin n) (Fin n) (WittVector p k))ˣ,
+        Continuous R ∧ ∀ g, WittVector.constantCoeff.mapMatrix (R g).val = (r g).val :=
+  theorem_1_1
+
+example (K : Type) [Field K] [TopologicalSpace K] [IsTopologicalDivisionRing K]
+    [T2Space K] [LocallyCompactSpace K] (hd : ¬ DiscreteTopology K)
+    (p : ℕ) [Fact p.Prime] (k : Type) [Field k] [Finite k] [CharP k p]
+    (n : ℕ) (hn : 1 ≤ n) :
+    letI : TopologicalSpace k := ⊥
+    letI : TopologicalSpace (WittVector p k) :=
+      (Ideal.span {(p : WittVector p k)}).adicTopology
+    ∀ r : Gal(AlgebraicClosure K/K) →* (Matrix (Fin n) (Fin n) k)ˣ, Continuous r →
+    ∃ R : Gal(AlgebraicClosure K/K) →* (Matrix (Fin n) (Fin n) (WittVector p k))ˣ,
+      Continuous R ∧ ∀ g i j, ((R g).val i j).coeff 0 = (r g).val i j :=
+  matrix_lift_entries K hd p k n hn
+
+-- The coefficient map in these statements really is reduction modulo p.
+example (p : ℕ) [Fact p.Prime] (k : Type) [Field k] [Finite k] [CharP k p] :
+    RingHom.ker (WittVector.constantCoeff : WittVector p k →+* k) =
+      Ideal.span {(p : WittVector p k)} :=
+  LocalLift.WittCoefficients.residue_kernel
+
+#print theorem_1_1
+#print theorem_1_1_of_classification
+#print localFieldClassification
+#print LocalLift.Schmid.schmidExistence
+#check LocalLift.WittCoefficients.residueEquiv
+#check LocalLift.WittCoefficients.residue_kernel
+#print axioms LocalLift.WittCoefficients.residue_kernel
+#print axioms LocalLift.WittCoefficients.residueEquiv
+#print axioms theorem_1_1
+#print axioms matrix_lift_entries

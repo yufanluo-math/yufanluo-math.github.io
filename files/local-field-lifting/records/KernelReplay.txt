@@ -1,0 +1,67 @@
+import Lean
+import Lean.Replay
+
+/-!
+Independent of the #print axioms cache. Traverse the requested theorem roots
+including private proof bodies, opaque definitions and mutual inductive blocks.
+Reject all axioms except the standard three. Then ask the toolchain's kernel
+to recheck just that closed collection, starting from an empty environment.
+No declarations in the proof project are modified by this program.
+-/
+open Lean
+
+/-- Compare the allowed axioms and the primitive quotient declarations
+against a fresh import of the Lean toolchain's Init. This function is IO
+verification code and is never imported by the proof. -/
+unsafe def checkFoundations (decls : Std.HashMap Name ConstantInfo) : IO Unit := do
+  withImportModules #[{module := `Init}] {} fun standard => do
+    for name in [`propext, `Classical.choice, `Quot.sound, `Quot, `Quot.mk, `Quot.lift, `Quot.ind] do
+      if let some ci := decls[name]? then
+        let some ref := standard.toKernelEnv.find? name |
+          throw (IO.userError s!"missing standard declaration {name}")
+        unless ci == ref do
+          throw (IO.userError s!"foundation mismatch {name}")
+        IO.println s!"INIT MATCH {name}"
+
+unsafe def main (args : List String) : IO Unit := do
+  let mod :: names := args | throw (IO.userError "expected module and theorem names")
+  if names.isEmpty then throw (IO.userError "no theorem roots")
+  let roots := names.map String.toName
+  initSearchPath (← findSysroot)
+  IO.println s!"module {mod}, roots {roots}"
+  IO.println s!"Lean {Lean.versionString}"
+  IO.FS.Stream.flush (← IO.getStdout)
+  withImportModules #[{module := mod.toName}] {} fun env => do
+    let source := env.toKernelEnv
+    let mut work := roots
+    let mut decls : Std.HashMap Name ConstantInfo := {}
+    let mut axioms : NameSet := {}
+    while !work.isEmpty do
+      let n := work.head!
+      work := work.tail!
+      if decls.contains n then continue
+      let some ci := source.find? n | throw (IO.userError s!"missing declaration {n}")
+      if ci.isUnsafe || ci.isPartial then throw (IO.userError s!"unsafe or partial {n}")
+      if ci.isAxiom then
+        unless [`propext, `Classical.choice, `Quot.sound].contains n do
+          throw (IO.userError s!"unexpected axiom {n}")
+        axioms := axioms.insert n
+      decls := decls.insert n ci
+      work := ci.getUsedConstantsAsSet.toList ++ work
+      if let .inductInfo val := ci then work := val.all ++ work
+      if let .quotInfo _ := ci then work := `Eq :: work
+    IO.println s!"closure {decls.size}, axioms {axioms.toArray}"
+    IO.FS.Stream.flush (← IO.getStdout)
+    checkFoundations decls
+    let fresh ← (← mkEmptyEnvironment).toKernelEnv.replay decls
+    for name in [`Quot, `Quot.mk, `Quot.lift, `Quot.ind] do
+      if let some ci := decls[name]? then
+        unless fresh.find? name == some ci do
+          throw (IO.userError s!"quotient mismatch after replay {name}")
+    for n in roots do
+      let some (.thmInfo t) := fresh.find? n | throw (IO.userError s!"missing replayed theorem {n}")
+      let some (.thmInfo orig) := source.find? n | throw (IO.userError s!"not a theorem {n}")
+      unless t.type == orig.type && t.value == orig.value && t.levelParams == orig.levelParams do
+        throw (IO.userError s!"root mismatch {n}")
+      IO.println s!"KERNEL PASS {n}"
+    IO.println "PASS rooted replay from an empty kernel environment"

@@ -1,0 +1,19 @@
+Lean 4.36.0-rc1
+ROOT LocalClaim.proved : LocalClaim.target
+MATCH LocalClaim.target from the separate Mathlib-only module
+FOUND LocalClaim.proved
+FOUND LocalClaim.target
+FOUND FullManuscript.Verified.theorem_1_1
+FOUND LocalLift.Schmid.schmidExistence
+FOUND FullManuscript.Verified.localFieldClassification
+FOUND LocalLift.Classification.topological_trichotomy
+INIT MATCH propext
+INIT MATCH Classical.choice
+INIT MATCH Quot.sound
+INIT MATCH Quot
+INIT MATCH Quot.mk
+INIT MATCH Quot.lift
+INIT MATCH Quot.ind
+CLOSURE 99334 declarations, 3 axioms
+START trust level 0, empty environment, no imports
+PASS LocalClaim.proved from empty environment, 99334 declarations, 3 axioms, 0 imports

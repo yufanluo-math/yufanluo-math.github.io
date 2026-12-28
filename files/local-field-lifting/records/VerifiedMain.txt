@@ -1,0 +1,60 @@
+import SchmidVerifiedMain
+import LocalFieldTrichotomy
+
+/-! Theorem 1.1, with both formerly external inputs proved. The arithmetic
+statement, the Schmid predicate and the classification predicate are the
+ones in the original project. The last theorem uses only mathlib objects
+in its statement and spells out reduction in every matrix entry. -/
+namespace FullManuscript.Verified
+open LocalLift
+universe u
+
+/-- The classification required by the original assembly, at every universe. -/
+theorem localFieldClassification : Main.LocalFieldClassification.{u} := by
+  intro K _ _ _ _ _ hd
+  exact Classification.trichotomy hd
+
+/-- The original target. There are no classification or lifting hypotheses. -/
+theorem theorem_1_1 : Arithmetic.AllLocalFieldsWittLiftingStatement.{0,0} :=
+  theorem_1_1_of_classification localFieldClassification
+
+/-- Continuous lifting in the original basis over the original Witt ring. -/
+theorem matrix_lift
+    (K : Type) [Field K] [TopologicalSpace K] [IsTopologicalDivisionRing K] [T2Space K]
+    [LocallyCompactSpace K] (hK : ¬ DiscreteTopology K)
+    (p : ℕ) [Fact p.Prime] (k : Type) [Field k] [Finite k] [CharP k p]
+    (n : ℕ) (hn : 1 ≤ n) :
+    letI : TopologicalSpace k := ⊥
+    letI : TopologicalSpace (WittVector p k) := Arithmetic.wittTopology p k
+    ∀ ρbar : Field.absoluteGaloisGroup K →* Arithmetic.MatrixGroup k n, Continuous ρbar →
+      ∃ ρ : Field.absoluteGaloisGroup K →* Arithmetic.MatrixGroup (WittVector p k) n,
+        Continuous ρ ∧ ∀ g, WittVector.constantCoeff.mapMatrix (ρ g).val = (ρbar g).val :=
+  theorem_1_1 K hK p k n hn
+
+/-- The same conclusion, with GL, the topology and coefficient zero explicit. -/
+theorem matrix_lift_entries
+    (K : Type) [Field K] [TopologicalSpace K] [IsTopologicalDivisionRing K] [T2Space K]
+    [LocallyCompactSpace K] (hK : ¬ DiscreteTopology K)
+    (p : ℕ) [Fact p.Prime] (k : Type) [Field k] [Finite k] [CharP k p]
+    (n : ℕ) (hn : 1 ≤ n) :
+    letI : TopologicalSpace k := ⊥
+    letI : TopologicalSpace (WittVector p k) :=
+      (Ideal.span {(p : WittVector p k)}).adicTopology
+    ∀ ρbar : Field.absoluteGaloisGroup K →* (Matrix (Fin n) (Fin n) k)ˣ, Continuous ρbar →
+      ∃ ρ : Field.absoluteGaloisGroup K →* (Matrix (Fin n) (Fin n) (WittVector p k))ˣ,
+        Continuous ρ ∧ ∀ g i j, ((ρ g).val i j).coeff 0 = (ρbar g).val i j := by
+  let : TopologicalSpace k := ⊥
+  let : TopologicalSpace (WittVector p k) :=
+    (Ideal.span {(p : WittVector p k)}).adicTopology
+  intro ρbar hc
+  obtain ⟨ρ,hρ,hr⟩ := matrix_lift K hK p k n hn ρbar hc
+  refine ⟨ρ,hρ,fun g i j => ?_⟩
+  exact congrArg (fun A : Matrix (Fin n) (Fin n) k => A i j) (hr g)
+
+#print axioms localFieldClassification
+#print axioms theorem_1_1
+#print axioms matrix_lift
+#print axioms matrix_lift_entries
+#check theorem_1_1
+#check matrix_lift_entries
+end FullManuscript.Verified

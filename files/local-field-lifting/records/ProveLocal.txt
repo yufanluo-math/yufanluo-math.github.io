@@ -1,0 +1,22 @@
+import LocalClaim
+import VerifiedMain
+
+namespace LocalClaim
+set_option autoImplicit false
+
+/-- The closed theorem has the independently specified type. -/
+theorem proved : target :=
+  FullManuscript.Verified.theorem_1_1
+
+/-- The coefficient homomorphism in the specification is reduction modulo p. -/
+example (p : ℕ) [Fact p.Prime] (k : Type) [Field k] [Finite k] [CharP k p] :
+    RingHom.ker (WittVector.constantCoeff : WittVector p k →+* k) =
+      Ideal.span {(p : WittVector p k)} :=
+  LocalLift.WittCoefficients.residue_kernel
+
+#print proved
+#print FullManuscript.Verified.theorem_1_1
+#print axioms proved
+#print axioms FullManuscript.Verified.theorem_1_1
+#print axioms LocalLift.WittCoefficients.residue_kernel
+end LocalClaim

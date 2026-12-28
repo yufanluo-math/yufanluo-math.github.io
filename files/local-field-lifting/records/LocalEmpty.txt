@@ -1,0 +1,85 @@
+import Lean
+import Lean.Replay
+
+/-!
+Check the complete dependency closure of LocalClaim.proved. Import the
+specification separately, then use the compiled project as a source of
+declarations. The kernel that rechecks them starts with no imports.
+-/
+open Lean
+
+namespace LocalReplay
+
+def root := `LocalClaim.proved
+def spec := `LocalClaim.target
+def paper := `FullManuscript.Verified.theorem_1_1
+def allowed : List Name := [`propext, `Classical.choice, `Quot.sound]
+
+def report (s : String) : IO Unit := do
+  IO.println s
+  (← IO.getStdout).flush
+
+def lookup (e : Kernel.Environment) (n : Name) : IO ConstantInfo := do
+  let some ci := e.find? n | throw <| IO.userError s!"missing declaration {n}"
+  return ci
+
+def check (independent source foundation : Kernel.Environment) : IO Unit := do
+  let .thmInfo t ← lookup source root | throw <| IO.userError "expected a theorem"
+  unless t.type == mkConst spec && t.levelParams.isEmpty do
+    throw <| IO.userError s!"unexpected type for {root}"
+  unless (← lookup source spec) == (← lookup independent spec) do
+    throw <| IO.userError "independent statement differs"
+  report s!"ROOT {root} : {spec}"
+  report s!"MATCH {spec} from the separate Mathlib-only module"
+  let mut work := [root]
+  let mut decls : Std.HashMap Name ConstantInfo := {}
+  let mut axioms : NameSet := {}
+  while !work.isEmpty do
+    let n := work.head!
+    work := work.tail!
+    if decls.contains n then continue
+    let ci ← lookup source n
+    if ci.isUnsafe || ci.isPartial || n == `sorryAx then
+      throw <| IO.userError s!"unexpected declaration {n}"
+    if ci.isAxiom then
+      unless allowed.contains n do throw <| IO.userError s!"unexpected axiom {n}"
+      axioms := axioms.insert n
+    decls := decls.insert n ci
+    work := ci.getUsedConstantsAsSet.toList ++ work
+    if let .inductInfo val := ci then work := val.all ++ work
+    if let .quotInfo _ := ci then work := `Eq :: work
+  let required := [root, spec, paper, `LocalLift.Schmid.schmidExistence,
+    `FullManuscript.Verified.localFieldClassification,
+    `LocalLift.Classification.topological_trichotomy]
+  for n in required do
+    unless decls.contains n do throw <| IO.userError s!"missing dependency {n}"
+    report s!"FOUND {n}"
+  for n in allowed do
+    unless axioms.contains n do throw <| IO.userError s!"missing axiom {n}"
+  let base := allowed ++ [`Quot, `Quot.mk, `Quot.lift, `Quot.ind]
+  for n in base do
+    if let some ci := decls[n]? then
+      unless ci == (← lookup foundation n) do throw <| IO.userError s!"Init mismatch {n}"
+      report s!"INIT MATCH {n}"
+  report s!"CLOSURE {decls.size} declarations, {axioms.toList.length} axioms"
+  let empty ← mkEmptyEnvironment 0
+  unless empty.header.imports.isEmpty && empty.header.moduleNames.isEmpty &&
+      empty.header.trustLevel == 0 do throw <| IO.userError "expected empty environment"
+  report "START trust level 0, empty environment, no imports"
+  let fresh ← empty.toKernelEnv.replay decls
+  for n in required ++ base do
+    if let some ci := decls[n]? then
+      unless ci == (← lookup fresh n) do throw <| IO.userError s!"replay mismatch {n}"
+  for (n, _) in decls do
+    unless (fresh.find? n).isSome do throw <| IO.userError s!"not replayed {n}"
+  report s!"PASS {root} from empty environment, {decls.size} declarations, 3 axioms, 0 imports"
+
+end LocalReplay
+
+def main : IO Unit := do
+  initSearchPath (← findSysroot)
+  LocalReplay.report s!"Lean {Lean.versionString}"
+  let independent ← importModules #[{module := `LocalClaim}] {} 0
+  let foundation ← importModules #[{module := `Init}] {} 0
+  let source ← importModules #[{module := `ProveLocal}] {} 0
+  LocalReplay.check independent.toKernelEnv source.toKernelEnv foundation.toKernelEnv

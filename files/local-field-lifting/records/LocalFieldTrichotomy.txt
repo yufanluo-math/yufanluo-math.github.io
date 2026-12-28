@@ -1,0 +1,36 @@
+import LocalFieldValuation
+import LocalFieldArch
+
+/-! Classification of nondiscrete locally compact Hausdorff topological
+fields in the precise form used by the lifting theorem. The first result
+also records the compatibility with the given topology in all three cases. -/
+noncomputable section
+namespace LocalLift.Classification
+open Filter Topology Set
+set_option backward.isDefEq.respectTransparency false
+set_option linter.unusedSectionVars false
+set_option maxHeartbeats 800000
+universe u
+variable {K : Type u} [Field K] [TopologicalSpace K]
+  [IsTopologicalDivisionRing K] [T2Space K] [LocallyCompactSpace K]
+
+
+theorem topological_trichotomy (hd : ¬ DiscreteTopology K) :
+    CompatibleNonarchimedean K ∨
+    (∃ e : K ≃+* ℝ, Continuous e ∧ Continuous e.symm) ∨
+    (∃ e : K ≃+* ℂ, Continuous e ∧ Continuous e.symm) := by
+  rcases le_or_gt (scale K 3) 1 with h | h
+  · exact .inl (nonarchimedean_compatible hd h)
+  · exact .inr (archimedean hd h)
+
+theorem trichotomy (hd : ¬ DiscreteTopology K) :
+    LocalFieldHypotheses.Nonarchimedean K ∨ Nonempty (K ≃+* ℝ) ∨ Nonempty (K ≃+* ℂ) := by
+  rcases topological_trichotomy hd with h | ⟨e,_⟩ | ⟨e,_⟩
+  · exact .inl h.forget
+  · exact .inr (.inl ⟨e⟩)
+  · exact .inr (.inr ⟨e⟩)
+
+#print axioms topological_trichotomy
+#print axioms trichotomy
+end LocalLift.Classification
+end
