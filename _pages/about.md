@@ -43,7 +43,7 @@ http://arxiv.org/abs/2609.11456](
 http://arxiv.org/abs/2609.11456).  Submitted for publication.
 2. On the Finiteness of Geometric Representations for Varieties over Finite Fields. <br> [
 http://arxiv.org/abs/2606.31341](
-http://arxiv.org/abs/2606.31341) (2026). Submitted for publication.
+http://arxiv.org/abs/2606.31341) (2026).
 3. Remarks on the Boston Unramified Fontaine-Mazur Conjecture, II. <br>  [https://arxiv.org/abs/2601.20395](https://arxiv.org/abs/2601.20395)(2026). Submitted for publication.
 5. On the second partial Global Euler-Poincaré characteristics for Galois cohomology. <br> [https://arxiv.org/abs/2509.03218](https://arxiv.org/abs/2509.03218) (2025). Submitted for publication.
 6. [A finiteness theorem for mod $p$ Galois representations over global function fields](https://link.springer.com/article/10.1007/s11139-026-01427-0). <br>  *The Ramanujan Journal*. 70 (2026), no. 3, Paper No. 50, 7 pp. [http://arxiv.org/abs/2606.29277](http://arxiv.org/abs/2606.29277) 
