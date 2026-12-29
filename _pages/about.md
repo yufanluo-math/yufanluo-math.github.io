@@ -33,7 +33,7 @@ My research interests lie in algebraic number theory, group theory, and arithmet
 
 ## Publications and preprints
 
-1. Lifting mod $p$ Galois representations over global fields. <br>[PDF](/files/global-field-lifting/GlobalFieldLifting.pdf) · [Lean formalization](/files/global-field-lifting/).
+1. Lifting mod $p$ Galois representations over global fields. <br>[https://arxiv.org/abs/2612.44356](https://arxiv.org/abs/2612.44356) · [Lean formalization](/files/global-field-lifting/).
 1. Lifting mod $p$ Galois representations over global fields with prescribed ramification. <br>[https://arxiv.org/abs/2612.37126](https://arxiv.org/abs/2612.37126).
 1. Lifting mod $p$ Galois representations over local fields. <br>[https://arxiv.org/abs/2610.38581](https://arxiv.org/abs/2610.38581) · [Lean formalization](/files/local-field-lifting/).   Submitted for publication.
 1. On the dimension conjecture for global Galois deformation rings in characteristic two. <br>[http://arxiv.org/abs/2610.21298](http://arxiv.org/abs/2610.21298). Submitted for publication.
