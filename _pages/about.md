@@ -33,6 +33,7 @@ My research interests lie in algebraic number theory, group theory, and arithmet
 
 ## Publications and preprints
 
+1. Finite presentation of tame Galois groups with restricted ramification   <br>[https://hexagonmath.org/2612.11387v1](https://hexagonmath.org/2612.11387v1) [AI-Assisted Article]
 1. Lifting mod $p$ Galois representations over global fields. <br>[https://arxiv.org/abs/2612.44356](https://arxiv.org/abs/2612.44356) · [Lean formalization](/files/global-field-lifting/).
 1. Lifting mod $p$ Galois representations over global fields with prescribed ramification. <br>[https://arxiv.org/abs/2612.37126](https://arxiv.org/abs/2612.37126).
 1. Lifting mod $p$ Galois representations over local fields. <br>[https://arxiv.org/abs/2610.38581](https://arxiv.org/abs/2610.38581) · [Lean formalization](/files/local-field-lifting/).   Submitted for publication.
